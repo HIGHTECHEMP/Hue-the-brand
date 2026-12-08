@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Complete your HUE THE BRAND order. A considered shopping experience, from selection to delivery."
+    />
+
+    <title>Checkout | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+  </head>
+
+  <body class="checkout-body">
+    <div class="announcement-bar">
+      COMPLIMENTARY DELIVERY ON ORDERS ABOVE ₦100,000
+    </div>
+
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>MENU</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html">Women</a>
+          <a href="shop.html">Men</a>
+          <a href="shop.html">Accessories</a>
+          <a href="shop.html">New Arrivals</a>
+          <a href="shop.html" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Sign in</a>
+            <a href="signup.html" id="mobileSignupLink">Create account</a>
+          </div>
+        </nav>
+
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <button
+              class="account-avatar"
+              id="accountButton"
+              type="button"
+              aria-label="My account"
+              aria-expanded="false"
+            >
+              <span>R</span>
+            </button>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My account</a>
+              <a href="orders.html">My orders</a>
+              <button type="button" id="headerLogoutButton">Sign out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+    ></button>
+
+    <main class="checkout-page">
+      <!-- CHECKOUT INTRO -->
+      <section class="checkout-hero">
+        <div class="checkout-hero-copy">
+          <p class="eyebrow">THE FINAL TOUCH</p>
+          <h1>Make it <em>yours.</em></h1>
+          <p class="checkout-hero-description">
+            A few details, and your next favourite piece will be on its way.
+          </p>
+        </div>
+
+        <div class="checkout-progress">
+          <div class="progress-step completed">
+            <span class="progress-number">01</span>
+            <span>Bag</span>
+          </div>
+
+          <span class="progress-connector"></span>
+
+          <div class="progress-step current">
+            <span class="progress-number">02</span>
+            <span>Details</span>
+          </div>
+
+          <span class="progress-connector"></span>
+
+          <div class="progress-step">
+            <span class="progress-number">03</span>
+            <span>Confirmation</span>
+          </div>
+        </div>
+      </section>
+
+      <form id="checkoutForm" novalidate>
+        <div class="checkout-layout">
+          <!-- LEFT: CUSTOMER DETAILS -->
+          <div class="checkout-details">
+            <!-- CONTACT -->
+            <section class="checkout-section">
+              <div class="section-heading">
+                <div class="section-index">01</div>
+
+                <div class="section-heading-copy">
+                  <p class="section-kicker">LET'S GET ACQUAINTED</p>
+                  <h2>Your contact details</h2>
+                  <p class="section-description">
+                    Where can we reach you about your order?
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="checkout-edit-button"
+                  id="editContactButton"
+                  hidden
+                >
+                  EDIT
+                </button>
+              </div>
+
+              <div
+                class="saved-details-display"
+                id="savedContactDisplay"
+                hidden
+              ></div>
+
+              <div class="form-grid" id="contactFormFields">
+                <div class="form-field full-width">
+                  <label for="fullName">Full name <span>*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Your first and last name"
+                    autocomplete="name"
+                    required
+                  />
+                  <small class="field-error"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="email">Email address <span>*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <small class="field-error"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="phone">Phone number <span>*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="080 1234 5678"
+                    autocomplete="tel"
+                    required
+                  />
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </section>
+
+            <!-- DELIVERY ADDRESS -->
+            <section class="checkout-section">
+              <div class="section-heading">
+                <div class="section-index">02</div>
+
+                <div class="section-heading-copy">
+                  <p class="section-kicker">A LITTLE SOMETHING IS COMING</p>
+                  <h2>Where should we deliver?</h2>
+                  <p class="section-description">
+                    Give us the address where you'd like your order delivered.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="checkout-edit-button"
+                  id="editDeliveryButton"
+                  hidden
+                >
+                  EDIT
+                </button>
+              </div>
+
+              <div
+                class="saved-details-display"
+                id="savedDeliveryDisplay"
+                hidden
+              ></div>
+
+              <div class="form-grid" id="deliveryFormFields">
+                <div class="form-field full-width">
+                  <label for="address">Street address <span>*</span></label>
+                  <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="House number and street name"
+                    autocomplete="street-address"
+                    required
+                  />
+                  <small class="field-error"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="state">State <span>*</span></label>
+                  <select id="state" name="state" required>
+                    <option value="">Choose your state</option>
+                    <option>Abia</option>
+                    <option>Adamawa</option>
+                    <option>Akwa Ibom</option>
+                    <option>Anambra</option>
+                    <option>Bauchi</option>
+                    <option>Bayelsa</option>
+                    <option>Benue</option>
+                    <option>Borno</option>
+                    <option>Cross River</option>
+                    <option>Delta</option>
+                    <option>Ebonyi</option>
+                    <option>Edo</option>
+                    <option>Ekiti</option>
+                    <option>Enugu</option>
+                    <option>FCT</option>
+                    <option>Gombe</option>
+                    <option>Imo</option>
+                    <option>Jigawa</option>
+                    <option>Kaduna</option>
+                    <option>Kano</option>
+                    <option>Katsina</option>
+                    <option>Kebbi</option>
+                    <option>Kogi</option>
+                    <option>Kwara</option>
+                    <option>Lagos</option>
+                    <option>Nasarawa</option>
+                    <option>Niger</option>
+                    <option>Ogun</option>
+                    <option>Ondo</option>
+                    <option>Osun</option>
+                    <option>Oyo</option>
+                    <option>Plateau</option>
+                    <option>Rivers</option>
+                    <option>Sokoto</option>
+                    <option>Taraba</option>
+                    <option>Yobe</option>
+                    <option>Zamfara</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="city">City / Town <span>*</span></label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="Your city or town"
+                    autocomplete="address-level2"
+                    required
+                  />
+                  <small class="field-error"></small>
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="landmark">Nearby landmark</label>
+                  <input
+                    type="text"
+                    id="landmark"
+                    name="landmark"
+                    placeholder="A nearby landmark (optional)"
+                  />
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="instructions">Delivery instructions</label>
+                  <textarea
+                    id="instructions"
+                    name="instructions"
+                    rows="3"
+                    placeholder="Anything that will help us find you? (optional)"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- DELIVERY METHOD -->
+            <section class="checkout-section">
+              <div class="section-heading">
+                <div class="section-index">03</div>
+
+                <div>
+                  <p class="section-kicker">THE JOURNEY TO YOU</p>
+                  <h2>Delivery method</h2>
+                  <p class="section-description">
+                    We'll confirm the delivery charge based on your location.
+                  </p>
+                </div>
+              </div>
+
+              <div class="delivery-option selected">
+                <div class="delivery-option-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7h11v11H3z" />
+                    <path d="M14 11h4l3 3v4h-7z" />
+                    <circle cx="7.5" cy="18" r="1.8" />
+                    <circle cx="17.5" cy="18" r="1.8" />
+                  </svg>
+                </div>
+
+                <div class="delivery-option-copy">
+                  <strong>Standard delivery</strong>
+                  <p>Carefully prepared and delivered to your address.</p>
+                </div>
+
+                <span class="delivery-price">To be confirmed</span>
+              </div>
+            </section>
+
+            <!-- PAYMENT -->
+            <section class="checkout-section payment-section">
+              <div class="section-heading">
+                <div class="section-index">04</div>
+
+                <div>
+                  <p class="section-kicker">THE LAST STEP</p>
+                  <h2>Payment</h2>
+                  <p class="section-description">
+                    Securely complete your order online.
+                  </p>
+                </div>
+              </div>
+
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="paystack"
+                    checked
+                  />
+
+                  <span class="payment-radio"></span>
+
+                  <span class="payment-brand-mark">P</span>
+
+                  <span class="payment-option-copy">
+                    <strong>Pay securely with Paystack</strong>
+                    <small>
+                      Card, bank transfer and other supported payment methods.
+                    </small>
+                  </span>
+
+                  <span class="payment-selected-label">SELECTED</span>
+                </label>
+              </div>
+
+              <div class="payment-assurance">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+
+                <p>
+                  Your payment is securely processed through Paystack. Your card
+                  details are not stored on this website.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT: ORDER SUMMARY -->
+          <aside class="checkout-summary">
+            <div class="summary-topline">
+              <span>YOUR SELECTION</span>
+              <span class="summary-topline-mark">HUE / 01</span>
+            </div>
+
+            <h2>A closer look.</h2>
+            <p class="summary-intro">
+              Everything you've chosen, gathered here.
+            </p>
+
+            <div class="summary-items" id="checkoutItems"></div>
+
+            <div class="checkout-summary-divider"></div>
+
+            <div class="checkout-total-line">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">₦0</strong>
+            </div>
+
+            <div class="checkout-total-line">
+              <span>Delivery</span>
+              <strong>To be confirmed</strong>
+            </div>
+
+            <div class="checkout-summary-divider"></div>
+
+            <div class="checkout-total-line final-total">
+              <span>Estimated total</span>
+              <strong id="checkoutTotal">₦0</strong>
+            </div>
+
+            <div class="summary-delivery-note">
+              <span class="note-dot"></span>
+              <p>Final delivery charges will be confirmed before payment.</p>
+            </div>
+
+            <button type="submit" class="place-order-button">
+              <span>CONTINUE TO REVIEW</span>
+              <span class="button-arrow">→</span>
+            </button>
+
+            <div class="summary-security">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="1" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              <span>SECURE CHECKOUT</span>
+            </div>
+
+            <a href="cart.html" class="back-to-cart">
+              <span>←</span> Return to your shopping bag
+            </a>
+
+            <div class="summary-brand-note">
+              <span>HUE THE BRAND</span>
+              <p>Elegance in every detail.</p>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </main>
+
+    <footer class="checkout-footer">
+      <div class="checkout-footer-inner">
+        <span>HUE THE BRAND</span>
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+        <span>MODERN STYLE. TIMELESS PRESENCE.</span>
+      </div>
+    </footer>
+  </body>
+</html>

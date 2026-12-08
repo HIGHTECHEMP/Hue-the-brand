@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | HUE THE BRAND</title>
+    <meta name="description" content="View your HUE THE BRAND orders and follow your deliveries.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/my-orders.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/my-orders.js" defer></script>
+</head>
+
+<body>
+
+    <header class="orders-header">
+        <a href="index.html" class="orders-brand" aria-label="HUE THE BRAND home">
+            HUE <span>THE BRAND</span>
+        </a>
+
+        <nav class="orders-header-nav">
+            <a href="index.html">Continue Shopping</a>
+            <a href="account-settings.html">My Account</a>
+        </nav>
+
+        <a href="shop.html" class="mobile-shop-link">Shop</a>
+    </header>
+
+    <main class="orders-container">
+
+        <div class="orders-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="account-settings.html">My Account</a>
+            <span>/</span>
+            <span>My Orders</span>
+        </div>
+
+        <section class="orders-hero">
+            <div>
+                <p class="orders-eyebrow">YOUR HUE EXPERIENCE</p>
+                <h1>My Orders<span>.</span></h1>
+                <p class="orders-subtitle">
+                    Every purchase, all in one place.
+                    Keep track of your orders and deliveries.
+                </p>
+            </div>
+
+            <div class="orders-hero-decoration" aria-hidden="true">
+                <span>H</span>
+            </div>
+        </section>
+
+        <section class="orders-workspace">
+
+            <div class="orders-toolbar">
+                <div class="orders-toolbar-heading">
+                    <div>
+                        <p class="section-eyebrow">YOUR PURCHASES</p>
+                        <h2>Order History</h2>
+                        <p id="ordersCount">Loading your orders...</p>
+                    </div>
+                </div>
+
+                <a href="shop.html" class="orders-shop-button">
+                    <span>Continue Shopping</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="orders-controls" id="ordersControls" hidden>
+
+                <div class="orders-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+
+                    <input
+                        type="search"
+                        id="orderSearch"
+                        placeholder="Search by order reference"
+                        aria-label="Search orders by reference"
+                    >
+                </div>
+
+                <div class="orders-filter-wrapper">
+                    <span class="filter-caption">FILTER BY STATUS</span>
+                    <div class="orders-filters" id="ordersFilters"></div>
+                </div>
+
+            </div>
+
+            <div id="ordersMessage" class="orders-message" role="status">
+                <div class="orders-loading-mark"></div>
+                <p>Preparing your order history...</p>
+            </div>
+
+            <section
+                id="ordersList"
+                class="orders-list"
+                aria-live="polite"
+            ></section>
+
+            <div id="noFilteredOrders" class="no-filtered-orders" hidden>
+                <span class="empty-search-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                </span>
+                <h3>No matching orders</h3>
+                <p>Try another reference or choose a different status.</p>
+                <button type="button" id="clearOrderFilters">
+                    Clear filters
+                </button>
+            </div>
+
+        </section>
+
+        <section class="orders-help">
+            <div class="orders-help-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+                    <path d="M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6ZM20 13h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6Z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Need a little assistance?</h3>
+                <p>Our support team is here to help with your orders.</p>
+            </div>
+
+            <a href="support.html">Contact Support <span>→</span></a>
+        </section>
+
+    </main>
+
+    <footer class="orders-footer">
+        <a href="index.html">HUE THE BRAND</a>
+        <p>Elegance in every detail.</p>
+        <small>© <span id="currentYear"></span> HUE THE BRAND. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

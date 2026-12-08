@@ -1,0 +1,718 @@
+
+/* =========================================
+   HUE THE BRAND — RESPONSIVE STYLES
+   Modern Feminine Luxury
+========================================= */
+
+/* TABLET AND SMALL DESKTOP */
+@media (max-width: 1100px) {
+
+    .header-container {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .main-nav {
+        gap: 14px;
+    }
+
+    .main-nav a {
+        font-size: 9px;
+        letter-spacing: .7px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* HEADER LAYOUT */
+
+    .header-container {
+        position: relative;
+        width: 100%;
+        min-height: 72px;
+        padding: 0 18px;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 0;
+    }
+
+    /* CENTRED BRAND LOGO */
+
+    .logo-placeholder {
+        grid-column: 2;
+        justify-self: center;
+        align-items: center;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .logo-monogram {
+        font-size: 20px;
+        letter-spacing: 4px;
+    }
+
+    .logo-name {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    /* RIGHT-SIDE ACTION ICONS */
+
+    .header-actions {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding-left: 35px;
+    }
+
+    .icon-button {
+        width: 23px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .icon-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* MENU BUTTON MOVED VISUALLY TO LEFT */
+
+    .menu-toggle {
+        display: flex;
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        align-items: center;
+        justify-content: center;
+
+        width: 28px;
+        height: 32px;
+
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--burgundy);
+
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    .menu-toggle svg {
+        width: 23px;
+        height: 23px;
+    }
+
+
+    /* MOBILE NAVIGATION DRAWER */
+
+    .main-nav {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: auto;
+
+        width: min(360px, 88%);
+        height: 100vh;
+        height: 100dvh;
+
+        background: var(--cream);
+        color: var(--charcoal);
+
+        z-index: 101;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 0 27px 30px;
+        overflow-y: auto;
+
+        transform: translateX(100%);
+        visibility: hidden;
+
+        transition:
+            transform .35s cubic-bezier(.22, 1, .36, 1),
+            visibility .35s;
+
+        border: none;
+    }
+
+    .main-nav.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .mobile-nav-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 25px 0;
+        margin-bottom: 12px;
+
+        border-bottom: 1px solid var(--border);
+
+        font-family: var(--font-heading);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        color: var(--burgundy);
+    }
+
+    .close-menu {
+        border: none;
+        background: transparent;
+        color: var(--burgundy);
+        font-size: 29px;
+        font-weight: 300;
+        cursor: pointer;
+    }
+
+    .main-nav > a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 19px 0;
+
+        color: var(--charcoal);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-nav > a::after {
+        content: "›";
+        font-family: sans-serif;
+        font-size: 22px;
+        color: var(--burgundy-soft);
+        font-weight: 300;
+    }
+
+    .main-nav > a.active {
+        color: var(--burgundy);
+    }
+
+    .main-nav .sale-link {
+        color: var(--burgundy) !important;
+    }
+
+    .mobile-nav-account {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        margin-top: auto;
+        padding-top: 25px;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .mobile-nav-account a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        color: var(--charcoal);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .5px;
+        text-decoration: none;
+    }
+
+
+    /* DRAWER BACKDROP */
+
+    .menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+
+        background: rgba(35, 21, 22, .48);
+        border: none;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity .35s,
+            visibility .35s;
+    }
+
+    .menu-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 540px;
+        padding: 70px 25px;
+    }
+
+    .hero-content {
+        max-width: 540px;
+    }
+
+
+    /* BRAND INTRO */
+
+    .brand-intro {
+        padding: 75px 25px;
+    }
+
+
+    /* COLLECTIONS */
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .category-card {
+        min-height: 340px;
+    }
+
+
+    /* NEW ARRIVALS */
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 13px;
+    }
+
+    .product-image {
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+
+    /* PROMOTIONAL SECTION */
+
+    .promo-banner {
+        min-height: 390px;
+        padding: 55px 25px;
+    }
+
+
+    /* BRAND VALUES */
+
+    .brand-values {
+        padding: 65px 25px;
+    }
+
+
+    /* NEWSLETTER */
+
+    .newsletter {
+        padding: 65px 25px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 25px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .header-container {
+        min-height: 66px;
+        padding: 0 15px;
+    }
+
+    .menu-toggle {
+        left: 15px;
+    }
+
+    .logo-monogram {
+        font-size: 18px;
+    }
+
+    .logo-name {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .header-actions {
+        gap: 10px;
+        padding-left: 30px;
+    }
+
+    .icon-button {
+        width: 21px;
+    }
+
+    .icon-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .announcement-bar {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 10px 8px;
+    }
+
+    .hero {
+        min-height: 490px;
+        padding: 65px 20px;
+    }
+
+    .brand-intro {
+        padding: 60px 20px;
+    }
+
+    .category-grid {
+        gap: 10px;
+    }
+
+    .category-card {
+        min-height: 260px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 23px 11px;
+    }
+
+    .product-image {
+        aspect-ratio: 3 / 4;
+    }
+
+    .product-info h3 {
+        font-size: 12px;
+    }
+
+    .promo-banner {
+        min-height: 340px;
+        padding: 45px 20px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .header-container {
+        padding: 0 11px;
+    }
+
+    .menu-toggle {
+        left: 11px;
+    }
+
+    .header-actions {
+        gap: 7px;
+        padding-left: 25px;
+    }
+
+    .logo-name {
+        letter-spacing: 1.5px;
+    }
+
+    .category-card {
+        min-height: 225px;
+    }
+
+    .product-grid {
+        gap: 20px 9px;
+    }
+
+}
+
+/* MOBILE HERO IMAGE POSITION */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 720px;
+        align-items: flex-start;
+        padding: 65px 7%;
+
+        background-position: 78% center;
+        background-size: auto 100%;
+        background-repeat: no-repeat;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(35, 21, 22, 0.72) 0%,
+            rgba(35, 21, 22, 0.45) 42%,
+            rgba(35, 21, 22, 0.05) 100%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-caption {
+        z-index: 2;
+    }
+}
+
+/* REDUCE HEADER HEIGHT */
+@media (min-width: 769px) {
+    .main-header .header-container {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header .header-container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+/* MOBILE COLLECTIONS — SINGLE COLUMN */
+@media (max-width: 768px) {
+    .categories .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   HUE — MOBILE HEADER FINAL LAYOUT
+   Shared by homepage and shop
+========================================= */
+
+@media (max-width: 768px) {
+
+    .main-header .header-container {
+        position: relative;
+        display: flex !important;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+        min-height: 76px;
+        padding: 10px 18px !important;
+    }
+
+    /* CENTRED LOGO */
+    .main-header .logo {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 5;
+        margin: 0 !important;
+    }
+
+    .main-header .logo img {
+        display: block;
+        width: 82px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    /* RIGHT-SIDE ICONS */
+    .main-header .header-actions {
+        position: static !important;
+        margin-left: auto !important;
+        padding: 0 !important;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        z-index: 6;
+    }
+
+    .main-header .header-actions > .icon-button,
+    .main-header .header-actions > .account-menu-wrapper {
+        flex-shrink: 0;
+    }
+
+    .main-header .icon-button {
+        width: 23px;
+        height: 30px;
+    }
+
+    .main-header .icon-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    /* MENU BUTTON — LEFT SIDE */
+    .main-header .menu-toggle {
+        display: flex !important;
+        position: absolute !important;
+        left: 18px !important;
+        top: 50% !important;
+        right: auto !important;
+        transform: translateY(-50%) !important;
+        width: 28px;
+        height: 32px;
+        padding: 0;
+        z-index: 7;
+    }
+
+    .main-header .menu-toggle svg {
+        width: 23px;
+        height: 23px;
+    }
+}
+
+@media (max-width: 420px) {
+    .main-header .header-container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .main-header .menu-toggle {
+        left: 14px !important;
+    }
+
+    .main-header .header-actions {
+        gap: 9px;
+    }
+
+    .main-header .logo img {
+        width: 75px;
+        height: 56px;
+    }
+}
+/* =========================================
+   MOBILE MENU — COMPACT SPACING
+========================================= */
+
+@media (max-width: 768px) {
+
+    .main-nav {
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 24px 24px;
+        gap: 0;
+    }
+
+    .mobile-nav-top {
+        flex-shrink: 0;
+        padding: 17px 0;
+        margin-bottom: 5px;
+    }
+
+    .main-nav > a {
+        flex-shrink: 0;
+        padding: 13px 0;
+        font-size: 11px;
+    }
+
+    .mobile-nav-account {
+        flex-shrink: 0;
+        margin-top: 18px;
+        padding-top: 17px;
+        gap: 12px;
+    }
+
+    .mobile-nav-account a {
+        min-height: 30px;
+        font-size: 11px;
+    }
+
+    .close-menu {
+        padding: 4px;
+        line-height: 1;
+    }
+}
+
+/* NEWSLETTER — MOBILE FIX */
+@media (max-width: 480px) {
+    .newsletter-form {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 100%;
+        padding: 4px 5px 4px 12px;
+        gap: 4px;
+        box-sizing: border-box;
+    }
+
+    .newsletter-form input {
+        display: block;
+        flex: 1 1 0%;
+        width: 1px;
+        min-width: 0;
+        padding: 11px 3px;
+        font-size: 10px;
+        box-sizing: border-box;
+    }
+
+    .newsletter-form button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        padding: 10px 8px;
+        margin: 0;
+        font-size: 7px;
+        letter-spacing: 0;
+        gap: 3px;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+
+    .newsletter-form button span {
+        font-size: 10px;
+    }
+}

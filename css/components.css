@@ -1,0 +1,410 @@
+
+/* =========================================================
+   HUE THE BRAND — REUSABLE COMPONENTS
+   Modern Feminine Luxury
+========================================================= */
+
+
+/* =========================================================
+   1. PRODUCT CARDS
+========================================================= */
+
+.product-card {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+    background: transparent;
+    transition: transform 0.35s ease;
+    overflow: visible;
+    padding-bottom: 18px;
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--cream);
+    border-radius: 48% 48% 5px 5px / 20% 20% 5px 5px;
+}
+
+/* Fine outer frame */
+
+.product-image::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    z-index: 2;
+    border: 1px solid rgba(246, 241, 233, 0.85);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: inset 0.4s ease;
+}
+
+/* Inner frame */
+
+.product-image::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    z-index: 2;
+    border: 1px solid rgba(198, 179, 155, 0.75);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: inset 0.4s ease;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.75s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.045);
+}
+
+.product-card:hover .product-image::before {
+    inset: 10px;
+}
+
+.product-card:hover .product-image::after {
+    inset: 14px;
+}
+
+/* Product label */
+
+.product-label {
+    position: absolute;
+    top: 19px;
+    left: 17px;
+    z-index: 3;
+    padding: 7px 11px;
+    background: var(--cream-light);
+    color: var(--burgundy);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+/* Product information */
+
+.product-info {
+    padding: 17px 3px 5px;
+    text-align: left;
+}
+
+.product-info h3 {
+    margin-bottom: 7px;
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+}
+
+.product-info p {
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Future Add to Bag pill.
+   The button will be added to the product HTML in home.js. */
+
+.product-add-button {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    z-index: 4;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 11px 22px;
+    border: 1px solid var(--champagne);
+    border-radius: 50px;
+    background: var(--cream-light);
+    color: var(--burgundy);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    box-shadow: 0 5px 18px rgba(61, 25, 35, 0.08);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.product-add-button:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--cream);
+    box-shadow: 0 7px 20px rgba(61, 25, 35, 0.16);
+}
+
+
+/* =========================================================
+   2. BUTTON INTERACTIONS
+========================================================= */
+
+.primary-button,
+.secondary-button {
+    position: relative;
+    overflow: hidden;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+.primary-button span,
+.secondary-button span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.primary-button:hover span,
+.secondary-button:hover span {
+    transform: translateX(4px);
+}
+
+.text-link,
+.view-all {
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.text-link:hover,
+.view-all:hover {
+    color: var(--burgundy-soft);
+    border-color: var(--burgundy-soft);
+}
+
+
+/* =========================================================
+   3. COLLECTION CARD INTERACTIONS
+========================================================= */
+
+.category-card {
+    transition: background-position 0.7s ease;
+}
+
+.category-card::before {
+    transition: opacity 0.4s ease;
+}
+
+.category-card:hover::before {
+    opacity: 0.8;
+}
+
+.category-overlay h3,
+.category-overlay span {
+    transition: transform 0.35s ease;
+}
+
+.category-card:hover .category-overlay h3 {
+    transform: translateY(-4px);
+}
+
+.category-card:hover .category-overlay span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   4. NEWSLETTER INTERACTIONS
+========================================================= */
+
+.newsletter-form {
+    transition: border-color 0.3s ease;
+}
+
+.newsletter-form:focus-within {
+    border-color: var(--burgundy-soft);
+}
+
+.newsletter-form button {
+    transition:
+        color 0.3s ease,
+        letter-spacing 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    color: var(--burgundy-soft);
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   5. FOOTER INTERACTIONS
+========================================================= */
+
+.footer-grid a {
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-grid a:hover {
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   6. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   7. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-image img,
+    .product-image::before,
+    .product-image::after,
+    .primary-button,
+    .secondary-button,
+    .category-card,
+    .category-overlay h3,
+    .category-overlay span,
+    .footer-grid a {
+        transition: none !important;
+    }
+
+    .product-card:hover .product-image img {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   8. HOMEPAGE ENTRANCE ANIMATIONS
+========================================================= */
+
+/* Hero elements enter softly on page load */
+
+.hero-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: hueHeroEntrance 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+    animation-delay: calc(var(--animation-order, 0) * 0.16s + 0.15s);
+}
+
+@keyframes hueHeroEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Scroll reveal starting position */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.8s cubic-bezier(0.2, 0.65, 0.3, 1),
+        transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+
+    transition-delay: calc(var(--reveal-order, 0) * 0.12s);
+}
+
+/* Visible state */
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Slightly slower reveal for large campaign sections */
+
+.promo-content > .scroll-reveal {
+    transition-duration: 1s;
+}
+
+
+/* =========================================================
+   9. ANIMATION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-animate,
+    .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+/* HUE PRODUCT IMAGE FRAME */
+.product-card .product-image {
+    background: #EDE4E2;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-card .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* PRODUCT CARD — ADD TO BAG */
+.product-card .product-add-button {
+    background: var(--burgundy);
+    color: #FFFFFF;
+    border: 1px solid var(--burgundy);
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.product-card .product-add-button:hover:not(:disabled) {
+    background: #FFFFFF;
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+/* SELECTION POPUP — ADD TO BAG */
+.hue-popup-add {
+    background: var(--burgundy);
+    color: #FFFFFF;
+    border-color: var(--burgundy);
+}
+
+.hue-popup-add:hover:not(:disabled) {
+    background: #FFFFFF;
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+}

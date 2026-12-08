@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Review your HUE THE BRAND order details before completing your secure payment.">
+
+    <title>Review Your Order | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/store-header.css">
+    <link rel="stylesheet" href="css/order-review.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/order-review.js" defer></script>
+</head>
+
+<body class="order-review-body">
+
+    <div class="announcement-bar">
+        COMPLIMENTARY DELIVERY ON ORDERS ABOVE ₦100,000
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+
+            <nav class="main-nav" id="mainNav">
+
+                <div class="mobile-nav-top">
+                    <span>MENU</span>
+                    <button class="close-menu" id="closeMenu" aria-label="Close menu">&times;</button>
+                </div>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Women</a>
+                <a href="shop.html">Men</a>
+                <a href="shop.html">Accessories</a>
+                <a href="shop.html">New Arrivals</a>
+                <a href="shop.html" class="sale-link">Sale</a>
+
+                <div class="mobile-nav-account" id="mobileAccountArea">
+                    <a href="login.html" id="mobileLoginLink">Sign in</a>
+                    <a href="signup.html" id="mobileSignupLink">Create account</a>
+                </div>
+
+            </nav>
+
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+
+            <div class="header-actions">
+
+                <a href="favourites.html"
+                   class="icon-button favourites-header-button"
+                   aria-label="My favourites">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/>
+                    </svg>
+                    <span class="favourites-count" hidden>0</span>
+                </a>
+
+                <div class="account-menu-wrapper" id="accountMenuWrapper">
+                    <button class="account-avatar" id="accountButton"
+                        type="button" aria-label="My account" aria-expanded="false">
+                        <span>R</span>
+                    </button>
+
+                    <div class="account-dropdown" id="accountDropdown" hidden>
+                        <div class="account-dropdown-heading">
+                            <strong id="dropdownCustomerName">My Account</strong>
+                            <span id="dropdownCustomerEmail"></span>
+                        </div>
+
+                        <a href="account.html">My account</a>
+                        <a href="orders.html">My orders</a>
+                        <button type="button" id="headerLogoutButton">Sign out</button>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="icon-button bag-button" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 7h18M3 12h18M3 17h18"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <button class="menu-backdrop" id="menuBackdrop"
+        aria-label="Close navigation menu"></button>
+
+
+    <main class="review-page">
+
+        <!-- INTRO -->
+        <section class="review-hero">
+
+            <div class="review-hero-copy">
+                <p class="eyebrow">THE FINAL LOOK</p>
+                <h1>One last <em>look.</em></h1>
+                <p>
+                    Take a moment to review your selection and delivery details
+                    before completing your order.
+                </p>
+            </div>
+
+            <div class="checkout-progress">
+                <div class="progress-step completed">
+                    <span class="progress-number">01</span>
+                    <span>Bag</span>
+                </div>
+
+                <span class="progress-connector"></span>
+
+                <div class="progress-step completed">
+                    <span class="progress-number">02</span>
+                    <span>Details</span>
+                </div>
+
+                <span class="progress-connector"></span>
+
+                <div class="progress-step current">
+                    <span class="progress-number">03</span>
+                    <span>Review</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- REVIEW CONTENT -->
+        <div class="review-container">
+
+            <div class="review-layout">
+
+                <!-- LEFT SIDE -->
+                <section class="review-main">
+
+                    <!-- DELIVERY -->
+                    <div class="review-card">
+
+                        <div class="review-card-heading">
+                            <div class="review-card-title">
+                                <span class="review-index">01</span>
+                                <div>
+                                    <p class="review-kicker">ON ITS WAY TO YOU</p>
+                                    <h2>Delivery information</h2>
+                                </div>
+                            </div>
+
+                            <a href="checkout.html" class="review-edit-link">EDIT</a>
+                        </div>
+
+                        <div class="review-card-content" id="reviewDeliveryDetails"></div>
+
+                    </div>
+
+
+                    <!-- PAYMENT -->
+                    <div class="review-card">
+
+                        <div class="review-card-heading">
+                            <div class="review-card-title">
+                                <span class="review-index">02</span>
+                                <div>
+                                    <p class="review-kicker">SECURE CHECKOUT</p>
+                                    <h2>Payment method</h2>
+                                </div>
+                            </div>
+
+                            <a href="checkout.html" class="review-edit-link">EDIT</a>
+                        </div>
+
+                        <div class="review-card-content" id="reviewPaymentDetails"></div>
+
+                    </div>
+
+
+                    <!-- ITEMS -->
+                    <div class="review-card">
+
+                        <div class="review-card-heading">
+                            <div class="review-card-title">
+                                <span class="review-index">03</span>
+                                <div>
+                                    <p class="review-kicker">YOUR PERSONAL EDIT</p>
+                                    <h2>Order items</h2>
+                                </div>
+                            </div>
+
+                            <a href="cart.html" class="review-edit-link">EDIT BAG</a>
+                        </div>
+
+                        <div class="review-card-content" id="reviewOrderItems"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RIGHT SIDE -->
+                <aside class="review-summary">
+
+                    <div class="review-summary-topline">
+                        <span>YOUR SELECTION</span>
+                        <span>HUE / 02</span>
+                    </div>
+
+                    <h2>Almost <em>yours.</em></h2>
+
+                    <p class="review-summary-description">
+                        A considered selection, chosen by you.
+                    </p>
+
+                    <div class="review-summary-divider"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="reviewSubtotal">₦0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <strong id="reviewDeliveryFee">To be confirmed</strong>
+                    </div>
+
+                    <div class="review-summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Estimated total</span>
+                        <strong id="reviewTotal">₦0</strong>
+                    </div>
+
+                    <div class="review-delivery-note">
+                        <span class="review-note-dot"></span>
+                        <p>
+                            Final delivery charges will be confirmed before payment.
+                        </p>
+                    </div>
+
+                    <button type="button" id="confirmOrderBtn" class="place-order-btn">
+                        <span>PROCEED TO PAYMENT</span>
+                        <span class="review-button-arrow">→</span>
+                    </button>
+
+                    <div class="review-secure-note">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="10" width="16" height="11" rx="1"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                        </svg>
+                        <span>SECURE PAYMENT THROUGH PAYSTACK</span>
+                    </div>
+
+                    <a href="cart.html" class="review-back-link">
+                        ← Return to your shopping bag
+                    </a>
+
+                    <div class="review-brand-note">
+                        <span>HUE THE BRAND</span>
+                        <p>Elegance in every detail.</p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="review-footer">
+        <div class="review-footer-inner">
+            <span>HUE THE BRAND</span>
+            <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+            <span>MODERN STYLE. TIMELESS PRESENCE.</span>
+        </div>
+    </footer>
+
+</body>
+</html>

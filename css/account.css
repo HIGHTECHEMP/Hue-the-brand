@@ -1,0 +1,823 @@
+
+/* =========================================
+   HUE THE BRAND — ACCOUNT DASHBOARD
+========================================= */
+
+.account-page {
+    background: var(--cream-light);
+    color: var(--charcoal);
+}
+
+
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
+.account-container {
+    width: min(1320px, 90%);
+    margin: 55px auto 90px;
+}
+
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.account-welcome {
+    min-height: 270px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 48px 65px;
+    margin-bottom: 35px;
+    background:
+        radial-gradient(circle at 80% 50%, rgba(117,67,76,.45), transparent 35%),
+        linear-gradient(115deg, #3D1923, #54232F 60%, #75434C);
+    color: var(--cream);
+}
+
+.account-welcome-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.account-eyebrow {
+    margin: 0 0 13px;
+    color: var(--burgundy-soft);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.account-welcome .account-eyebrow {
+    color: var(--champagne);
+}
+
+.account-welcome h1 {
+    margin: 0 0 15px;
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 5vw, 57px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.account-welcome h1 em {
+    color: #E4C9C8;
+    font-weight: 400;
+}
+
+.account-welcome-copy > p:last-child {
+    margin: 0;
+    color: rgba(246,241,233,.78);
+    font-size: 12px;
+}
+
+.account-welcome-art {
+    position: absolute;
+    top: 50%;
+    right: 12%;
+    transform: translateY(-50%);
+    width: 235px;
+    height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(230,210,194,.35);
+    border-radius: 50%;
+    color: rgba(246,241,233,.78);
+    font-family: var(--font-heading);
+    z-index: 1;
+}
+
+.account-welcome-art span {
+    position: relative;
+    z-index: 2;
+    line-height: 1;
+}
+
+.welcome-art-top {
+    font-size: 43px;
+    letter-spacing: 5px;
+}
+
+.welcome-art-middle {
+    font-size: 15px;
+    letter-spacing: 7px;
+    margin: 5px 0;
+}
+
+.welcome-art-bottom {
+    font-size: 19px;
+    letter-spacing: 4px;
+}
+
+.welcome-art-circle {
+    position: absolute;
+    width: 185px;
+    height: 185px;
+    border: 1px solid rgba(230,210,194,.2);
+    border-radius: 50%;
+}
+
+.account-welcome-avatar {
+    display: none;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.account-sidebar {
+    position: sticky;
+    top: 25px;
+    padding: 25px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: 19px;
+}
+
+.sidebar-user-info {
+    min-width: 0;
+}
+
+.sidebar-user strong,
+.sidebar-user small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-user strong {
+    margin-bottom: 5px;
+    color: var(--charcoal);
+    font-size: 12px;
+}
+
+.sidebar-user small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.sidebar-label {
+    margin: 25px 0 10px;
+    color: var(--champagne);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.account-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-navigation a {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr) 15px;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    transition: background .25s ease, color .25s ease;
+}
+
+.account-navigation a > span:first-child {
+    color: var(--champagne);
+    font-size: 9px;
+}
+
+.account-navigation a:hover,
+.account-navigation a.active {
+    background: #F7EFED;
+    color: var(--burgundy);
+}
+
+.navigation-label {
+    min-width: 0;
+}
+
+.navigation-arrow {
+    opacity: 0;
+    color: var(--burgundy);
+    transition: opacity .2s ease;
+}
+
+.account-navigation a:hover .navigation-arrow,
+.account-navigation a.active .navigation-arrow {
+    opacity: 1;
+}
+
+.sidebar-logout {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 10px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.sidebar-logout span {
+    margin-right: 8px;
+    color: var(--burgundy);
+}
+
+.sidebar-logout:hover {
+    border-color: var(--burgundy);
+    color: var(--burgundy);
+}
+
+
+/* =========================================
+   MAIN DASHBOARD
+========================================= */
+
+.account-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.account-main > section {
+    background: #fff;
+    border: 1px solid var(--border);
+}
+
+
+/* =========================================
+   WELCOME CARD
+========================================= */
+
+.welcome-card {
+    padding: 35px 38px;
+}
+
+.welcome-card h2 {
+    margin: 0 0 12px;
+    color: var(--burgundy-dark);
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.welcome-card h2 span {
+    color: var(--burgundy-soft);
+}
+
+.welcome-card-copy > p:last-child {
+    max-width: 530px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.shop-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 23px;
+    color: var(--burgundy);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    transition: gap .25s ease;
+}
+
+.shop-link:hover {
+    gap: 24px;
+}
+
+
+/* =========================================
+   QUICK LINKS
+========================================= */
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.quick-card {
+    min-height: 205px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--champagne);
+}
+
+.quick-card-accent {
+    background: #F3E8E6;
+    border-color: #E8D7D5;
+}
+
+.quick-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quick-number {
+    color: var(--burgundy-soft);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.quick-card-icon {
+    color: var(--burgundy);
+    font-size: 18px;
+}
+
+.quick-card h3 {
+    margin: 24px 0 9px;
+    color: var(--burgundy-dark);
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.quick-card p {
+    max-width: 240px;
+    margin: 0 0 25px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.quick-card-link {
+    margin-top: auto;
+    color: var(--burgundy);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+
+/* =========================================
+   PERSONAL DETAILS
+========================================= */
+
+.profile-section {
+    padding: 32px 35px;
+}
+
+.profile-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-section-heading h2 {
+    margin: 0;
+    color: var(--burgundy-dark);
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.profile-section-heading > div > p:last-child {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.profile-section-number {
+    color: var(--champagne);
+    font-family: var(--font-heading);
+    font-size: 28px;
+}
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-field {
+    min-width: 0;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--charcoal);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profile-field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    outline: none;
+    background: #fff;
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-size: 12px;
+    transition: border-color .25s ease;
+}
+
+.profile-field input:focus {
+    border-color: var(--burgundy);
+}
+
+.profile-field input:disabled {
+    background: #F6F3EF;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.profile-field small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-width: 180px;
+    margin-top: 25px;
+    padding: 15px 19px;
+    border: 1px solid var(--burgundy);
+    background: var(--burgundy);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.save-button span {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.save-button:hover {
+    background: transparent;
+    color: var(--burgundy);
+}
+
+.save-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.profile-message {
+    display: none;
+    margin: 15px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.profile-message.success {
+    display: block;
+    color: #28633b;
+}
+
+.profile-message.error {
+    display: block;
+    color: #a32323;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.account-footer {
+    padding: 25px 5%;
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+.account-footer-inner {
+    width: min(1320px, 100%);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.account-footer-inner > span {
+    color: var(--burgundy);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.account-footer-inner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 9px;
+    text-align: center;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .account-container {
+        width: 92%;
+    }
+
+    .account-layout {
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .account-welcome {
+        padding: 40px;
+    }
+
+    .account-welcome-art {
+        right: 7%;
+        transform: translateY(-50%) scale(.85);
+    }
+
+    .welcome-card {
+        padding: 28px;
+    }
+
+    .profile-section {
+        padding: 27px;
+    }
+}
+
+
+/* =========================================
+   MOBILE — PURPOSE-DESIGNED LAYOUT
+========================================= */
+
+@media (max-width: 760px) {
+
+    .account-container {
+        width: 100%;
+        margin: 0 auto 55px;
+    }
+
+    .account-welcome {
+        min-height: 245px;
+        padding: 38px 7%;
+        margin-bottom: 22px;
+    }
+
+    .account-welcome h1 {
+        font-size: clamp(37px, 9vw, 49px);
+    }
+
+    .account-welcome-art {
+        right: -65px;
+        opacity: .45;
+        transform: translateY(-50%) scale(.75);
+    }
+
+    .account-welcome-avatar {
+        position: absolute;
+        right: 7%;
+        bottom: 25px;
+        z-index: 3;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(246,241,233,.6);
+        border-radius: 50%;
+        background: var(--cream);
+        color: var(--burgundy);
+        font-family: var(--font-heading);
+        font-size: 17px;
+    }
+
+    .account-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    /* Sidebar becomes a compact mobile account navigation */
+    .account-sidebar {
+        position: static;
+        width: 100%;
+        padding: 20px 6%;
+        border-left: 0;
+        border-right: 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-user {
+        padding-bottom: 17px;
+    }
+
+    .sidebar-avatar {
+        width: 39px;
+        height: 39px;
+    }
+
+    .sidebar-label {
+        margin: 18px 0 9px;
+    }
+
+    .account-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .account-navigation a {
+        min-height: 48px;
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 7px;
+        padding: 11px 9px;
+        background: #FAF7F3;
+        font-size: 10px;
+    }
+
+    .navigation-arrow {
+        display: none;
+    }
+
+    .sidebar-logout {
+        width: auto;
+        min-width: 135px;
+        margin-top: 17px;
+        padding: 11px 13px;
+    }
+
+    .account-main {
+        width: 100%;
+        padding: 0 5%;
+        gap: 16px;
+    }
+
+    .welcome-card {
+        padding: 27px 23px;
+    }
+
+    .welcome-card h2 {
+        font-size: 26px;
+    }
+
+    .welcome-card-copy > p:last-child {
+        font-size: 11px;
+    }
+
+    .shop-link {
+        font-size: 8px;
+        gap: 10px;
+    }
+
+    .quick-links {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .quick-card {
+        min-height: 175px;
+        padding: 21px;
+    }
+
+    .quick-card h3 {
+        margin-top: 18px;
+        font-size: 22px;
+    }
+
+    .profile-section {
+        padding: 25px 21px;
+    }
+
+    .profile-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .account-footer-inner {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .account-welcome {
+        min-height: 225px;
+        padding: 30px 6%;
+    }
+
+    .account-welcome h1 {
+        font-size: 35px;
+    }
+
+    .account-welcome-art {
+        right: -95px;
+        transform: translateY(-50%) scale(.65);
+    }
+
+    .account-sidebar {
+        padding: 18px 5%;
+    }
+
+    .account-navigation a {
+        font-size: 9px;
+        padding: 10px 7px;
+    }
+
+    .account-main {
+        padding: 0 4%;
+    }
+
+    .welcome-card {
+        padding: 23px 18px;
+    }
+
+    .profile-section {
+        padding: 22px 17px;
+    }
+
+    .save-button {
+        width: 100%;
+    }
+}

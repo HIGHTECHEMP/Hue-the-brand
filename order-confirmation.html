@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Your HUE THE BRAND order confirmation and details.">
+
+    <title>Order Confirmation | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/store-header.css">
+    <link rel="stylesheet" href="css/order-confirmation.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/order-confirmation.js" defer></script>
+</head>
+
+<body class="confirmation-body">
+
+    <div class="announcement-bar">
+        THANK YOU FOR CHOOSING HUE THE BRAND
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <nav class="main-nav" id="mainNav">
+
+                <div class="mobile-nav-top">
+                    <span>MENU</span>
+                    <button class="close-menu" id="closeMenu" aria-label="Close menu">&times;</button>
+                </div>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Women</a>
+                <a href="shop.html">Men</a>
+                <a href="shop.html">Accessories</a>
+                <a href="shop.html">New Arrivals</a>
+                <a href="shop.html" class="sale-link">Sale</a>
+
+                <div class="mobile-nav-account" id="mobileAccountArea">
+                    <a href="login.html" id="mobileLoginLink">Sign in</a>
+                    <a href="signup.html" id="mobileSignupLink">Create account</a>
+                </div>
+
+            </nav>
+
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+
+            <div class="header-actions">
+
+                <a href="favourites.html"
+                   class="icon-button favourites-header-button"
+                   aria-label="My favourites">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/>
+                    </svg>
+                    <span class="favourites-count" hidden>0</span>
+                </a>
+
+                <div class="account-menu-wrapper" id="accountMenuWrapper">
+                    <button class="account-avatar" id="accountButton"
+                        type="button" aria-label="My account" aria-expanded="false">
+                        <span>R</span>
+                    </button>
+
+                    <div class="account-dropdown" id="accountDropdown" hidden>
+                        <div class="account-dropdown-heading">
+                            <strong id="dropdownCustomerName">My Account</strong>
+                            <span id="dropdownCustomerEmail"></span>
+                        </div>
+
+                        <a href="account.html">My account</a>
+                        <a href="orders.html">My orders</a>
+                        <button type="button" id="headerLogoutButton">Sign out</button>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="icon-button bag-button" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 7h18M3 12h18M3 17h18"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <button class="menu-backdrop" id="menuBackdrop"
+        aria-label="Close navigation menu"></button>
+
+
+    <main class="confirmation-page">
+
+        <div class="confirmation-container">
+
+            <!-- CONFIRMATION INTRO -->
+            <section class="confirmation-intro">
+
+                <div class="confirmation-icon">
+                    <span>&#10003;</span>
+                </div>
+
+                <p class="confirmation-eyebrow">
+                    THANK YOU FOR SHOPPING WITH US
+                </p>
+
+                <h1>Your order, <em>beautifully chosen.</em></h1>
+
+                <p class="confirmation-message" id="confirmationMessage">
+                    Your order details are being loaded.
+                </p>
+
+                <div class="demo-status" id="confirmationStatus">
+                    CHECKING ORDER STATUS
+                </div>
+
+                <div class="order-reference">
+                    <span>YOUR ORDER REFERENCE</span>
+                    <strong id="orderReference">Loading...</strong>
+                </div>
+
+            </section>
+
+
+            <!-- ORDER CONTENT -->
+            <section class="confirmation-content">
+
+                <div class="confirmation-main">
+
+                    <div class="confirmation-card">
+                        <div class="confirmation-card-heading">
+                            <div>
+                                <p class="confirmation-card-kicker">YOUR SELECTION</p>
+                                <h2>Items in your order</h2>
+                            </div>
+                            <span class="confirmation-card-number">01</span>
+                        </div>
+
+                        <div id="confirmationItems"></div>
+                    </div>
+
+
+                    <div class="confirmation-card">
+                        <div class="confirmation-card-heading">
+                            <div>
+                                <p class="confirmation-card-kicker">ON ITS WAY TO YOU</p>
+                                <h2>Delivery information</h2>
+                            </div>
+                            <span class="confirmation-card-number">02</span>
+                        </div>
+
+                        <div id="confirmationDelivery"></div>
+                    </div>
+
+
+                    <div class="confirmation-card">
+                        <div class="confirmation-card-heading">
+                            <div>
+                                <p class="confirmation-card-kicker">PAYMENT DETAILS</p>
+                                <h2>Payment information</h2>
+                            </div>
+                            <span class="confirmation-card-number">03</span>
+                        </div>
+
+                        <div id="confirmationPayment"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <aside class="confirmation-summary">
+
+                    <div class="confirmation-summary-topline">
+                        <span>HUE / ORDER SUMMARY</span>
+                        <span class="summary-decoration">✳</span>
+                    </div>
+
+                    <h2>The details.</h2>
+
+                    <p class="confirmation-summary-intro">
+                        A little overview of your purchase.
+                    </p>
+
+                    <div class="confirmation-summary-divider"></div>
+
+                    <div class="confirmation-summary-row">
+                        <span>Subtotal</span>
+                        <strong id="confirmationSubtotal">₦0</strong>
+                    </div>
+
+                    <div class="confirmation-summary-row">
+                        <span>Delivery fee</span>
+                        <strong id="confirmationDeliveryFee">₦0</strong>
+                    </div>
+
+                    <div class="confirmation-summary-divider"></div>
+
+                    <div class="confirmation-summary-total">
+                        <span>Order total</span>
+                        <strong id="confirmationTotal">₦0</strong>
+                    </div>
+
+                    <p class="confirmation-summary-note" id="confirmationSummaryNote">
+                        Your order total is shown above.
+                    </p>
+
+                    <div class="confirmation-summary-brand">
+                        <span>HUE THE BRAND</span>
+                        <p>Elegance in every detail.</p>
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- PAGE ACTIONS -->
+            <section class="confirmation-actions">
+
+                <a href="shop.html" class="continue-shopping-btn">
+                    <span>CONTINUE SHOPPING</span>
+                    <span class="button-arrow">→</span>
+                </a>
+
+                <a href="index.html" class="back-home-link">
+                    Return to homepage
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- <footer class="checkout-footer">
+        <div class="checkout-footer-inner">
+            <span>HUE THE BRAND</span>
+            <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+            <span>MODERN STYLE. TIMELESS PRESENCE.</span>
+        </div>
+    </footer> -->
+ <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo logo-placeholder">
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+
+          <p>Modern femininity. Considered style. An expression of you.</p>
+        </div>
+
+        <div>
+          <h3>EXPLORE</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+        </div>
+
+        <div>
+          <h3>CLIENT CARE</h3>
+          <a href="#">Contact Us</a>
+          <a href="#">Delivery Information</a>
+          <a href="#">Returns & Refunds</a>
+          <a href="#">FAQs</a>
+        </div>
+
+        <div>
+          <h3>THE BRAND</h3>
+          <a href="#">Our Story</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Hue The Brand. All rights reserved.</p>
+
+        <p>MADE FOR YOUR EXPRESSION.</p>
+      </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Discover the HUE THE BRAND collection. Explore modern fashion, considered details and timeless style."
+    />
+
+    <title>Product Details | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/product-detail.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/product-detail.js" defer></script>
+  </head>
+
+  <body>
+    <div class="announcement-bar">FREE DELIVERY ON ORDERS ABOVE ₦100,000</div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My Account</a>
+              <a href="my-orders.html">My Orders</a>
+              <a href="track-order.html">Track Order</a>
+              <a href="account.html#settings">Account Settings</a>
+              <button type="button" id="headerLogoutButton">Log Out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+      tabindex="-1"
+    ></button>
+
+    <!-- PRODUCT CONTENT -->
+
+    <main class="product-page">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span id="breadcrumbProduct">Product</span>
+      </div>
+
+      <section class="product-detail-layout" id="productDetails">
+        <div class="product-gallery">
+          <div class="main-product-image">
+            <img id="mainProductImage" src="" alt="Product photograph" />
+          </div>
+
+          <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+        </div>
+
+        <div class="product-information">
+          <p class="product-category" id="productCategory"></p>
+
+          <h1 id="productName">Loading product...</h1>
+
+          <div class="detail-price" id="productPrice"></div>
+
+          <p class="product-description" id="productDescription"></p>
+
+          <div class="selection-group">
+            <div class="selection-heading">
+              <h3>Colour</h3>
+              <span id="selectedColour"></span>
+            </div>
+
+            <div class="colour-options" id="colourOptions"></div>
+          </div>
+
+          <div class="selection-group">
+            <div class="selection-heading">
+              <h3>Select size</h3>
+              <button type="button" class="size-guide" id="openSizeGuide">
+                Size guide
+              </button>
+            </div>
+
+            <div class="size-options" id="sizeOptions"></div>
+          </div>
+
+          <div class="selection-group">
+            <h3>Quantity</h3>
+
+            <div class="quantity-control">
+              <button
+                type="button"
+                id="decreaseQuantity"
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+
+              <span id="quantity">1</span>
+
+              <button
+                type="button"
+                id="increaseQuantity"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <p class="detail-stock" id="stockMessage"></p>
+
+          <button type="button" class="add-to-cart-button" id="addToCart">
+            ADD TO BAG
+          </button>
+
+          <p class="cart-feedback" id="cartFeedback" aria-live="polite"></p>
+
+          <div class="product-extra-information">
+            <div>
+              <strong>Delivery & Returns</strong>
+              <p>
+                Delivery information and return policies will be available at
+                checkout.
+              </p>
+            </div>
+
+            <div>
+              <strong>Product Information</strong>
+              <p>Product availability is subject to stock confirmation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATED PRODUCTS -->
+
+      <section class="related-products">
+        <h2>You may also like</h2>
+
+        <div class="shop-product-grid" id="relatedProducts"></div>
+      </section>
+    </main>
+
+    <!-- SIZE GUIDE MODAL -->
+
+    <div class="size-guide-modal" id="sizeGuideModal" hidden>
+      <div class="size-guide-backdrop" id="sizeGuideBackdrop"></div>
+
+      <div
+        class="size-guide-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sizeGuideTitle"
+      >
+        <button
+          type="button"
+          class="size-guide-close"
+          id="closeSizeGuide"
+          aria-label="Close size guide"
+        >
+          &times;
+        </button>
+
+        <p class="eyebrow">FIND YOUR FIT</p>
+
+        <h2 id="sizeGuideTitle">Size Guide</h2>
+
+        <p id="sizeGuideDescription">
+          Use this guide to help you select your size.
+        </p>
+
+        <div class="size-guide-table-wrap">
+          <table id="sizeGuideTable">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="2">Select a product to view its size guide.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html"
+               class="footer-logo"
+               aria-label="HUE THE BRAND Home">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+
+            <p>Elegance in every detail.</p>
+        </div>
+
+        <div>
+            <h3>SHOP</h3>
+            <a href="shop.html?category=Women">Women</a>
+            <a href="shop.html?category=Men">Men</a>
+            <a href="shop.html?category=Accessories">Accessories</a>
+        </div>
+
+        <div>
+            <h3>HELP</h3>
+            <a href="#">Contact Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Returns</a>
+        </div>
+
+        <div>
+            <h3>ABOUT</h3>
+            <a href="#">Our Story</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+    </div>
+</footer>
+
+  </body>
+</html>

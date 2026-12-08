@@ -1,0 +1,532 @@
+
+/* =========================================
+   HUE THE BRAND — PAYMENT CALLBACK
+========================================= */
+
+.payment-callback-body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--cream-light, #FBF9F5);
+    color: var(--charcoal, #302A28);
+    font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+.payment-callback-container {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 6% 25px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.payment-callback-container::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(217, 191, 192, .24),
+        rgba(217, 191, 192, 0) 70%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   BRAND HEADER
+========================================= */
+
+.callback-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.callback-brand a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callback-brand img {
+    display: block;
+    width: 145px;
+    max-width: 45vw;
+    height: auto;
+    object-fit: contain;
+}
+
+.callback-brand > span {
+    color: var(--muted, #81766E);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.payment-callback-content {
+    width: 100%;
+    max-width: 540px;
+    padding: 60px 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid rgba(230, 221, 210, .9);
+    box-shadow: 0 20px 65px rgba(61, 25, 35, .055);
+}
+
+.callback-icon-wrap {
+    margin-bottom: 30px;
+}
+
+.callback-icon-ring {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(198, 179, 155, .75);
+    border-radius: 50%;
+    background: var(--cream-light, #FBF9F5);
+}
+
+.callback-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--burgundy, #54232F);
+    color: white;
+    font-size: 27px;
+}
+
+.callback-loader {
+    width: 23px;
+    height: 23px;
+    display: block;
+    border: 2px solid rgba(255, 255, 255, .3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: callbackSpin .8s linear infinite;
+}
+
+@keyframes callbackSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.callback-eyebrow {
+    margin: 0 0 15px;
+    color: var(--burgundy-soft, #75434C);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+}
+
+.payment-callback-content h1 {
+    margin: 0 0 18px;
+    color: var(--burgundy-dark, #3D1923);
+    font-family: var(--font-heading, "Playfair Display", serif);
+    font-size: clamp(34px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.payment-callback-content h1 em {
+    color: var(--burgundy-soft, #75434C);
+    font-weight: 400;
+}
+
+.callback-message {
+    max-width: 390px;
+    margin: 0;
+    color: var(--muted, #81766E);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   PROGRESS INDICATOR
+========================================= */
+
+.callback-progress {
+    width: 100%;
+    max-width: 230px;
+    height: 2px;
+    margin: 32px 0 25px;
+    overflow: hidden;
+    background: var(--border, #E6DDD2);
+}
+
+.callback-progress-line {
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: var(--burgundy, #54232F);
+    animation: callbackProgress 1.8s ease-in-out infinite;
+}
+
+@keyframes callbackProgress {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+
+/* =========================================
+   CONTINUE BUTTON
+========================================= */
+
+.callback-button {
+    width: 100%;
+    max-width: 340px;
+    min-height: 56px;
+    padding: 15px 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border: 1px solid var(--burgundy, #54232F);
+    background: var(--burgundy, #54232F);
+    color: white;
+    font-family: var(--font-body, "DM Sans", sans-serif);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+
+.callback-button:hover {
+    background: transparent;
+    color: var(--burgundy, #54232F);
+}
+
+.callback-button-arrow {
+    font-size: 19px;
+    font-weight: 400;
+    transition: transform .3s ease;
+}
+
+.callback-button:hover .callback-button-arrow {
+    transform: translateX(4px);
+}
+
+.callback-button[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.callback-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 30px;
+    color: var(--muted, #81766E);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+}
+
+.security-icon {
+    color: var(--champagne, #C6B39B);
+    font-size: 9px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.callback-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border, #E6DDD2);
+    text-align: center;
+}
+
+.callback-footer > span:first-child {
+    color: var(--burgundy, #54232F);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.callback-footer p {
+    margin: 0;
+    color: var(--muted, #81766E);
+    font-family: var(--font-heading, "Playfair Display", serif);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.callback-footer > span:last-child {
+    margin-top: 5px;
+    color: var(--muted, #81766E);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MOBILE — PURPOSE-DESIGNED LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .payment-callback-container {
+        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: flex-start;
+        padding: 28px 20px 22px;
+    }
+
+    .callback-brand {
+        margin-bottom: auto;
+        padding-bottom: 35px;
+    }
+
+    .callback-brand img {
+        width: 125px;
+    }
+
+    .payment-callback-content {
+        width: 100%;
+        max-width: 420px;
+        padding: 42px 22px 35px;
+        margin: auto 0;
+    }
+
+    .callback-icon-wrap {
+        margin-bottom: 25px;
+    }
+
+    .callback-icon-ring {
+        width: 76px;
+        height: 76px;
+    }
+
+    .callback-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .payment-callback-content h1 {
+        font-size: clamp(31px, 9vw, 39px);
+    }
+
+    .callback-message {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .callback-progress {
+        margin: 27px 0 22px;
+    }
+
+    .callback-button {
+        min-height: 54px;
+        font-size: 8px;
+        padding: 14px 15px;
+    }
+
+    .callback-security-note {
+        margin-top: 25px;
+        font-size: 7px;
+        letter-spacing: 1.1px;
+    }
+
+    .callback-footer {
+        margin-top: auto;
+        padding-top: 22px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .payment-callback-container {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .payment-callback-content {
+        padding: 35px 17px 29px;
+    }
+
+    .callback-brand img {
+        width: 112px;
+    }
+
+    .callback-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.7px;
+    }
+
+    .payment-callback-content h1 {
+        font-size: 30px;
+    }
+
+    .callback-button {
+        font-size: 7px;
+        letter-spacing: .7px;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .callback-loader,
+    .callback-progress-line {
+        animation: none;
+    }
+
+    .callback-button,
+    .callback-button-arrow {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   PAYMENT CALLBACK — FINAL SPACING FIX
+========================================= */
+
+/* Reduce the logo and remove excess header space */
+.callback-brand {
+    gap: 5px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+}
+
+.callback-brand img {
+    width: 105px !important;
+    max-width: 32vw;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+/* Keep the icon perfectly centred inside its circle */
+.callback-icon-wrap {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 25px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callback-icon-ring {
+    width: 88px !important;
+    height: 88px !important;
+    min-width: 88px;
+    min-height: 88px;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.callback-icon {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px;
+    min-height: 58px;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.callback-icon > span:not(.callback-loader) {
+    display: block;
+    line-height: 1;
+    margin: 0;
+}
+
+.callback-loader {
+    flex-shrink: 0;
+}
+
+/* Reduce overall top and bottom spacing */
+.payment-callback-container {
+    padding-top: 20px;
+    padding-bottom: 18px;
+}
+
+/* Mobile refinement */
+@media (max-width: 600px) {
+    .payment-callback-container {
+        padding: 16px 18px 18px;
+    }
+
+    .callback-brand {
+        padding-bottom: 15px !important;
+    }
+
+    .callback-brand img {
+        width: 88px !important;
+        max-height: 35px;
+    }
+
+    .callback-icon-wrap,
+    .callback-icon-ring {
+        width: 76px;
+        height: 76px;
+    }
+
+    .callback-icon-ring {
+        width: 76px !important;
+        height: 76px !important;
+        min-width: 76px;
+        min-height: 76px;
+    }
+
+    .callback-icon {
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px;
+        min-height: 52px;
+    }
+}

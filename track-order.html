@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order | Fashion Store</title>
+  <link rel="stylesheet" href="css/track-order.css">
+</head>
+<body>
+
+  <header class="tracking-header">
+    <a href="index.html" class="brand">FASHION STORE</a>
+    <a href="index.html" class="back-link">Back to shopping</a>
+  </header>
+
+  <main class="tracking-container">
+    <section class="tracking-intro">
+      <span class="eyebrow">ORDER SUPPORT</span>
+      <h1>Track your order</h1>
+      <p>Enter your order reference and the email address you used at checkout to see your order's latest status.</p>
+    </section>
+
+    <section class="tracking-card">
+      <form id="trackingForm">
+        <div class="form-group">
+          <label for="orderReference">Order reference</label>
+          <input
+            type="text"
+            id="orderReference"
+            placeholder="e.g. FS-20261205-12345678"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="trackingEmail">Email address</label>
+          <input
+            type="email"
+            id="trackingEmail"
+            placeholder="Enter the email used at checkout"
+            required
+          >
+        </div>
+
+        <button type="submit" id="trackButton">Track order</button>
+      </form>
+
+      <p id="trackingMessage" class="tracking-message" aria-live="polite"></p>
+    </section>
+
+    <section id="orderResult" class="order-result" hidden>
+      <div class="result-heading">
+        <div>
+          <span class="eyebrow">ORDER DETAILS</span>
+          <h2 id="resultReference"></h2>
+        </div>
+        <span id="orderStatus" class="status-badge"></span>
+      </div>
+
+      <div class="tracking-progress" id="trackingProgress">
+        <div class="progress-step" data-status="pending">
+          <span class="step-dot"></span>
+          <span>Order received</span>
+        </div>
+        <div class="progress-step" data-status="processing">
+          <span class="step-dot"></span>
+          <span>Processing</span>
+        </div>
+        <div class="progress-step" data-status="dispatched">
+          <span class="step-dot"></span>
+          <span>Dispatched</span>
+        </div>
+        <div class="progress-step" data-status="delivered">
+          <span class="step-dot"></span>
+          <span>Delivered</span>
+        </div>
+      </div>
+
+      <div id="cancelledNotice" class="cancelled-notice" hidden>
+        This order has been cancelled. Please contact the store if you need assistance.
+      </div>
+
+      <div class="result-section">
+        <h3>Items ordered</h3>
+        <div id="trackedItems"></div>
+      </div>
+
+      <div class="result-section">
+        <h3>Payment summary</h3>
+        <div class="summary-row">
+          <span>Payment method</span>
+          <strong id="resultPaymentMethod"></strong>
+        </div>
+        <div class="summary-row">
+          <span>Payment status</span>
+          <strong id="resultPaymentStatus"></strong>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="resultSubtotal"></strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery fee</span>
+          <strong id="resultDeliveryFee"></strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="resultTotal"></strong>
+        </div>
+      </div>
+
+      <p class="order-date" id="resultDate"></p>
+    </section>
+
+    <p class="tracking-help">
+      Having trouble tracking your order? Please contact our customer support.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/track-order.js"></script>
+</body>
+</html>

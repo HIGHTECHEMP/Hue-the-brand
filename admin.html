@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUE THE BRAND | Administration</title>
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-section">
+        <div class="login-card">
+            <p class="eyebrow">HUE THE BRAND</p>
+            <h1>Welcome back</h1>
+            <p class="muted">Sign in to manage your store.</p>
+
+            <form id="loginForm">
+                <label>Email address</label>
+                <input type="email" id="adminEmail" required>
+
+                <label>Password</label>
+                <input type="password" id="adminPassword" required>
+
+                <button type="submit" id="loginButton">Sign in</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span>HUE THE BRAND</span>
+                <small>ADMINISTRATION</small>
+            </div>
+
+            <nav>
+                <button class="nav-link active" data-section="overview">Overview</button>
+                <button class="nav-link" data-section="products">Products</button>
+                <button class="nav-link" data-section="orders">Orders</button>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">Sign out</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">STORE MANAGEMENT</p>
+                    <h1 id="pageTitle">Overview</h1>
+                </div>
+                <span id="adminEmailDisplay"></span>
+            </header>
+
+            <p id="dashboardMessage" class="message"></p>
+
+            <!-- OVERVIEW -->
+            <section id="overviewSection" class="page-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total products</span>
+                        <strong id="totalProducts">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total orders</span>
+                        <strong id="totalOrders">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Pending orders</span>
+                        <strong id="pendingOrders">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Low-stock products</span>
+                        <strong id="lowStock">0</strong>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Recent orders</h2>
+                    <div id="recentOrders" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section id="productsSection" class="page-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Products</h2>
+                        <p class="muted">Manage your store catalogue and inventory.</p>
+                    </div>
+                    <button id="addProductButton">Add product</button>
+                </div>
+
+                <div id="productFormPanel" class="panel hidden">
+                    <h2 id="productFormTitle">Add a product</h2>
+
+                    <form id="productForm" class="product-form">
+                        <input type="hidden" id="productId">
+
+                        <div class="form-grid">
+                            <div>
+                                <label>Product name</label>
+                                <input id="productName" required>
+                            </div>
+
+                            <div>
+                                <label>Category</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select category</option>
+                                    <option value="Men">Men's Clothing</option>
+                                    <option value="Women">Women's Clothing</option>
+                                    <option value="Shoes">Shoes</option>
+                                    <option value="Accessories">Accessories</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Price (₦)</label>
+                                <input type="number" id="productPrice" min="0" required>
+                            </div>
+
+                            <div>
+                                <label>Original price (₦), if on sale</label>
+                                <input type="number" id="productOldPrice" min="0">
+                            </div>
+
+                            <div>
+                                <label>Stock quantity</label>
+                                <input type="number" id="productStock" min="0" required>
+                            </div>
+                        </div>
+
+                        <!-- MAIN PRODUCT IMAGE -->
+                        <div class="image-upload-area">
+                            <h3 class="form-subheading">Main product image</h3>
+
+                            <label for="productImageFile">Choose main image</label>
+                            <input
+                                type="file"
+                                id="productImageFile"
+                                accept="image/jpeg,image/png,image/webp,image/avif"
+                            >
+
+                            <small class="image-upload-help">
+                                JPG, PNG, WebP or AVIF. Maximum 5 MB per image.
+                                Uploads to Cloudflare R2 when you save.
+                            </small>
+
+                            <img
+                                id="productImagePreview"
+                                class="image-preview hidden"
+                                alt="Main product preview"
+                            >
+
+                            <p id="productImageStatus" class="message"></p>
+
+                            <label for="productImage">
+                                Main image URL
+                            </label>
+                            <input
+                                id="productImage"
+                                placeholder="Automatically filled after upload"
+                            >
+                        </div>
+
+                        <!-- ADDITIONAL PRODUCT IMAGES -->
+                        <div class="image-upload-area">
+                            <h3 class="form-subheading">Additional product images</h3>
+
+                            <label for="additionalProductImages">
+                                Choose additional images
+                            </label>
+
+                            <input
+                                type="file"
+                                id="additionalProductImages"
+                                accept="image/jpeg,image/png,image/webp,image/avif"
+                                multiple
+                            >
+
+                            <small class="image-upload-help">
+                                Add different angles and close-up details of this product.
+                            </small>
+
+                            <div id="additionalImagesPreview"></div>
+                            <p id="additionalImagesStatus" class="message"></p>
+                        </div>
+
+                        <!-- PRODUCT SIZES -->
+                        <div class="product-options-area">
+                            <h3 class="form-subheading">Available sizes</h3>
+
+                            <div id="clothingSizesPanel" class="option-panel hidden">
+                                <h3>Clothing sizes</h3>
+                                <p class="image-upload-help">
+                                    Select only the sizes available for this clothing item.
+                                </p>
+
+                                <div class="size-checkboxes">
+                                    <label><input type="checkbox" name="productSize" value="XS"> XS</label>
+                                    <label><input type="checkbox" name="productSize" value="S"> S</label>
+                                    <label><input type="checkbox" name="productSize" value="M"> M</label>
+                                    <label><input type="checkbox" name="productSize" value="L"> L</label>
+                                    <label><input type="checkbox" name="productSize" value="XL"> XL</label>
+                                    <label><input type="checkbox" name="productSize" value="XXL"> XXL</label>
+                                </div>
+                            </div>
+
+                            <div id="shoeSizesPanel" class="option-panel hidden">
+                                <h3>Shoe sizes — EU</h3>
+                                <p class="image-upload-help">
+                                    Select the EU shoe sizes available for this product.
+                                </p>
+
+                                <div class="size-checkboxes">
+                                    <label><input type="checkbox" name="productSize" value="36"> 36</label>
+                                    <label><input type="checkbox" name="productSize" value="37"> 37</label>
+                                    <label><input type="checkbox" name="productSize" value="38"> 38</label>
+                                    <label><input type="checkbox" name="productSize" value="39"> 39</label>
+                                    <label><input type="checkbox" name="productSize" value="40"> 40</label>
+                                    <label><input type="checkbox" name="productSize" value="41"> 41</label>
+                                    <label><input type="checkbox" name="productSize" value="42"> 42</label>
+                                    <label><input type="checkbox" name="productSize" value="43"> 43</label>
+                                    <label><input type="checkbox" name="productSize" value="44"> 44</label>
+                                    <label><input type="checkbox" name="productSize" value="45"> 45</label>
+                                    <label><input type="checkbox" name="productSize" value="46"> 46</label>
+                                </div>
+                            </div>
+
+                            <p id="noSizesMessage" class="image-upload-help">
+                                Select a category to configure product sizes.
+                            </p>
+                        </div>
+
+                        <!-- COLOUR VARIANTS -->
+                        <div class="product-options-area">
+                            <h3 class="form-subheading">Colour variants</h3>
+
+                            <p class="image-upload-help">
+                                Add each available colour and upload images showing that
+                                specific colour. Customers will see the matching images
+                                when they select a colour.
+                            </p>
+
+                            <div id="colourVariantsContainer"></div>
+
+                            <button
+                                type="button"
+                                id="addColourVariantButton"
+                                class="secondary-button"
+                            >
+                                + Add colour
+                            </button>
+
+                            <p id="colourVariantsStatus" class="message"></p>
+                        </div>
+
+                        <!-- PRODUCT SETTINGS -->
+                        <label class="check-label">
+                            <input type="checkbox" id="productIsNew">
+                            New arrival
+                        </label>
+
+                        <label class="check-label">
+                            <input type="checkbox" id="productIsBestSeller">
+                            Best seller
+                        </label>
+
+                        <label class="check-label">
+                            <input type="checkbox" id="productIsActive" checked>
+                            Active on store
+                        </label>
+
+                        <div class="form-actions">
+                            <button type="submit" id="saveProductButton">
+                                Save product
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelProductButton"
+                                class="secondary-button"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+
+                        <p id="productMessage" class="message"></p>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div id="productsTable" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section id="ordersSection" class="page-section hidden">
+                <h2>Orders</h2>
+                <p class="muted">
+                    View customer orders and update fulfilment status.
+                </p>
+
+                <div class="panel">
+                    <div id="ordersTable" class="table-wrap"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#F6F1E9">
+    <meta name="description" content="Secure payment verification for HUE THE BRAND orders.">
+
+    <title>Payment Verification | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment-callback.css">
+</head>
+
+<body class="payment-callback-body">
+
+    <main class="payment-callback-container">
+
+        <div class="callback-brand">
+            <a href="index.html" aria-label="HUE THE BRAND homepage">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+            <span>MODERN STYLE. TIMELESS PRESENCE.</span>
+        </div>
+
+        <section class="payment-callback-content">
+
+            <div class="callback-icon-wrap">
+                <div class="callback-icon-ring">
+                    <div id="callbackIcon" class="callback-icon">
+                        <span class="callback-loader"></span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="callback-eyebrow">HUE / SECURE CHECKOUT</p>
+
+            <h1 id="callbackStatus">Verifying <em>payment.</em></h1>
+
+            <p id="callbackMessage" class="callback-message">
+                Please wait while we securely verify your transaction.
+                Do not close this page.
+            </p>
+
+            <div class="callback-progress">
+                <span class="callback-progress-line"></span>
+            </div>
+
+            <button id="callbackButton" class="callback-button" hidden>
+                <span>CONTINUE TO ORDER CONFIRMATION</span>
+                <span class="callback-button-arrow">→</span>
+            </button>
+
+            <div class="callback-security-note">
+                <span class="security-icon">◆</span>
+                <span>SECURE PAYMENT VERIFICATION</span>
+            </div>
+
+        </section>
+
+        <footer class="callback-footer">
+            <span>HUE THE BRAND</span>
+            <p>Elegance in every detail.</p>
+            <span>© 2026 HUE THE BRAND</span>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/payment-callback.js" defer></script>
+
+</body>
+</html>

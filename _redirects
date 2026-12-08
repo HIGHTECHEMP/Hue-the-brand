@@ -1,0 +1,16 @@
+/login          /login.html          200
+/signup         /signup.html         200
+/account        /account.html        200
+/my-orders      /my-orders.html      200
+/track-order    /track-order.html    200
+/forgot-password /forgot-password.html 200
+/reset-password /reset-password.html 200
+/product        /product.html        200
+/cart           /cart.html           200
+/checkout       /checkout.html       200
+/order-review   /order-review.html   200
+/order-confirmation /order-confirmation.html 200
+/payment-callback /payment-callback.html 200
+/admin          /admin.html          200
+/terms          /terms.html          200
+/privacy        /privacy.html        200

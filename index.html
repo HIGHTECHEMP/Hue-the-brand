@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Discover Hue The Brand — premium contemporary fashion for the modern woman. Explore thoughtfully curated collections and signature pieces."
+    />
+    <meta name="theme-color" content="#F6F1E9" />
+
+    <title>Hue The Brand | Modern Elegance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/home.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/animations.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">FREE DELIVERY ON ORDERS ABOVE ₦100,000</div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html" class="active">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <!-- LOGO PLACEHOLDER -->
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <!-- CUSTOMER ACCOUNT -->
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="my-orders.html" class="account-dropdown-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" />
+                  <path d="M3 7.5 12 12l9-4.5" />
+                  <path d="M12 12v9" />
+                  <path d="m7.5 5.25 9 4.5" />
+                </svg>
+
+                <span>My Orders</span>
+              </a>
+
+              <a href="track-order.html" class="account-dropdown-link">
+                <svg
+                  xmlns="http://w3.org"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"
+                  />
+                  <path d="M15 18H9" />
+                  <path
+                    d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+                  />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+
+                <span>Track Order</span>
+              </a>
+
+              <a href="account-settings.html" class="account-dropdown-link">
+                <svg
+                  xmlns="http://w3.org"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+
+                <span>Account Settings</span>
+              </a>
+
+              <a href="support.html" class="account-dropdown-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
+                  <path
+                    d="M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6H4ZM20 13h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6h1Z"
+                  />
+                  <path d="M18 19a6 6 0 0 1-6 3h-2" />
+                </svg>
+                <span>Contact Support</span>
+              </a>
+
+              <button
+                type="button"
+                id="headerLogoutButton"
+                class="account-dropdown-link account-logout"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 17l5-5-5-5M15 12H3" />
+                  <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                </svg>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+      tabindex="-1"
+    ></button>
+
+    <main>
+      <!-- HERO CAMPAIGN -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-subtitle">THE HUE EDIT · 01</p>
+
+          <h1>
+            Elegance<br />
+            in every<br />
+            detail.
+          </h1>
+
+          <p class="hero-description">
+            Thoughtfully curated fashion for the woman who makes an impression
+            without saying a word.
+          </p>
+
+          <a href="shop.html" class="primary-button">
+            DISCOVER THE COLLECTION
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-caption">
+          <span>HUE THE BRAND</span>
+          <span>MODERN STYLE</span>
+        </div>
+      </section>
+
+      <!-- BRAND INTRODUCTION -->
+      <section class="brand-intro section-container">
+        <p class="eyebrow">A STUDY IN STYLE</p>
+
+        <h2>
+          Not simply what you wear.<br />
+          <span>How you make it yours.</span>
+        </h2>
+
+        <p>
+          A considered collection of contemporary pieces, designed to bring
+          confidence, individuality and effortless elegance into every wardrobe.
+        </p>
+
+        <a href="shop.html" class="text-link">
+          EXPLORE HUE
+          <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- SIGNATURE COLLECTIONS -->
+      <section class="categories section-container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DISCOVER YOUR NEXT FAVOURITE</p>
+            <h2>Curated for you..</h2>
+          </div>
+
+          <a href="shop.html" class="view-all"> VIEW ALL COLLECTIONS → </a>
+        </div>
+
+        <div class="category-grid">
+          <a
+            href="shop.html?category=Women"
+            class="category-card women-category"
+          >
+            <div class="category-overlay">
+              <p>THE WOMAN'S EDIT</p>
+              <h3>WOMEN</h3>
+              <span>DISCOVER COLLECTION →</span>
+            </div>
+          </a>
+
+          <a
+            href="shop.html?category=Accessories"
+            class="category-card accessories-category"
+          >
+            <div class="category-overlay">
+              <p>THE FINISHING TOUCH</p>
+              <h3>ACCESSORIES</h3>
+              <span>DISCOVER COLLECTION →</span>
+            </div>
+          </a>
+
+          <a href="shop.html?category=Men" class="category-card men-category">
+            <div class="category-overlay">
+              <p>THE MODERN EDIT</p>
+              <h3>MEN</h3>
+              <span>DISCOVER COLLECTION →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- NEW ARRIVALS -->
+      <section class="products-section section-container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">JUST ARRIVED</p>
+            <h2>New & noteworthy.</h2>
+          </div>
+
+          <a href="shop.html?filter=new" class="view-all">
+            VIEW ALL PIECES →
+          </a>
+        </div>
+
+        <div class="product-grid" id="homeNewArrivals">
+          <p>Discovering the latest pieces...</p>
+        </div>
+      </section>
+
+      <!-- BEST SELLERS -->
+      <section class="products-section section-container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE HUE FAVOURITES</p>
+            <h2>Most wanted.</h2>
+          </div>
+
+          <a href="shop.html?filter=bestsellers" class="view-all">
+            VIEW ALL PIECES →
+          </a>
+        </div>
+
+        <div class="product-grid" id="homeBestSellers">
+          <p>Discovering the HUE favourites...</p>
+        </div>
+      </section>
+
+      <!-- BRAND VALUES -->
+      <section class="brand-values section-container">
+        <div class="brand-value">
+          <span class="value-number">01</span>
+          <h3>CONSIDERED STYLE</h3>
+          <p>
+            Thoughtfully selected pieces, defined by quality, detail and
+            individuality.
+          </p>
+        </div>
+
+        <div class="brand-value">
+          <span class="value-number">02</span>
+          <h3>TIMELESS EXPRESSION</h3>
+          <p>Distinctive fashion that moves beyond trends and seasons.</p>
+        </div>
+
+        <div class="brand-value">
+          <span class="value-number">03</span>
+          <h3>STYLE YOUR WAY</h3>
+          <p>Personal expression without boundaries, for every individual.</p>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter section-container">
+        <p class="eyebrow">A NOTE FROM HUE</p>
+
+        <h2>Something worth staying<br />in touch for.</h2>
+
+        <p>
+          Be among the first to discover new arrivals, collection releases and
+          considered updates from HUE THE BRAND.
+        </p>
+
+        <form class="newsletter-form">
+          <input
+            type="email"
+            placeholder="Enter your email address"
+            aria-label="Your email address"
+            required
+          />
+
+          <button type="submit">JOIN THE LIST <span>→</span></button>
+        </form>
+
+        <span class="newsletter-note">
+          A little inspiration, delivered occasionally.
+        </span>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo logo-placeholder">
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+
+          <p>Modern femininity. Considered style. An expression of you.</p>
+        </div>
+
+        <div>
+          <h3>EXPLORE</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+        </div>
+
+        <div>
+          <h3>CLIENT CARE</h3>
+          <a href="#">Contact Us</a>
+          <a href="#">Delivery Information</a>
+          <a href="#">Returns & Refunds</a>
+          <a href="#">FAQs</a>
+        </div>
+
+        <div>
+          <h3>THE BRAND</h3>
+          <a href="#">Our Story</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Hue The Brand. All rights reserved.</p>
+
+        <p>MADE FOR YOUR EXPRESSION.</p>
+      </div>
+    </footer>
+  </body>
+</html>

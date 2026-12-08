@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Favourites | HUE THE BRAND</title>
+    <meta
+      name="description"
+      content="Explore your saved pieces at HUE THE BRAND."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/favourites.css" />
+  </head>
+
+  <body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+      <p>Elegance in every detail.</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My Account</a>
+              <a href="my-orders.html">My Orders</a>
+              <a href="track-order.html">Track Order</a>
+              <a href="account.html#settings">Account Settings</a>
+              <button type="button" id="headerLogoutButton">Log Out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <!-- FAVOURITES -->
+    <main class="favourites-page">
+      <div class="favourites-heading">
+        <p class="eyebrow">YOUR PERSONAL EDIT</p>
+        <h1>My Favourites</h1>
+        <p>Your most-loved pieces, all in one place.</p>
+      </div>
+
+      <div class="favourites-grid" id="favouritesGrid"></div>
+
+      
+<div class="favourites-empty" id="favouritesEmpty">
+    <div class="empty-favourites-content">
+
+        <div class="empty-heart-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 53S7 37 7 21C7 12 18 6 27 14L32 19L37 14C46 6 57 12 57 21C57 37 32 53 32 53Z"/>
+            </svg>
+        </div>
+
+        <p class="empty-eyebrow">YOUR PERSONAL EDIT</p>
+
+        <h2>A little space for things you love.</h2>
+
+        <p class="empty-description">
+            Your favourite pieces will be waiting here whenever
+            you're ready. Explore the collection and save the
+            styles that speak to you.
+        </p>
+
+        <a href="shop.html" class="favourites-shop-link">
+            DISCOVER THE COLLECTION
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+</div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a
+            href="index.html"
+            class="footer-logo"
+            aria-label="HUE THE BRAND Home"
+          >
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+          <p>Elegance in every detail.</p>
+        </div>
+
+        <div>
+          <h3>SHOP</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+        </div>
+
+        <div>
+          <h3>HELP</h3>
+          <a href="#">Contact Us</a>
+          <a href="#">Delivery Information</a>
+          <a href="#">Returns</a>
+        </div>
+
+        <div>
+          <h3>ABOUT</h3>
+          <a href="#">Our Story</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+
+    <script src="js/supabase.js" defer></script>
+    <script src="js/favourites.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/favourites-page.js" defer></script>
+  </body>
+</html>
