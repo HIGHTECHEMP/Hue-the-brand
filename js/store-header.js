@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="mobile-support-section">
-                    <a href="support.html" class="mobile-account-link">
+                    <a href="contact.html" class="mobile-account-link">
                         <span class="mobile-link-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="mobile-support-section">
-                    <a href="support.html" class="mobile-account-link">
+                    <a href="contact.html" class="mobile-account-link">
                         <span class="mobile-link-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
