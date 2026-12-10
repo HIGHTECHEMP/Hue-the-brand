@@ -71,28 +71,21 @@ html {
 ===================================== */
 
 /* Keep the destination visible, but faded and blurred */
+
 html.hue-page-pending body {
     visibility: visible !important;
-
-    opacity: 0.45;
-    filter: blur(4px);
-
+    opacity: .45;
     pointer-events: none;
     user-select: none;
-
-    transition:
-        opacity 0.35s ease,
-        filter 0.35s ease;
+    transition: opacity .35s ease;
 }
 
-/* Restore the destination when ready */
 html:not(.hue-page-pending) body {
     opacity: 1;
-    filter: blur(0);
-    transition:
-        opacity 0.35s ease,
-        filter 0.35s ease;
+    filter: none;
+    transition: opacity .35s ease;
 }
+
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {

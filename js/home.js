@@ -65,7 +65,7 @@ function addHomePopupStyles() {
         .hue-popup-overlay {
             position: fixed;
             inset: 0;
-            z-index: 9999;
+            z-index: 10000001;
             display: flex;
             align-items: center;
             justify-content: center;
