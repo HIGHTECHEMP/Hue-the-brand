@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f5f1">
+
+    <title>Account Settings | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/store-header.css">
+    <link rel="stylesheet" href="css/account-settings.css">
+    <link rel="stylesheet" href="css/page-loader.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/account-settings.js" defer></script>
+    <script src="js/page-loader.js"></script>
+</head>
+
+<body class="account-settings-page">
+
+    <div class="announcement-bar">
+        <p>FREE DELIVERY ON ORDERS ABOVE ₦100,000</p>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <button class="menu-toggle" id="menuToggle" type="button"
+                    aria-label="Open account settings menu"
+                    aria-controls="mainNav"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+
+            <!-- Desktop navigation -->
+            <nav class="main-nav" id="mainNav">
+
+                <div class="mobile-settings-links">
+                    <span class="mobile-settings-heading">ACCOUNT SETTINGS</span>
+
+                    <a href="#personalDetails">Personal details</a>
+                    <a href="#deliveryAddress">Delivery address</a>
+                    <a href="#passwordSection">Change password</a>
+
+                    <button type="button" class="mobile-settings-signout settings-signout-button">
+                        Sign out
+                    </button>
+                </div>
+
+                <a class="desktop-settings-nav" href="index.html">Home</a>
+                <a class="desktop-settings-nav" href="shop.html">Shop</a>
+                <a class="desktop-settings-nav" href="shop.html?category=men">Men</a>
+                <a class="desktop-settings-nav" href="shop.html?category=women">Women</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="account-menu">
+                    <button class="account-button" id="accountButton" type="button" aria-label="Account menu">
+                        <span class="account-initials" id="accountInitials">HU</span>
+                    </button>
+
+                    <div class="account-dropdown" id="accountDropdown" hidden>
+                        <div class="account-dropdown-user">
+                            <strong id="customerName">My Account</strong>
+                            <span id="customerEmail"></span>
+                        </div>
+
+                        <a href="my-orders.html">My Orders</a>
+                        <a href="order-status.html">Track Order</a>
+                        <a href="account-settings.html">Account Settings</a>
+                        <a href="support.html">Support</a>
+
+                        <button type="button" id="logoutButton">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <main class="settings-page">
+
+        <div class="settings-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Account Settings</span>
+        </div>
+
+        <section class="settings-intro">
+            <span class="settings-eyebrow">YOUR HUE ACCOUNT</span>
+            <h1>Account <em>Settings</em></h1>
+            <p>Manage your personal details and preferred delivery address.</p>
+        </section>
+
+        <div id="settingsPageMessage" class="settings-notice"
+             role="status" aria-live="polite" hidden></div>
+
+        <div class="settings-layout">
+
+            <aside class="settings-sidebar">
+                <span class="settings-sidebar-label">ACCOUNT SETTINGS</span>
+
+                <a href="#personalDetails" class="settings-side-link active">
+                    Personal details
+                </a>
+
+                <a href="#deliveryAddress" class="settings-side-link">
+                    Delivery address
+                </a>
+
+                <a href="#passwordSection" class="settings-side-link">
+                    Change password
+                </a>
+
+                <button type="button" class="settings-logout settings-signout-button">
+                    Sign out
+                </button>
+            </aside>
+
+            <div class="settings-content">
+
+                <!-- PERSONAL DETAILS -->
+                <section class="settings-card" id="personalDetails">
+                    <div class="settings-card-heading">
+                        <div>
+                            <span class="settings-eyebrow">YOUR INFORMATION</span>
+                            <h2>Personal details</h2>
+                            <p>Keep your contact information up to date.</p>
+                        </div>
+                    </div>
+
+                    <form id="profileForm" class="settings-form">
+                        <div class="settings-fields-grid">
+
+                            <div class="settings-field">
+                                <label for="settingsFullName">Full name</label>
+                                <input type="text" id="settingsFullName"
+                                       autocomplete="name" required>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="settingsEmail">Email address</label>
+                                <input type="email" id="settingsEmail"
+                                       autocomplete="email" readonly>
+                                <small>Your account email cannot be changed here.</small>
+                            </div>
+
+                            <div class="settings-field settings-field-full">
+                                <label for="settingsPhone">Phone number</label>
+                                <input type="tel" id="settingsPhone"
+                                       autocomplete="tel"
+                                       placeholder="Enter your phone number" required>
+                            </div>
+
+                        </div>
+
+                        <div id="profileMessage" class="settings-form-message"
+                             role="status" aria-live="polite" hidden></div>
+
+                        <button type="submit" id="saveProfileButton"
+                                class="settings-primary-button">
+                            Save personal details
+                        </button>
+                    </form>
+                </section>
+
+                <!-- DELIVERY ADDRESS -->
+                <section class="settings-card" id="deliveryAddress">
+                    <div class="settings-card-heading">
+                        <div>
+                            <span class="settings-eyebrow">DELIVERY PREFERENCE</span>
+                            <h2>Usual delivery address</h2>
+                            <p>
+                                Save an address to make future checkouts easier.
+                                You can still change it for each order.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="addressForm" class="settings-form">
+                        <div class="settings-fields-grid">
+
+                            <div class="settings-field settings-field-full">
+                                <label for="settingsAddress">Street address</label>
+                                <input type="text" id="settingsAddress"
+                                       autocomplete="street-address"
+                                       placeholder="House number, street name">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="settingsCity">City / Town</label>
+                                <input type="text" id="settingsCity"
+                                       autocomplete="address-level2"
+                                       placeholder="City or town">
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="settingsState">State</label>
+                                <input type="text" id="settingsState"
+                                       autocomplete="address-level1"
+                                       placeholder="State">
+                            </div>
+
+                            <div class="settings-field settings-field-full">
+                                <label for="settingsLandmark">
+                                    Nearby landmark <span>(optional)</span>
+                                </label>
+                                <input type="text" id="settingsLandmark"
+                                       placeholder="A nearby landmark">
+                            </div>
+
+                        </div>
+
+                        <div id="addressMessage" class="settings-form-message"
+                             role="status" aria-live="polite" hidden></div>
+
+                        <button type="submit" id="saveAddressButton"
+                                class="settings-primary-button">
+                            Save delivery address
+                        </button>
+                    </form>
+                </section>
+
+                <!-- CHANGE PASSWORD -->
+                <section class="settings-card" id="passwordSection">
+                    <div class="settings-card-heading">
+                        <div>
+                            <span class="settings-eyebrow">ACCOUNT SECURITY</span>
+                            <h2>Change password</h2>
+                            <p>Choose a strong password to keep your account secure.</p>
+                        </div>
+                    </div>
+
+                    <form id="changePasswordForm" class="settings-form">
+                        <div class="settings-fields-grid">
+
+                            <div class="settings-field settings-field-full">
+                                <label for="currentPassword">Current password</label>
+                                <div class="settings-password-wrap">
+                                    <input type="password" id="currentPassword"
+                                           autocomplete="current-password" required>
+                                    <button type="button"
+                                            class="settings-password-toggle"
+                                            data-target="currentPassword">Show</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="newPassword">New password</label>
+                                <div class="settings-password-wrap">
+                                    <input type="password" id="newPassword"
+                                           autocomplete="new-password"
+                                           minlength="8" required>
+                                    <button type="button"
+                                            class="settings-password-toggle"
+                                            data-target="newPassword">Show</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="confirmPassword">Confirm new password</label>
+                                <div class="settings-password-wrap">
+                                    <input type="password" id="confirmPassword"
+                                           autocomplete="new-password"
+                                           minlength="8" required>
+                                    <button type="button"
+                                            class="settings-password-toggle"
+                                            data-target="confirmPassword">Show</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="passwordMessage" class="settings-form-message"
+                             role="status" aria-live="polite" hidden></div>
+
+                        <button type="submit" id="changePasswordButton"
+                                class="settings-primary-button">
+                            Update password
+                        </button>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="settings-footer">
+        <div>
+            <a href="index.html" class="settings-footer-logo">HUE THE BRAND.</a>
+            <p>Elegance in every detail.</p>
+        </div>
+
+        <div class="settings-footer-links">
+            <a href="contact.html">Support</a>
+            <a href="delivery.html">Delivery</a>
+            <a href="returns.html">Returns</a>
+            <a href="privacy-policy.html">Privacy</a>
+        </div>
+        
+
+        <small>© <span id="settingsYear"></span> HUE THE BRAND. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

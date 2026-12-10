@@ -94,41 +94,122 @@ function formatProduct(data) {
   };
 }
 
+
+   
+
 async function loadProduct() {
-  if (!productId) {
-    showProductNotFound();
-    return;
-  }
+  let shouldLoadRelated = false;
 
   try {
-    const { data, error } = await window.supabaseClient
-      .from("products")
-      .select("*")
-      .eq("id", productId)
-      .eq("is_active", true)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
+    if (!productId) {
       showProductNotFound();
       return;
     }
 
-    product = formatProduct(data);
+    let prefetched = null;
+
+    try {
+      const saved = sessionStorage.getItem("hueProductPrefetch");
+
+      if (saved) {
+        const parsed = JSON.parse(saved);
+
+        if (String(parsed.id) === String(productId)) {
+          prefetched = parsed;
+        }
+
+        sessionStorage.removeItem("hueProductPrefetch");
+      }
+    } catch (error) {
+      console.warn("Could not read prefetched product:", error);
+      sessionStorage.removeItem("hueProductPrefetch");
+    }
+
+    if (prefetched) {
+      product = formatProduct(prefetched.product);
+    } else {
+      if (!window.supabaseClient) {
+        throw new Error("Supabase client is not available.");
+      }
+
+      const { data, error } = await window.supabaseClient
+        .from("products")
+        .select("*")
+        .eq("id", productId)
+        .eq("is_active", true)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        showProductNotFound();
+        return;
+      }
+
+      product = formatProduct(data);
+    }
 
     renderProduct();
-    loadRelatedProducts();
+
+    // Wait for the main product image, not every thumbnail.
+    await waitForMainProductImage();
+
+    shouldLoadRelated = true;
+
   } catch (error) {
     console.error("Product loading error:", error);
 
     document.getElementById("productDetails").innerHTML = `
-            <h2>Unable to load this product.</h2>
-            <p>Please check your connection and try again.</p>
-            <a href="shop.html">Return to shop</a>
-        `;
+      <h2>Unable to load this product.</h2>
+      <p>Please check your connection and try again.</p>
+      <a href="shop.html">Return to shop</a>
+    `;
+
+  } finally {
+    // Reveal the product page once its essential content is ready.
+    window.huePageReady?.();
+
+    // Related products load after the main page is visible.
+    if (shouldLoadRelated) {
+      loadRelatedProducts();
+    }
   }
 }
+
+
+function waitForMainProductImage() {
+  return new Promise(resolve => {
+    if (!mainImage || !mainImage.src) {
+      resolve();
+      return;
+    }
+
+    if (mainImage.complete) {
+      resolve();
+      return;
+    }
+
+    let finished = false;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+
+      clearTimeout(timeout);
+      mainImage.removeEventListener("load", finish);
+      mainImage.removeEventListener("error", finish);
+
+      resolve();
+    };
+
+    const timeout = setTimeout(finish, 3500);
+
+    mainImage.addEventListener("load", finish, { once: true });
+    mainImage.addEventListener("error", finish, { once: true });
+  });
+}
+
+
 
 function showProductNotFound() {
   document.getElementById("productDetails").innerHTML = `
@@ -507,67 +588,168 @@ function updateCartCount() {
 }
 
 // RELATED PRODUCTS FROM SUPABASE
-async function loadRelatedProducts() {
-  const container = document.getElementById("relatedProducts");
 
-  container.innerHTML = "<p>Loading related products...</p>";
 
-  try {
-    const { data, error } = await window.supabaseClient
-      .from("products")
-      .select("id, name, category, price, image_url")
-      .eq("is_active", true)
-      .eq("category", product.category)
-      .neq("id", product.id)
-      .limit(4);
-
-    if (error) throw error;
+function renderRelatedProducts(data) {
+    const container = document.getElementById("relatedProducts");
 
     container.innerHTML = "";
 
     if (!data || data.length === 0) {
-      container.innerHTML = "<p>No related products available.</p>";
-      return;
+        container.innerHTML = "<p>No related products available.</p>";
+        return;
     }
 
-    data.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "shop-product-card";
+    data.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "shop-product-card";
 
-      const link = document.createElement("a");
-      link.href = `product.html?id=${encodeURIComponent(item.id)}`;
+        const link = document.createElement("a");
+        link.href = `product.html?id=${encodeURIComponent(item.id)}`;
 
-      const imageWrapper = document.createElement("div");
-      imageWrapper.className = "shop-product-image";
+        const imageWrapper = document.createElement("div");
+        imageWrapper.className = "shop-product-image";
 
-      const image = document.createElement("img");
-      image.src = item.image_url || "";
-      image.alt = item.name;
-      image.loading = "lazy";
+        const image = document.createElement("img");
+        image.src = item.image_url || "";
+        image.alt = item.name;
+        image.loading = "lazy";
 
-      imageWrapper.appendChild(image);
+        imageWrapper.appendChild(image);
 
-      const info = document.createElement("div");
-      info.className = "shop-product-info";
+        const info = document.createElement("div");
+        info.className = "shop-product-info";
 
-      const name = document.createElement("h3");
-      name.textContent = item.name;
+        const name = document.createElement("h3");
+        name.textContent = item.name;
 
-      const price = document.createElement("p");
-      price.className = "product-price";
-      price.textContent = formatProductPrice(item.price);
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = formatProductPrice(item.price);
 
-      info.append(name, price);
-      link.append(imageWrapper, info);
-      card.appendChild(link);
+        info.append(name, price);
+        link.append(imageWrapper, info);
+        card.appendChild(link);
 
-      container.appendChild(card);
+        container.appendChild(card);
     });
-  } catch (error) {
-    console.error("Related products error:", error);
-    container.innerHTML = "<p>Unable to load related products.</p>";
-  }
 }
 
+async function loadRelatedProducts() {
+    const container = document.getElementById("relatedProducts");
+
+    container.innerHTML = "<p>Loading related products...</p>";
+
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("products")
+            .select("id, name, category, price, image_url")
+            .eq("is_active", true)
+            .eq("category", product.category)
+            .neq("id", product.id)
+            .limit(4);
+
+        if (error) throw error;
+
+        renderRelatedProducts(data || []);
+
+    } catch (error) {
+        console.error("Related products error:", error);
+        container.innerHTML = "<p>Unable to load related products.</p>";
+    }
+}
+
+  
+ 
 updateCartCount();
 loadProduct();
+
+
+/* RELATED PRODUCTS CAROUSEL ARROWS */
+function initRelatedProductsCarousel() {
+    const section = document.querySelector(".related-products");
+    const grid = section?.querySelector(".shop-product-grid");
+
+    if (!section || !grid || section.dataset.carouselReady === "true") {
+        return;
+    }
+
+    section.dataset.carouselReady = "true";
+
+    const controls = document.createElement("div");
+    controls.className = "related-carousel-controls";
+
+    controls.innerHTML = `
+        <button class="related-carousel-arrow related-carousel-prev"
+                type="button"
+                aria-label="Previous products">
+            &#8592;
+        </button>
+
+        <button class="related-carousel-arrow related-carousel-next"
+                type="button"
+                aria-label="Next products">
+            &#8594;
+        </button>
+    `;
+
+    section.appendChild(controls);
+
+    const previousButton = controls.querySelector(".related-carousel-prev");
+    const nextButton = controls.querySelector(".related-carousel-next");
+
+    function updateButtons() {
+        const maxScroll = grid.scrollWidth - grid.clientWidth;
+
+        previousButton.disabled = grid.scrollLeft <= 2;
+        nextButton.disabled = grid.scrollLeft >= maxScroll - 2;
+
+        controls.style.display = maxScroll > 5 ? "flex" : "none";
+    }
+
+    function scrollProducts(direction) {
+        const firstCard = grid.querySelector(".shop-product-card");
+        const gap = 18;
+
+        const scrollAmount = firstCard
+            ? (firstCard.getBoundingClientRect().width + gap) * 2
+            : grid.clientWidth * 0.8;
+
+        grid.scrollBy({
+            left: direction * scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+    previousButton.addEventListener("click", () => {
+        scrollProducts(-1);
+    });
+
+    nextButton.addEventListener("click", () => {
+        scrollProducts(1);
+    });
+
+    grid.addEventListener("scroll", updateButtons, { passive: true });
+
+    window.addEventListener("resize", updateButtons);
+
+    const observer = new MutationObserver(updateButtons);
+    observer.observe(grid, { childList: true });
+
+    updateButtons();
+}
+
+/* Wait until related products have been added to the page */
+const relatedProductsObserver = new MutationObserver(() => {
+    if (document.querySelector(".related-products .shop-product-grid")) {
+        initRelatedProductsCarousel();
+        relatedProductsObserver.disconnect();
+    }
+});
+
+relatedProductsObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+});
+
+initRelatedProductsCarousel();

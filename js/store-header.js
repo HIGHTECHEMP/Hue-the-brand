@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw error;
             }
 
-            window.location.href = "index.html";
+            window.hueNavigate("index.html");
 
         } catch (error) {
             console.error("Logout failed:", error);

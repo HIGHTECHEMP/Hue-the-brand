@@ -173,3 +173,4 @@ trackingForm.addEventListener("submit", async (event) => {
     trackButton.textContent = "Track order";
   }
 });
+window.huePageReady?.();

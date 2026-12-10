@@ -1,0 +1,175 @@
+
+/* =========================================
+   HUE THE BRAND — FAQ PAGE
+========================================= */
+
+.faq-container {
+    width: min(850px, 90%);
+    margin: 0 auto;
+    padding: 75px 0 100px;
+}
+
+.faq-intro {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.faq-intro h2,
+.faq-contact h2 {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    color: var(--burgundy, #54232F);
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.faq-intro p,
+.faq-contact p {
+    color: var(--muted, #81766E);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.faq-group {
+    margin-bottom: 48px;
+}
+
+.faq-group > h2 {
+    color: var(--burgundy, #54232F);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 18px;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border, #E6DDD2);
+}
+
+.faq-item:first-of-type {
+    border-top: 1px solid var(--border, #E6DDD2);
+}
+
+.faq-item summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 42px 22px 0;
+    color: var(--charcoal, #302A28);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    transition: color 0.2s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--burgundy, #54232F);
+    font-size: 22px;
+    font-weight: 300;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item summary:hover {
+    color: var(--burgundy, #54232F);
+}
+
+.faq-answer {
+    padding: 0 35px 20px 0;
+}
+
+.faq-answer p {
+    color: var(--muted, #81766E);
+    font-size: 12px;
+    line-height: 2;
+    margin: 0;
+}
+
+.faq-answer a {
+    color: var(--burgundy, #54232F);
+    text-decoration: underline;
+}
+
+.faq-contact {
+    margin-top: 75px;
+    padding: 55px 25px;
+    text-align: center;
+    background: var(--cream, #F6F1E9);
+    border: 1px solid var(--border, #E6DDD2);
+}
+
+.faq-contact .legal-eyebrow {
+    margin-bottom: 16px;
+}
+
+.faq-contact h2 {
+    font-size: 32px;
+}
+
+.faq-contact p {
+    max-width: 440px;
+    margin: 0 auto 25px;
+}
+
+.faq-contact-link {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--burgundy, #54232F);
+    color: #fff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    transition: background 0.2s ease;
+}
+
+.faq-contact-link:hover {
+    background: var(--burgundy-dark, #3D1923);
+}
+
+@media (max-width: 600px) {
+    .faq-container {
+        padding: 50px 0 70px;
+    }
+
+    .faq-intro {
+        margin-bottom: 40px;
+    }
+
+    .faq-intro h2 {
+        font-size: 25px;
+    }
+
+    .faq-group {
+        margin-bottom: 38px;
+    }
+
+    .faq-item summary {
+        font-size: 12px;
+        padding: 19px 35px 19px 0;
+    }
+
+    .faq-answer p {
+        font-size: 11px;
+    }
+
+    .faq-contact {
+        padding: 42px 20px;
+        margin-top: 55px;
+    }
+
+    .faq-contact h2 {
+        font-size: 27px;
+    }
+}

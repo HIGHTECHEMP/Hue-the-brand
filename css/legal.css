@@ -1,0 +1,221 @@
+
+/* =========================================
+   HUE THE BRAND — LEGAL PAGES
+========================================= */
+
+.legal-page {
+    background: var(--cream-light, #FBF9F5);
+    color: var(--charcoal, #302A28);
+}
+
+.legal-hero {
+    text-align: center;
+    padding: 95px 20px 75px;
+    background: var(--cream, #F6F1E9);
+    border-bottom: 1px solid var(--border, #E6DDD2);
+}
+
+.legal-eyebrow {
+    display: block;
+    color: var(--burgundy, #54232F);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
+}
+
+.legal-hero h1 {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    margin: 0 0 18px;
+}
+
+.legal-hero > p {
+    max-width: 570px;
+    margin: 0 auto;
+    color: var(--muted, #81766E);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.legal-updated {
+    display: block;
+    margin-top: 25px;
+    color: var(--muted, #81766E);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.legal-content {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+    padding: 75px 0 100px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 85px;
+    align-items: start;
+}
+
+.legal-sidebar {
+    position: sticky;
+    top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.legal-sidebar p {
+    color: var(--burgundy, #54232F);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 0 0 8px;
+}
+
+.legal-sidebar a {
+    color: var(--muted, #81766E);
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+}
+
+.legal-sidebar a:hover {
+    color: var(--burgundy, #54232F);
+}
+
+.legal-article section {
+    scroll-margin-top: 35px;
+    margin-bottom: 48px;
+}
+
+.legal-article h2 {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--burgundy, #54232F);
+    margin: 0 0 18px;
+}
+
+.legal-article h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 25px 0 10px;
+}
+
+.legal-article p,
+.legal-article li {
+    color: var(--muted, #81766E);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.legal-article p {
+    margin: 0 0 14px;
+}
+
+.legal-article ul {
+    padding-left: 20px;
+    margin: 12px 0 18px;
+}
+
+.legal-article li {
+    padding-left: 5px;
+    margin-bottom: 7px;
+}
+
+.legal-contact {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--cream, #F6F1E9);
+    border: 1px solid var(--border, #E6DDD2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legal-contact span {
+    color: var(--burgundy, #54232F);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.legal-contact a {
+    color: var(--charcoal, #302A28);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.legal-contact a:hover {
+    color: var(--burgundy, #54232F);
+}
+
+/* Legal page header adjustments */
+
+.legal-page ~ .main-footer {
+    margin-top: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .legal-hero {
+        padding: 70px 20px 55px;
+    }
+
+    .legal-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 50px 0 70px;
+    }
+
+    .legal-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 20px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border, #E6DDD2);
+    }
+
+    .legal-sidebar p {
+        grid-column: 1 / -1;
+    }
+
+    .legal-article h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .legal-hero {
+        padding: 55px 18px 45px;
+    }
+
+    .legal-hero > p {
+        font-size: 12px;
+    }
+
+    .legal-content {
+        width: 88%;
+    }
+
+    .legal-sidebar {
+        gap: 13px;
+    }
+
+    .legal-sidebar a {
+        font-size: 10px;
+    }
+
+    .legal-article p,
+    .legal-article li {
+        font-size: 11px;
+    }
+
+    .legal-article section {
+        margin-bottom: 38px;
+    }
+}

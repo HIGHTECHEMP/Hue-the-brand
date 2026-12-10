@@ -725,9 +725,15 @@ async function loadHomeNewArrivals() {
       info.append(name, price);
       card.append(imageWrapper, info);
 
-      card.addEventListener("click", () => {
-        window.location.href = `product.html?id=${encodeURIComponent(product.id)}`;
-      });
+      card.addEventListener("click", (event) => {
+    if (event.target.closest(".favourite-button, button, a")) {
+        return;
+    }
+
+    window.hueNavigate(
+        `product.html?id=${encodeURIComponent(product.id)}`
+    );
+});
 
       homeNewArrivals.appendChild(card);
     });
@@ -820,9 +826,15 @@ async function loadHomeBestSellers() {
       info.append(name, price);
       card.append(imageWrapper, info);
 
-      card.addEventListener("click", () => {
-        window.location.href = `product.html?id=${encodeURIComponent(product.id)}`;
-      });
+      card.addEventListener("click", (event) => {
+    if (event.target.closest(".favourite-button, button, a")) {
+        return;
+    }
+
+    window.hueNavigate(
+        `product.html?id=${encodeURIComponent(product.id)}`
+    );
+});
 
       homeBestSellers.appendChild(card);
     });
@@ -837,9 +849,26 @@ async function loadHomeBestSellers() {
   }
 }
 
-addHomePopupStyles();
-createHomePopup();
-updateHomeCartCount();
+// INITIALISE HOMEPAGE
+async function initialiseHomePage() {
+  try {
+    addHomePopupStyles();
+    createHomePopup();
+    updateHomeCartCount();
 
-loadHomeNewArrivals();
-loadHomeBestSellers();
+    // Load both homepage product sections
+    await Promise.all([
+      loadHomeNewArrivals(),
+      loadHomeBestSellers()
+    ]);
+
+  } catch (error) {
+    console.error("Homepage initialization error:", error);
+
+  } finally {
+    // Close the full-page loader after initial loading
+    window.huePageReady?.();
+  }
+}
+
+initialiseHomePage();

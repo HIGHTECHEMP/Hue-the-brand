@@ -1,0 +1,335 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Learn about HUE THE BRAND's returns, exchanges and refund process."
+    />
+
+    <title>Returns & Refunds | HUE THE BRAND</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/returns.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+  </head>
+
+  <body>
+    <div class="announcement-bar">
+      FREE DELIVERY ON ORDERS ABOVE ₦100,000
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My Account</a>
+              <a href="my-orders.html">My Orders</a>
+              <a href="track-order.html">Track Order</a>
+              <a href="account.html#settings">Account Settings</a>
+
+              <button type="button" id="headerLogoutButton">Log Out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+      tabindex="-1"
+    ></button>
+
+    <!-- RETURNS PAGE -->
+    <main class="returns-page">
+      <section class="returns-hero">
+        <p class="returns-eyebrow">YOUR SATISFACTION MATTERS</p>
+        <h1>Returns & Refunds</h1>
+        <p>
+          We want you to feel confident with every HUE purchase. Here's our
+          guide to returns, exchanges and refunds.
+        </p>
+      </section>
+
+      <div class="returns-layout">
+        <aside class="returns-sidebar">
+          <p class="returns-sidebar-label">NEED ASSISTANCE?</p>
+          <h2>We're here to help.</h2>
+          <p>
+            Have a question about returning an item or checking a refund?
+            Reach out to our customer care team.
+          </p>
+          <a href="contact.html" class="returns-contact-link">
+            Contact Us <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+
+        <div class="returns-details">
+          <section class="returns-section">
+            <span class="returns-number">01</span>
+            <div>
+              <h2>Return Window</h2>
+              <p>
+                You may request a return within 7 days of receiving your
+                order. Requests made after this period may not be accepted.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">02</span>
+            <div>
+              <h2>Conditions for Returns</h2>
+              <p>
+                To qualify for a return, items must meet the following
+                conditions:
+              </p>
+              <ul>
+                <li>Items must be unused and unworn.</li>
+                <li>Original tags and labels must remain attached.</li>
+                <li>Items should be returned in their original packaging.</li>
+                <li>Proof of purchase or order details must be provided.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">03</span>
+            <div>
+              <h2>Items That Cannot Be Returned</h2>
+              <p>
+                For hygiene and customer-safety reasons, certain items may
+                not be eligible for return once used or opened. This may
+                include selected accessories and personal items.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">04</span>
+            <div>
+              <h2>How to Request a Return</h2>
+              <p>To begin a return:</p>
+              <ul>
+                <li>Contact us with your order number.</li>
+                <li>Tell us which item you wish to return.</li>
+                <li>Briefly explain the reason for the return.</li>
+                <li>Wait for our team to provide return instructions.</li>
+              </ul>
+              <p>
+                Please do not send an item back before receiving return
+                instructions from our team.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">05</span>
+            <div>
+              <h2>Exchanges</h2>
+              <p>
+                Exchanges may be requested for eligible items, subject to
+                availability of the preferred size, colour or replacement
+                product. Contact our team to confirm availability.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">06</span>
+            <div>
+              <h2>Refunds</h2>
+              <p>
+                Once a returned item has been received and inspected, we will
+                notify you of the outcome. Approved refunds will be processed
+                through the original payment method where possible.
+              </p>
+              <p>
+                Processing time may vary depending on your bank or payment
+                provider.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">07</span>
+            <div>
+              <h2>Damaged, Incorrect or Missing Items</h2>
+              <p>
+                If your order arrives damaged, contains the wrong item or
+                has a missing item, contact us as soon as possible. Include
+                your order number and clear photographs where applicable so
+                we can look into the issue.
+              </p>
+            </div>
+          </section>
+
+          <section class="returns-section">
+            <span class="returns-number">08</span>
+            <div>
+              <h2>Return Delivery Costs</h2>
+              <p>
+                Return delivery arrangements and any applicable costs will
+                be communicated by our customer care team when your return
+                request is reviewed.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="returns-bottom">
+        <p class="returns-eyebrow">LET'S MAKE IT RIGHT</p>
+        <h2>Need help with a return?</h2>
+        <p>
+          Get in touch with us and our team will guide you through the
+          process.
+        </p>
+        <a href="contact.html" class="returns-button">CONTACT OUR TEAM</a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a
+            href="index.html"
+            class="footer-logo"
+            aria-label="HUE THE BRAND Home"
+          >
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+
+          <p>Elegance in every detail.</p>
+        </div>
+
+        <div>
+          <h3>SHOP</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+        </div>
+
+        <div>
+          <h3>HELP</h3>
+          <a href="contact.html">Contact Us</a>
+          <a href="delivery.html">Delivery Information</a>
+          <a href="returns.html">Returns</a>
+        </div>
+
+        <div>
+          <h3>ABOUT</h3>
+          <a href="our-story.html">Our Story</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

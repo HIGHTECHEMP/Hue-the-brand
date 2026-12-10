@@ -1,0 +1,320 @@
+
+/* ========================================
+   HUE THE BRAND — OUR STORY
+======================================== */
+
+.story-page {
+    color: #292321;
+    overflow: hidden;
+}
+
+/* GENERAL */
+
+.story-eyebrow {
+    color: #815466;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0 0 22px;
+}
+
+/* HERO */
+
+.story-hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 570px;
+    background: #f7f3f0;
+}
+
+.story-hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 75px 10% 75px 14%;
+}
+
+.story-hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(43px, 5.5vw, 70px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin: 0 0 24px;
+    color: #292321;
+}
+
+.story-hero-content > p:not(.story-eyebrow) {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 420px;
+    margin: 0 0 32px;
+}
+
+.story-hero-image {
+    min-height: 570px;
+    overflow: hidden;
+}
+
+.story-hero-image img,
+.story-philosophy-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-primary-button {
+    display: inline-block;
+    background: #5b2638;
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 28px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    transition: background 0.2s ease;
+}
+
+.story-primary-button:hover {
+    background: #3e1927;
+}
+
+/* INTRODUCTION */
+
+.story-introduction {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 110px 30px;
+    text-align: center;
+}
+
+.story-introduction h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 28px;
+}
+
+.story-introduction > p:not(.story-eyebrow) {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0 auto 15px;
+    max-width: 650px;
+}
+
+/* PHILOSOPHY */
+
+.story-philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: #f7f3f0;
+}
+
+.story-philosophy-image {
+    min-height: 490px;
+    overflow: hidden;
+}
+
+.story-philosophy-content {
+    padding: 70px 13%;
+}
+
+.story-philosophy-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 25px;
+}
+
+.story-philosophy-content > p:not(.story-eyebrow) {
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+    margin: 0 0 16px;
+}
+
+/* VALUES */
+
+.story-values {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 110px 30px;
+}
+
+.story-values-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.story-values-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 400;
+    margin: 0;
+}
+
+.story-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+}
+
+.story-value {
+    padding-top: 25px;
+    border-top: 1px solid #e9e3df;
+}
+
+.story-value > span {
+    color: #9a7181;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.story-value h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 20px 0 12px;
+}
+
+.story-value p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* CLOSING */
+
+.story-closing {
+    text-align: center;
+    padding: 85px 25px;
+    background: #f7f3f0;
+}
+
+.story-closing h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 400;
+    margin: 0 0 17px;
+}
+
+.story-closing > p:not(.story-eyebrow) {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 auto 28px;
+    max-width: 480px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .story-hero {
+        min-height: 460px;
+    }
+
+    .story-hero-content {
+        padding: 55px 9%;
+    }
+
+    .story-hero-image {
+        min-height: 460px;
+    }
+
+    .story-philosophy-image {
+        min-height: 420px;
+    }
+
+    .story-philosophy-content {
+        padding: 55px 9%;
+    }
+
+    .story-values-grid {
+        gap: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .story-hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .story-hero-content {
+        padding: 70px 25px 55px;
+    }
+
+    .story-hero-content h1 {
+        font-size: 47px;
+    }
+
+    .story-hero-image {
+        min-height: 340px;
+        height: 340px;
+    }
+
+    .story-introduction {
+        padding: 75px 22px;
+    }
+
+    .story-introduction h2 {
+        font-size: 34px;
+    }
+
+    .story-philosophy {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .story-philosophy-image {
+        width: 100%;
+        min-height: 320px;
+        height: 320px;
+    }
+
+    .story-philosophy-content {
+        padding: 60px 25px;
+    }
+
+    .story-philosophy-content h2 {
+        font-size: 36px;
+    }
+
+    .story-values {
+        padding: 75px 24px;
+    }
+
+    .story-values-heading {
+        margin-bottom: 40px;
+    }
+
+    .story-values-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .story-value {
+        padding-top: 20px;
+    }
+
+    .story-value h3 {
+        margin-top: 13px;
+    }
+
+    .story-closing {
+        padding: 65px 20px;
+    }
+
+    .story-closing h2 {
+        font-size: 38px;
+    }
+}

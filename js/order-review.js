@@ -1,76 +1,94 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
+  let cart = [];
+  let draft = null;
 
-    const cart = JSON.parse(localStorage.getItem("fashionCart") || "[]");
-    const draft = JSON.parse(
-        localStorage.getItem("fashionCheckoutDraft") || "null"
+  try {
+    cart = JSON.parse(localStorage.getItem("fashionCart") || "[]");
+    draft = JSON.parse(localStorage.getItem("fashionCheckoutDraft") || "null");
+  } catch (error) {
+    console.error("Unable to read checkout information:", error);
+  }
+
+  const deliveryContainer = document.getElementById("reviewDeliveryDetails");
+  const paymentContainer = document.getElementById("reviewPaymentDetails");
+  const itemsContainer = document.getElementById("reviewOrderItems");
+  const confirmButton = document.getElementById("confirmOrderBtn");
+
+  const formatPrice = (amount) =>
+    new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN",
+      maximumFractionDigits: 0,
+    }).format(Number(amount) || 0);
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        })[character],
+    );
+  }
+
+  function getOrderPreview() {
+    try {
+      return JSON.parse(localStorage.getItem("fashionOrderPreview") || "null");
+    } catch {
+      return null;
+    }
+  }
+
+  function saveOrderPreview(preview) {
+    localStorage.setItem("fashionOrderPreview", JSON.stringify(preview));
+  }
+
+  function setButton(text, disabled = false) {
+    confirmButton.textContent = text;
+    confirmButton.disabled = disabled;
+  }
+
+  // CHECK REQUIRED CHECKOUT INFORMATION
+  if (
+    !Array.isArray(cart) ||
+    !cart.length ||
+    !draft ||
+    !draft.customer ||
+    !draft.delivery
+  ) {
+    window.huePageReady?.();
+
+    alert(
+      "Your checkout information is incomplete. Please continue from checkout.",
     );
 
-    const deliveryContainer = document.getElementById("reviewDeliveryDetails");
-    const paymentContainer = document.getElementById("reviewPaymentDetails");
-    const itemsContainer = document.getElementById("reviewOrderItems");
-    const confirmButton = document.getElementById("confirmOrderBtn");
+    window.hueNavigate("checkout.html");
+    return;
+  }
 
-    const formatPrice = amount =>
-        new Intl.NumberFormat("en-NG", {
-            style: "currency",
-            currency: "NGN",
-            maximumFractionDigits: 0
-        }).format(Number(amount) || 0);
+  if (!window.supabaseClient) {
+    window.huePageReady?.();
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
-    }
+    alert("Unable to connect to the store. Please refresh and try again.");
 
-    function getOrderPreview() {
-        try {
-            return JSON.parse(
-                localStorage.getItem("fashionOrderPreview") || "null"
-            );
-        } catch {
-            return null;
-        }
-    }
+    return;
+  }
 
-    function saveOrderPreview(preview) {
-        localStorage.setItem(
-            "fashionOrderPreview",
-            JSON.stringify(preview)
-        );
-    }
+  if (!confirmButton || !itemsContainer) {
+    console.error("Required order review elements were not found.");
+    window.huePageReady?.();
+    return;
+  }
 
-    function setButton(text, disabled = false) {
-        confirmButton.textContent = text;
-        confirmButton.disabled = disabled;
-    }
+  const customer = draft.customer;
+  const delivery = draft.delivery;
 
-    if (!cart.length || !draft || !draft.customer || !draft.delivery) {
-        alert("Your checkout information is incomplete. Please continue from checkout.");
-        window.location.href = "checkout.html";
-        return;
-    }
-
-    if (!window.supabaseClient) {
-        alert("Unable to connect to the store. Please refresh and try again.");
-        return;
-    }
-
-    if (!confirmButton || !itemsContainer) {
-        console.error("Required order review elements were not found.");
-        return;
-    }
-
-    const customer = draft.customer;
-    const delivery = draft.delivery;
-
-    // DELIVERY INFORMATION
-    deliveryContainer.innerHTML = `
+  // DISPLAY DELIVERY INFORMATION
+  deliveryContainer.innerHTML = `
         <div class="delivery-detail">
             <strong>${escapeHTML(customer.fullName)}</strong>
             <span>${escapeHTML(customer.phone)}</span>
@@ -82,174 +100,164 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
     `;
 
-    // PAYSTACK ONLY
-    paymentContainer.innerHTML = `
+  // PAYSTACK PAYMENT
+  paymentContainer.innerHTML = `
         <div class="payment-detail">
             Pay securely with Paystack
         </div>
     `;
 
-    // LOAD CURRENT PRODUCTS FROM SUPABASE
-    itemsContainer.innerHTML = "<p>Loading your order items...</p>";
-    setButton("Loading your order...", true);
+  // VERIFY PRODUCTS DURING INITIAL PAGE LOAD
+  itemsContainer.innerHTML = "<p>Loading your order items...</p>";
+  setButton("Loading your order...", true);
 
-    let verifiedCart = [];
-    let subtotal = 0;
+  let verifiedCart = [];
+  let subtotal = 0;
 
-    try {
-        const productIds = [
-            ...new Set(cart.map(item => String(item.id)))
-        ];
+  try {
+    const productIds = [...new Set(cart.map((item) => String(item.id)))];
 
-        const { data: products, error } = await window.supabaseClient
-            .from("products")
-            .select("id, name, price, image_url, stock, is_active")
-            .in("id", productIds);
+    const { data: products, error } = await window.supabaseClient
+      .from("products")
+      .select("id, name, price, image_url, stock, is_active")
+      .in("id", productIds);
 
-        if (error) throw error;
+    if (error) throw error;
 
-        const productMap = new Map(
-            (products || []).map(product => [
-                String(product.id),
-                product
-            ])
-        );
+    const productMap = new Map(
+      (products || []).map((product) => [String(product.id), product]),
+    );
 
-        itemsContainer.innerHTML = "";
+    itemsContainer.innerHTML = "";
 
-        let hasUnavailableProduct = false;
+    let hasUnavailableProduct = false;
 
-        cart.forEach(item => {
-            const product = productMap.get(String(item.id));
-            const quantity = Number(item.quantity);
+    cart.forEach((item) => {
+      const product = productMap.get(String(item.id));
+      const quantity = Number(item.quantity);
 
-            if (
-                !product ||
-                !product.is_active ||
-                !Number.isInteger(quantity) ||
-                quantity < 1 ||
-                Number(product.stock) < quantity
-            ) {
-                hasUnavailableProduct = true;
+      if (
+        !product ||
+        !product.is_active ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        Number(product.stock) < quantity
+      ) {
+        hasUnavailableProduct = true;
 
-                const warning = document.createElement("p");
-                warning.textContent =
-                    `${item.name || "A product"} is unavailable or has insufficient stock. Please return to your bag.`;
+        const warning = document.createElement("p");
 
-                warning.className = "review-warning";
-                itemsContainer.appendChild(warning);
-                return;
-            }
+        warning.textContent = `${item.name || "A product"} is unavailable or has insufficient stock. Please return to your bag.`;
 
-            const price = Number(product.price) || 0;
-            const itemTotal = price * quantity;
+        warning.className = "review-warning";
+        itemsContainer.appendChild(warning);
 
-            subtotal += itemTotal;
-
-            const verifiedItem = {
-                id: String(product.id),
-                name: product.name,
-                price,
-                image: product.image_url || item.image || "",
-                quantity,
-                size: item.size || "",
-                colour: item.colour || ""
-            };
-
-            verifiedCart.push(verifiedItem);
-
-            const itemElement = document.createElement("div");
-            itemElement.className = "review-product";
-
-            const image = document.createElement("img");
-            image.src = verifiedItem.image;
-            image.alt = product.name;
-
-            const info = document.createElement("div");
-            info.className = "review-product-info";
-
-            const name = document.createElement("h3");
-            name.textContent = product.name;
-
-            const size = document.createElement("p");
-            size.textContent = `Size: ${verifiedItem.size || "N/A"}`;
-
-            const colour = document.createElement("p");
-            colour.textContent = `Colour: ${verifiedItem.colour || "N/A"}`;
-
-            const quantityText = document.createElement("p");
-            quantityText.textContent = `Quantity: ${quantity}`;
-
-            info.append(name, size, colour, quantityText);
-
-            const priceElement = document.createElement("div");
-            priceElement.className = "review-product-price";
-            priceElement.textContent = formatPrice(itemTotal);
-
-            itemElement.append(image, info, priceElement);
-            itemsContainer.appendChild(itemElement);
-        });
-
-        if (hasUnavailableProduct || verifiedCart.length !== cart.length) {
-            const warning = document.createElement("p");
-
-            warning.textContent =
-                "Please return to your bag and resolve the unavailable product(s) before continuing.";
-
-            warning.className = "review-warning";
-            itemsContainer.prepend(warning);
-
-            setButton("Resolve unavailable products", true);
-            return;
-        }
-
-        if (!verifiedCart.length) {
-            setButton("No available items", true);
-            return;
-        }
-
-        // SAVE VERIFIED CART
-        localStorage.setItem(
-            "fashionCart",
-            JSON.stringify(verifiedCart)
-        );
-
-        draft.cart = verifiedCart;
-        draft.subtotal = subtotal;
-        draft.paymentMethod = "paystack";
-        draft.paymentMethodLabel = "Paystack";
-
-        localStorage.setItem(
-            "fashionCheckoutDraft",
-            JSON.stringify(draft)
-        );
-
-        document.getElementById("reviewSubtotal").textContent =
-            formatPrice(subtotal);
-
-        document.getElementById("reviewDeliveryFee").textContent =
-            formatPrice(0);
-
-        document.getElementById("reviewTotal").textContent =
-            formatPrice(subtotal);
-
-        setButton("Continue to Paystack");
-
-    } catch (error) {
-        console.error("Order review loading error:", error);
-
-        itemsContainer.innerHTML =
-            "<p>Unable to load your order items. Please refresh the page.</p>";
-
-        setButton("Unable to load order", true);
         return;
+      }
+
+      const price = Number(product.price) || 0;
+      const itemTotal = price * quantity;
+
+      subtotal += itemTotal;
+
+      const verifiedItem = {
+        id: String(product.id),
+        name: product.name,
+        price,
+        image: product.image_url || item.image || "",
+        quantity,
+        size: item.size || "",
+        colour: item.colour || "",
+      };
+
+      verifiedCart.push(verifiedItem);
+
+      const itemElement = document.createElement("div");
+      itemElement.className = "review-product";
+
+      const image = document.createElement("img");
+      image.src = verifiedItem.image;
+      image.alt = product.name;
+
+      const info = document.createElement("div");
+      info.className = "review-product-info";
+
+      const name = document.createElement("h3");
+      name.textContent = product.name;
+
+      const size = document.createElement("p");
+      size.textContent = `Size: ${verifiedItem.size || "N/A"}`;
+
+      const colour = document.createElement("p");
+      colour.textContent = `Colour: ${verifiedItem.colour || "N/A"}`;
+
+      const quantityText = document.createElement("p");
+      quantityText.textContent = `Quantity: ${quantity}`;
+
+      info.append(name, size, colour, quantityText);
+
+      const priceElement = document.createElement("div");
+      priceElement.className = "review-product-price";
+      priceElement.textContent = formatPrice(itemTotal);
+
+      itemElement.append(image, info, priceElement);
+      itemsContainer.appendChild(itemElement);
+    });
+
+    if (hasUnavailableProduct || verifiedCart.length !== cart.length) {
+      const warning = document.createElement("p");
+
+      warning.textContent =
+        "Please return to your bag and resolve the unavailable product(s) before continuing.";
+
+      warning.className = "review-warning";
+      itemsContainer.prepend(warning);
+
+      setButton("Resolve unavailable products", true);
+      return;
     }
 
-    // CHECK EXISTING ORDER STATUS
-    async function getExistingOrderStatus(preview) {
-        const { data, error } = await window.supabaseClient
-            .from("orders")
-            .select(`
+    if (!verifiedCart.length) {
+      setButton("No available items", true);
+      return;
+    }
+
+    // SAVE VERIFIED CART
+    localStorage.setItem("fashionCart", JSON.stringify(verifiedCart));
+
+    draft.cart = verifiedCart;
+    draft.subtotal = subtotal;
+    draft.paymentMethod = "paystack";
+    draft.paymentMethodLabel = "Paystack";
+
+    localStorage.setItem("fashionCheckoutDraft", JSON.stringify(draft));
+
+    document.getElementById("reviewSubtotal").textContent =
+      formatPrice(subtotal);
+
+    document.getElementById("reviewDeliveryFee").textContent = formatPrice(0);
+
+    document.getElementById("reviewTotal").textContent = formatPrice(subtotal);
+
+    setButton("Continue to Paystack");
+  } catch (error) {
+    console.error("Order review loading error:", error);
+
+    itemsContainer.innerHTML =
+      "<p>Unable to load your order items. Please refresh the page.</p>";
+
+    setButton("Unable to load order", true);
+  } finally {
+    // Initial review data has finished loading, regardless of outcome.
+    window.huePageReady?.();
+  }
+
+  // CHECK EXISTING ORDER STATUS
+  async function getExistingOrderStatus(preview) {
+    const { data, error } = await window.supabaseClient
+      .from("orders")
+      .select(
+        `
                 id,
                 reference,
                 payment_status,
@@ -258,267 +266,242 @@ document.addEventListener("DOMContentLoaded", async () => {
                 payment_expires_at,
                 paystack_reference,
                 stock_restored_at
-            `)
-            .eq("id", preview.orderId)
-            .maybeSingle();
+            `,
+      )
+      .eq("id", preview.orderId)
+      .maybeSingle();
 
-        if (error) {
-            console.error("Existing order lookup error:", error);
-            throw new Error(
-                "We couldn't check your previous order. No new order has been created. Please refresh and try again."
-            );
-        }
+    if (error) {
+      console.error("Existing order lookup error:", error);
 
-        return data;
+      throw new Error(
+        "We couldn't check your previous order. No new order has been created. Please refresh and try again.",
+      );
     }
 
-    // INITIALIZE PAYSTACK FOR AN EXISTING ORDER
-    async function initializeExistingOrder(preview) {
-        setButton("Connecting to Paystack...", true);
+    return data;
+  }
 
-        const { data: paymentData, error: paymentError } =
-            await window.supabaseClient.functions.invoke(
-                "initialize-payment",
-                {
-                    body: {
-                        orderId: preview.orderId,
-                        email: customer.email
-                    }
-                }
-            );
+  // INITIALIZE PAYSTACK FOR AN EXISTING ORDER
+  async function initializeExistingOrder(preview) {
+    setButton("Connecting to Paystack...", true);
 
-        if (paymentError) {
-            console.error("Payment initialization error:", paymentError);
+    const { data: paymentData, error: paymentError } =
+      await window.supabaseClient.functions.invoke("initialize-payment", {
+        body: {
+          orderId: preview.orderId,
+          email: customer.email,
+        },
+      });
 
-            throw new Error(
-                paymentData?.error ||
-                "We couldn't initialize payment for your existing order. Please try again."
-            );
+    if (paymentError) {
+      console.error("Payment initialization error:", paymentError);
+
+      throw new Error(
+        paymentData?.error ||
+          "We couldn't initialize payment for your existing order. Please try again.",
+      );
+    }
+
+    if (
+      !paymentData ||
+      paymentData.success !== true ||
+      !paymentData.authorizationUrl
+    ) {
+      throw new Error(
+        paymentData?.error ||
+          "Paystack could not initialize your payment. Please try again.",
+      );
+    }
+
+    preview.paystackReference = paymentData.paystackReference;
+    preview.paymentStatus = "pending";
+
+    saveOrderPreview(preview);
+
+    // This is an external payment navigation.
+    // Do not show the full-page loader here.
+    window.location.href = paymentData.authorizationUrl;
+  }
+
+  // CREATE A NEW DATABASE ORDER
+  async function createNewOrder() {
+    setButton("Creating your order...", true);
+
+    const orderItems = verifiedCart.map((item) => ({
+      id: String(item.id),
+      quantity: Number(item.quantity),
+      size: item.size || "",
+      colour: item.colour || "",
+    }));
+
+    const { data: orderData, error: orderError } =
+      await window.supabaseClient.functions.invoke("create-order", {
+        body: {
+          customer: draft.customer,
+          delivery: draft.delivery,
+          items: orderItems,
+          paymentMethod: "paystack",
+        },
+      });
+
+    if (orderError) {
+      console.error("Order creation error:", orderError);
+
+      throw new Error("We couldn't create your order. Please try again.");
+    }
+
+    if (
+      !orderData ||
+      orderData.success !== true ||
+      !orderData.order_id ||
+      !orderData.reference
+    ) {
+      throw new Error(orderData?.error || "Your order could not be created.");
+    }
+
+    const orderPreview = {
+      orderId: orderData.order_id,
+      reference: orderData.reference,
+      checkoutAttemptId: draft.checkoutAttemptId,
+      checkoutDetails: draft,
+      cart: verifiedCart,
+      subtotal: Number(orderData.subtotal),
+      deliveryFee: Number(orderData.delivery_fee),
+      total: Number(orderData.total),
+      createdAt: new Date().toISOString(),
+      databaseOrderCreated: true,
+      paymentMethod: "paystack",
+      paymentStatus: "pending",
+    };
+
+    saveOrderPreview(orderPreview);
+
+    await initializeExistingOrder(orderPreview);
+  }
+
+  // MAIN PAYMENT BUTTON
+  confirmButton.addEventListener("click", async () => {
+    if (!verifiedCart.length || confirmButton.disabled) return;
+
+    if (!customer.email) {
+      alert("Please provide a valid email address before payment.");
+      return;
+    }
+
+    setButton("Checking your order...", true);
+
+    try {
+      let preview = getOrderPreview();
+
+      // DO NOT CREATE ANOTHER ORDER IF MANUAL REVIEW IS REQUIRED
+      if (preview?.manualReviewRequired) {
+        throw new Error(
+          "Your previous payment requires store review. Please contact the store before placing another order.",
+        );
+      }
+
+      // CHECK WHETHER A PREVIOUS ORDER EXISTS
+      if (
+        preview &&
+        preview.databaseOrderCreated === true &&
+        preview.orderId &&
+        preview.checkoutAttemptId === draft.checkoutAttemptId
+      ) {
+        const existingOrder = await getExistingOrderStatus(preview);
+
+        if (!existingOrder) {
+          throw new Error(
+            "Your previous order could not be found. Please contact the store before creating another order.",
+          );
         }
 
+        const paymentStatus = String(
+          existingOrder.payment_status || "",
+        ).toLowerCase();
+
+        const stockWasRestored = Boolean(existingOrder.stock_restored_at);
+
+        const hasPaystackReference = Boolean(existingOrder.paystack_reference);
+
+        // ALREADY PAID
+        if (paymentStatus === "paid") {
+          preview.paymentStatus = "paid";
+          saveOrderPreview(preview);
+
+          window.hueNavigate("order-confirmation.html");
+          return;
+        }
+
+        // PAYMENT MAY NEED MANUAL REVIEW
         if (
-            !paymentData ||
-            paymentData.success !== true ||
-            !paymentData.authorizationUrl
+          paymentStatus === "expired" &&
+          stockWasRestored &&
+          hasPaystackReference
         ) {
-            throw new Error(
-                paymentData?.error ||
-                "Paystack could not initialize your payment. Please try again."
-            );
+          preview.manualReviewRequired = true;
+          saveOrderPreview(preview);
+
+          throw new Error(
+            "Your previous payment may require manual review. Please contact the store before making another payment.",
+          );
         }
 
-        preview.paystackReference = paymentData.paystackReference;
-        preview.paymentStatus = "pending";
+        // EXPIRED AND STOCK HAS BEEN RESTORED
+        if (paymentStatus === "expired" && stockWasRestored) {
+          await createNewOrder();
+          return;
+        }
 
-        saveOrderPreview(preview);
+        // EXPIRED BUT STOCK HAS NOT YET BEEN RESTORED
+        if (paymentStatus === "expired" && !stockWasRestored) {
+          throw new Error(
+            "Your previous order has expired, but the stock release is still being processed. Please wait a little and try again. No new order has been created.",
+          );
+        }
 
-        window.location.href = paymentData.authorizationUrl;
+        // STOCK RESTORED: DO NOT REUSE THIS ORDER
+        if (stockWasRestored) {
+          throw new Error(
+            "The stock for your previous order has already been released. Please contact the store if you need assistance.",
+          );
+        }
+
+        // A PAYSTACK REFERENCE ALREADY EXISTS.
+        // NEVER INITIALIZE A SECOND PAYMENT FOR THIS ORDER.
+        if (hasPaystackReference) {
+          preview.paystackReference = existingOrder.paystack_reference;
+
+          saveOrderPreview(preview);
+
+          window.hueNavigate(
+            "payment-callback.html?reference=" +
+              encodeURIComponent(existingOrder.paystack_reference),
+          );
+
+          return;
+        }
+
+        // ORDER IS STILL PENDING AND HAS NO PAYSTACK REFERENCE.
+        // REUSE THE SAME ORDER.
+        if (paymentStatus === "pending") {
+          await initializeExistingOrder(preview);
+          return;
+        }
+
+        throw new Error(
+          "Your previous order is not available for payment. Please contact the store for assistance.",
+        );
+      }
+
+      // NO PREVIOUS ORDER EXISTS
+      await createNewOrder();
+    } catch (error) {
+      console.error("Order/payment process error:", error);
+
+      alert(error.message || "Something went wrong. Please try again.");
+
+      setButton("Try Payment Again");
     }
-
-    // CREATE A NEW DATABASE ORDER
-    async function createNewOrder() {
-        setButton("Creating your order...", true);
-
-        const orderItems = verifiedCart.map(item => ({
-            id: String(item.id),
-            quantity: Number(item.quantity),
-            size: item.size || "",
-            colour: item.colour || ""
-        }));
-
-        const { data: orderData, error: orderError } =
-            await window.supabaseClient.functions.invoke(
-                "create-order",
-                {
-                    body: {
-                        customer: draft.customer,
-                        delivery: draft.delivery,
-                        items: orderItems,
-                        paymentMethod: "paystack"
-                    }
-                }
-            );
-
-        if (orderError) {
-            console.error("Order creation error:", orderError);
-
-            throw new Error(
-                "We couldn't create your order. Please try again."
-            );
-        }
-
-        if (
-            !orderData ||
-            orderData.success !== true ||
-            !orderData.order_id ||
-            !orderData.reference
-        ) {
-            throw new Error(
-                orderData?.error || "Your order could not be created."
-            );
-        }
-
-        const orderPreview = {
-            orderId: orderData.order_id,
-            reference: orderData.reference,
-            checkoutAttemptId: draft.checkoutAttemptId,
-            checkoutDetails: draft,
-            cart: verifiedCart,
-            subtotal: Number(orderData.subtotal),
-            deliveryFee: Number(orderData.delivery_fee),
-            total: Number(orderData.total),
-            createdAt: new Date().toISOString(),
-            databaseOrderCreated: true,
-            paymentMethod: "paystack",
-            paymentStatus: "pending"
-        };
-
-        saveOrderPreview(orderPreview);
-
-        // INITIALIZE PAYMENT FOR THE NEW ORDER
-        await initializeExistingOrder(orderPreview);
-    }
-
-    // MAIN PAYMENT BUTTON
-    confirmButton.addEventListener("click", async () => {
-
-        if (!verifiedCart.length || confirmButton.disabled) return;
-
-        if (!customer.email) {
-            alert("Please provide a valid email address before payment.");
-            return;
-        }
-
-        setButton("Checking your order...", true);
-
-        try {
-            let preview = getOrderPreview();
-
-            // DO NOT CREATE ANOTHER ORDER IF MANUAL REVIEW IS REQUIRED
-            if (preview?.manualReviewRequired) {
-                throw new Error(
-                    "Your previous payment requires store review. Please contact the store before placing another order."
-                );
-            }
-
-            // CHECK WHETHER A PREVIOUS ORDER EXISTS
-            if (
-    preview &&
-    preview.databaseOrderCreated === true &&
-    preview.orderId &&
-    preview.checkoutAttemptId === draft.checkoutAttemptId
-) {
-                const existingOrder = await getExistingOrderStatus(preview);
-
-                if (!existingOrder) {
-                    throw new Error(
-                        "Your previous order could not be found. Please contact the store before creating another order."
-                    );
-                }
-
-                const paymentStatus = String(
-                    existingOrder.payment_status || ""
-                ).toLowerCase();
-
-                const stockWasRestored = Boolean(
-                    existingOrder.stock_restored_at
-                );
-
-                const hasPaystackReference = Boolean(
-                    existingOrder.paystack_reference
-                );
-
-                // ALREADY PAID
-                if (paymentStatus === "paid") {
-                    preview.paymentStatus = "paid";
-                    saveOrderPreview(preview);
-
-                    window.location.href = "order-confirmation.html";
-                    return;
-                }
-
-                // PAYMENT WAS SUCCESSFUL BUT NEEDS MANUAL REVIEW
-                if (
-                    paymentStatus === "expired" &&
-                    stockWasRestored &&
-                    hasPaystackReference
-                ) {
-                    preview.manualReviewRequired = true;
-                    saveOrderPreview(preview);
-
-                    throw new Error(
-                        "Your previous payment may require manual review. Please contact the store before making another payment."
-                    );
-                }
-
-                // EXPIRED AND STOCK HAS BEEN RESTORED
-                if (
-                    paymentStatus === "expired" &&
-                    stockWasRestored
-                ) {
-                    // The previous order is safely closed.
-                    // A fresh order can now be created using the current cart.
-                    await createNewOrder();
-                    return;
-                }
-
-                // EXPIRED BUT STOCK HAS NOT YET BEEN RESTORED
-                if (
-                    paymentStatus === "expired" &&
-                    !stockWasRestored
-                ) {
-                    throw new Error(
-                        "Your previous order has expired, but the stock release is still being processed. Please wait a little and try again. No new order has been created."
-                    );
-                }
-
-                // STOCK RESTORED: DO NOT REUSE THIS ORDER
-                if (stockWasRestored) {
-                    throw new Error(
-                        "The stock for your previous order has already been released. Please contact the store if you need assistance."
-                    );
-                }
-
-                // A PAYSTACK REFERENCE ALREADY EXISTS.
-                // NEVER INITIALIZE A SECOND PAYMENT FOR THIS ORDER.
-                if (hasPaystackReference) {
-                    preview.paystackReference =
-                        existingOrder.paystack_reference;
-
-                    saveOrderPreview(preview);
-
-                    window.location.href =
-                        "payment-callback.html?reference=" +
-                        encodeURIComponent(existingOrder.paystack_reference);
-
-                    return;
-                }
-
-                // ORDER IS STILL PENDING AND HAS NO PAYSTACK REFERENCE.
-                // REUSE THE SAME ORDER.
-                if (paymentStatus === "pending") {
-                    await initializeExistingOrder(preview);
-                    return;
-                }
-
-                throw new Error(
-                    "Your previous order is not available for payment. Please contact the store for assistance."
-                );
-            }
-
-            // NO PREVIOUS ORDER EXISTS
-            await createNewOrder();
-
-        } catch (error) {
-            console.error("Order/payment process error:", error);
-
-            alert(
-                error.message ||
-                "Something went wrong. Please try again."
-            );
-
-            setButton("Try Payment Again");
-        }
-    });
-
+  });
 });

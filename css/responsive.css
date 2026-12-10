@@ -560,8 +560,8 @@
 
     .main-header .logo img {
         display: block;
-        width: 82px;
-        height: 60px;
+        width: 115px;
+        height: 72px;
         object-fit: contain;
     }
 
@@ -626,10 +626,10 @@
         gap: 9px;
     }
 
-    .main-header .logo img {
-        width: 75px;
-        height: 56px;
-    }
+   .main-header .logo img {
+    width: 105px;
+    height: 70px;
+}
 }
 /* =========================================
    MOBILE MENU — COMPACT SPACING
@@ -714,5 +714,67 @@
 
     .newsletter-form button span {
         font-size: 10px;
+    }
+}
+
+/* =========================================
+   HUE THE BRAND — GLOBAL MOBILE SPACING FIX
+========================================= */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    /* Consistent page containers */
+    .section-container {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* Prevent grids from exceeding screen width */
+    .category-grid,
+    .product-grid,
+    .footer-grid,
+    .brand-values {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .category-grid > *,
+    .product-grid > *,
+    .footer-grid > *,
+    .brand-values > * {
+        min-width: 0;
+    }
+
+    /* Prevent images from causing horizontal overflow */
+    img {
+        max-width: 100%;
+    }
+
+    /* Keep full-width backgrounds full width */
+    .brand-intro,
+    .brand-values,
+    .main-footer,
+    .hero,
+    .promo-banner {
+        width: 100%;
+        max-width: 100%;
     }
 }

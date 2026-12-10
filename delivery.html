@@ -1,0 +1,320 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Find information about delivery, shipping times and order tracking at HUE THE BRAND."
+    />
+
+    <title>Delivery Information | HUE THE BRAND</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/delivery.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+  </head>
+
+  <body>
+    <div class="announcement-bar">
+      FREE DELIVERY ON ORDERS ABOVE ₦100,000
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My Account</a>
+              <a href="my-orders.html">My Orders</a>
+              <a href="track-order.html">Track Order</a>
+              <a href="account.html#settings">Account Settings</a>
+
+              <button type="button" id="headerLogoutButton">Log Out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+      tabindex="-1"
+    ></button>
+
+    <!-- DELIVERY PAGE -->
+    <main class="delivery-page">
+      <section class="delivery-hero">
+        <p class="delivery-eyebrow">THE HUE EXPERIENCE</p>
+        <h1>Delivery Information</h1>
+        <p>
+          Every HUE order is prepared with care. Here's what you need to know
+          about receiving yours.
+        </p>
+      </section>
+
+      <div class="delivery-layout">
+        <aside class="delivery-sidebar">
+          <p class="delivery-sidebar-label">CUSTOMER CARE</p>
+          <h2>Here to help.</h2>
+          <p>
+            Need assistance with an order or delivery? Our team is happy to
+            help.
+          </p>
+          <a href="contact.html" class="delivery-contact-link">
+            Contact Us <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+
+        <div class="delivery-details">
+          <section class="delivery-section">
+            <span class="delivery-number">01</span>
+            <div>
+              <h2>Order Processing</h2>
+              <p>
+                Orders are processed within 1–2 business days after payment
+                confirmation. Orders placed on weekends or public holidays
+                will be processed on the next working day.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">02</span>
+            <div>
+              <h2>Delivery Locations</h2>
+              <p>
+                We currently deliver to customers across Nigeria. Delivery
+                availability may depend on your location and the coverage of
+                our delivery partners.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">03</span>
+            <div>
+              <h2>Estimated Delivery Time</h2>
+              <p>
+                Delivery timelines begin after your order has been processed
+                and dispatched.
+              </p>
+              <ul>
+                <li><strong>Lagos:</strong> 2–4 business days</li>
+                <li><strong>Other major cities:</strong> 3–7 business days</li>
+                <li><strong>Other locations:</strong> 5–10 business days</li>
+              </ul>
+              <p>
+                These are estimated timelines and may vary depending on your
+                location.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">04</span>
+            <div>
+              <h2>Delivery Fees</h2>
+              <p>
+                Delivery charges are calculated according to your location
+                and displayed at checkout before you complete your order.
+              </p>
+              <p>
+                Enjoy free delivery on orders above ₦100,000.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">05</span>
+            <div>
+              <h2>Order Tracking</h2>
+              <p>
+                Once your order has been dispatched, you will receive an
+                update with the available tracking information. You can also
+                visit our
+                <a href="track-order.html">Track Order</a> page.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">06</span>
+            <div>
+              <h2>Delivery Delays</h2>
+              <p>
+                While we aim to deliver within the estimated timeframe,
+                unexpected circumstances such as weather conditions,
+                operational issues or public holidays may cause delays.
+                We appreciate your patience.
+              </p>
+            </div>
+          </section>
+
+          <section class="delivery-section">
+            <span class="delivery-number">07</span>
+            <div>
+              <h2>Incorrect Delivery Information</h2>
+              <p>
+                Please ensure that your delivery address and contact details
+                are correct before placing your order. If you notice an error,
+                contact us as soon as possible.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="delivery-bottom">
+        <p class="delivery-eyebrow">WE'RE HERE FOR YOU</p>
+        <h2>Questions about your delivery?</h2>
+        <p>
+          If you need more information or assistance, get in touch with our
+          customer care team.
+        </p>
+        <a href="contact.html" class="delivery-button">GET IN TOUCH</a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a
+            href="index.html"
+            class="footer-logo"
+            aria-label="HUE THE BRAND Home"
+          >
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+
+          <p>Elegance in every detail.</p>
+        </div>
+
+        <div>
+          <h3>SHOP</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+        </div>
+
+        <div>
+          <h3>HELP</h3>
+          <a href="contact.html">Contact Us</a>
+          <a href="delivery.html">Delivery Information</a>
+          <a href="returns.html">Returns</a>
+        </div>
+
+        <div>
+          <h3>ABOUT</h3>
+          <a href="our-story.html">Our Story</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

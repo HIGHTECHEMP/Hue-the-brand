@@ -1,165 +1,221 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const supabase = window.supabaseClient;
 
-document.addEventListener("DOMContentLoaded", async () => {
-  const supabaseClient = window.supabaseClient;
+    const forgotForm = document.getElementById("forgotPasswordForm");
+    const resetForm = document.getElementById("resetPasswordForm");
 
-  if (!supabaseClient) {
-    console.error("Supabase client not found.");
-    return;
-  }
+    const year = document.getElementById("recoveryYear");
+    if (year) year.textContent = new Date().getFullYear();
 
-  function showMessage(element, message, type) {
-    element.textContent = message;
-    element.className = `recovery-message ${type}`;
-  }
+    function showMessage(element, message, type = "error") {
+        if (!element) return;
 
-  // SHOW / HIDE PASSWORD
-  document.querySelectorAll(".recovery-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const input = document.getElementById(button.dataset.target);
-      if (!input) return;
-
-      const showing = input.type === "text";
-      input.type = showing ? "password" : "text";
-      button.textContent = showing ? "Show" : "Hide";
-      button.setAttribute(
-        "aria-label",
-        showing ? "Show password" : "Hide password"
-      );
-    });
-  });
-
-  // REQUEST PASSWORD RESET EMAIL
-  const forgotForm = document.getElementById("forgotPasswordForm");
-
-  if (forgotForm) {
-    forgotForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      const email = document.getElementById("recoveryEmail").value.trim();
-      const message = document.getElementById("recoveryMessage");
-      const button = document.getElementById("recoveryButton");
-
-      message.className = "recovery-message";
-      button.disabled = true;
-      button.textContent = "SENDING...";
-
-      try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(
-          email,
-          {
-            redirectTo: `${window.location.origin}/reset-password.html`
-          }
-        );
-
-        if (error) throw error;
-
-        showMessage(
-          message,
-          "If an account exists for that email, a password reset link will be sent. Please check your inbox and spam folder.",
-          "success"
-        );
-
-        forgotForm.reset();
-      } catch (error) {
-        showMessage(
-          message,
-          error.message || "We couldn't send the reset email. Please try again.",
-          "error"
-        );
-      } finally {
-        button.disabled = false;
-        button.textContent = "Send Reset Link";
-      }
-    });
-  }
-
-  // HANDLE PASSWORD RECOVERY SESSION
-  const resetForm = document.getElementById("resetPasswordForm");
-
-  if (resetForm) {
-    const message = document.getElementById("resetMessage");
-    const button = document.getElementById("resetButton");
-
-    let recoverySessionReady = false;
-
-    const { data: sessionData } = await supabaseClient.auth.getSession();
-
-    if (sessionData.session) {
-      recoverySessionReady = true;
+        element.textContent = message;
+        element.className = `recovery-message ${type}`;
+        element.hidden = false;
     }
 
-    // Supabase emits PASSWORD_RECOVERY when a recovery link is opened.
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session) {
-        recoverySessionReady = true;
-        showMessage(message, "Your reset link is valid. Enter your new password below.", "success");
-      }
-    });
+    function setButtonLoading(button, loading, loadingText, normalText) {
+        if (!button) return;
 
-    if (!recoverySessionReady) {
-      showMessage(
-        message,
-        "We couldn't find an active password reset session. Please request a new reset link.",
-        "error"
-      );
-      button.disabled = true;
+        button.disabled = loading;
+        const text = button.querySelector(".button-text");
+
+        if (text) {
+            text.textContent = loading ? loadingText : normalText;
+        }
     }
 
-    resetForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    // Password visibility controls
+    document.querySelectorAll(".recovery-toggle").forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+            const input = document.getElementById(toggle.dataset.target);
+            if (!input) return;
 
-      if (!recoverySessionReady) {
-        showMessage(message, "Please request a new password reset link before continuing.", "error");
-        return;
-      }
-
-      const password = document.getElementById("newPassword").value;
-      const confirmPassword = document.getElementById("confirmNewPassword").value;
-
-      if (password.length < 8) {
-        showMessage(message, "Your new password must contain at least 8 characters.", "error");
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        showMessage(message, "The passwords do not match.", "error");
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = "UPDATING...";
-
-      try {
-        const { error } = await supabaseClient.auth.updateUser({
-          password
+            const shouldShow = input.type === "password";
+            input.type = shouldShow ? "text" : "password";
+            toggle.textContent = shouldShow ? "Hide" : "Show";
+            toggle.setAttribute(
+                "aria-label",
+                shouldShow ? "Hide password" : "Show password"
+            );
         });
-
-        if (error) throw error;
-
-        showMessage(
-          message,
-          "Your password has been updated successfully. You can now log in with your new password.",
-          "success"
-        );
-
-        resetForm.reset();
-        recoverySessionReady = false;
-
-        await supabaseClient.auth.signOut();
-
-        setTimeout(() => {
-          window.location.href = "login.html";
-        }, 2500);
-      } catch (error) {
-        showMessage(
-          message,
-          error.message || "We couldn't update your password. Please try again.",
-          "error"
-        );
-
-        button.disabled = false;
-        button.textContent = "Update Password";
-      }
     });
-  }
+
+    // FORGOT PASSWORD
+    if (forgotForm) {
+        const emailInput = document.getElementById("recoveryEmail");
+        const message = document.getElementById("recoveryMessage");
+        const button = document.getElementById("recoveryButton");
+
+        forgotForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!supabase) {
+                showMessage(message, "The recovery service is unavailable. Please try again later.");
+                return;
+            }
+
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                showMessage(message, "Please enter your email address.");
+                return;
+            }
+
+            setButtonLoading(button, true, "Sending...", "Send reset link");
+            message.hidden = true;
+
+            try {
+                const redirectTo = `${window.location.origin}/reset-password.html`;
+
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo
+                });
+
+                if (error) throw error;
+
+                showMessage(
+                    message,
+                    "If an account exists for that email, a password reset link will be sent. Please check your inbox and spam folder.",
+                    "success"
+                );
+
+                forgotForm.reset();
+            } catch (error) {
+                console.error("Password recovery request failed:", error);
+                showMessage(
+                    message,
+                    error.message || "We couldn't send the reset link. Please try again."
+                );
+            } finally {
+                setButtonLoading(button, false, "Sending...", "Send reset link");
+            }
+        });
+    }
+
+    // RESET PASSWORD
+    if (resetForm) {
+        const newPassword = document.getElementById("newPassword");
+        const confirmPassword = document.getElementById("confirmNewPassword");
+        const message = document.getElementById("resetMessage");
+        const button = document.getElementById("resetButton");
+
+        let recoverySessionReady = false;
+        let recoveryEventReceived = false;
+
+        function enableResetForm() {
+            recoverySessionReady = true;
+            button.disabled = false;
+            message.hidden = true;
+        }
+
+        function disableResetForm(messageText) {
+            recoverySessionReady = false;
+            button.disabled = true;
+
+            if (messageText) {
+                showMessage(message, messageText);
+            }
+        }
+
+        if (!supabase) {
+            disableResetForm("The password recovery service is unavailable. Please try again later.");
+        } else {
+            // Subscribe before checking the current session to avoid missing
+            // the PASSWORD_RECOVERY event during page initialization.
+            supabase.auth.onAuthStateChange((event, session) => {
+                if (event === "PASSWORD_RECOVERY" && session) {
+                    recoveryEventReceived = true;
+                    enableResetForm();
+                }
+            });
+
+            (async () => {
+                try {
+                    const { data, error } = await supabase.auth.getSession();
+
+                    if (error) throw error;
+
+                    if (data.session || recoveryEventReceived) {
+                        enableResetForm();
+                    } else {
+                        disableResetForm(
+                            "This reset link is invalid or has expired. Please request a new password reset link."
+                        );
+                    }
+                } catch (error) {
+                    console.error("Unable to verify recovery session:", error);
+                    disableResetForm(
+                        "We couldn't verify this reset link. Please request a new one."
+                    );
+                }
+            })();
+        }
+
+        resetForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!recoverySessionReady) {
+                showMessage(
+                    message,
+                    "Your reset link is not valid or has expired. Please request a new one."
+                );
+                return;
+            }
+
+            const password = newPassword.value;
+            const confirmation = confirmPassword.value;
+
+            if (password.length < 8) {
+                showMessage(message, "Your password must contain at least 8 characters.");
+                return;
+            }
+
+            if (password !== confirmation) {
+                showMessage(message, "The passwords do not match.");
+                confirmPassword.focus();
+                return;
+            }
+
+            setButtonLoading(button, true, "Updating...", "Update password");
+            message.hidden = true;
+
+            try {
+                const { error } = await supabase.auth.updateUser({
+                    password
+                });
+
+                if (error) throw error;
+
+                showMessage(
+                    message,
+                    "Your password has been updated successfully. Redirecting you to sign in...",
+                    "success"
+                );
+
+                recoverySessionReady = false;
+                newPassword.value = "";
+                confirmPassword.value = "";
+
+                window.huePageLoader?.show();
+
+                await supabase.auth.signOut();
+
+                setTimeout(() => {
+                    window.location.href = "login.html?password=updated";
+                }, 1200);
+            } catch (error) {
+                console.error("Password update failed:", error);
+                showMessage(
+                    message,
+                    error.message || "We couldn't update your password. Please try again."
+                );
+                setButtonLoading(button, false, "Updating...", "Update password");
+            }
+        });
+    }
+
+    
+    window.huePageReady?.();
 });

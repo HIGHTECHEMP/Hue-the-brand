@@ -1,0 +1,274 @@
+
+/* ========================================
+   HUE THE BRAND — RETURNS & REFUNDS
+======================================== */
+
+.returns-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 30px 100px;
+    color: #292321;
+}
+
+/* HERO */
+
+.returns-hero {
+    text-align: center;
+    padding: 90px 20px 75px;
+    border-bottom: 1px solid #e9e3df;
+}
+
+.returns-eyebrow {
+    color: #815466;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.returns-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    color: #292321;
+    margin: 0 0 20px;
+}
+
+.returns-hero > p:last-child {
+    max-width: 580px;
+    margin: 0 auto;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* MAIN LAYOUT */
+
+.returns-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 85px;
+    max-width: 1000px;
+    margin: 85px auto 100px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+.returns-sidebar {
+    position: sticky;
+    top: 35px;
+    padding: 30px 25px;
+    background: #f7f3f0;
+}
+
+.returns-sidebar-label {
+    color: #815466;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0 0 18px;
+}
+
+.returns-sidebar h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 15px;
+    color: #292321;
+}
+
+.returns-sidebar > p:not(.returns-sidebar-label) {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 22px;
+}
+
+.returns-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #5b2638;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #5b2638;
+    padding-bottom: 6px;
+    transition: gap 0.2s ease;
+}
+
+.returns-contact-link:hover {
+    gap: 18px;
+}
+
+/* RETURNS DETAILS */
+
+.returns-details {
+    width: 100%;
+}
+
+.returns-section {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 22px;
+    padding: 0 0 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e9e3df;
+}
+
+.returns-section:last-child {
+    margin-bottom: 0;
+}
+
+.returns-number {
+    color: #9a7181;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.returns-section h2 {
+    color: #292321;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.returns-section p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 12px;
+}
+
+.returns-section p:last-child {
+    margin-bottom: 0;
+}
+
+.returns-section ul {
+    padding-left: 19px;
+    margin: 14px 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.returns-section li {
+    padding-left: 4px;
+}
+
+/* BOTTOM CONTACT SECTION */
+
+.returns-bottom {
+    text-align: center;
+    background: #f7f3f0;
+    padding: 65px 25px;
+}
+
+.returns-bottom h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 400;
+    color: #292321;
+    margin: 0 0 15px;
+}
+
+.returns-bottom > p:not(.returns-eyebrow) {
+    max-width: 500px;
+    margin: 0 auto 27px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.returns-button {
+    display: inline-block;
+    background: #5b2638;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 32px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    transition: background 0.2s ease;
+}
+
+.returns-button:hover {
+    background: #3e1927;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .returns-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 40px;
+    }
+
+    .returns-sidebar {
+        padding: 25px 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .returns-page {
+        padding: 0 18px 60px;
+    }
+
+    .returns-hero {
+        padding: 65px 8px 50px;
+    }
+
+    .returns-hero h1 {
+        font-size: 38px;
+    }
+
+    .returns-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 45px;
+        margin: 50px auto 65px;
+    }
+
+    .returns-sidebar {
+        position: static;
+        width: 100%;
+        padding: 28px 24px;
+    }
+
+    .returns-sidebar h2 {
+        font-size: 26px;
+    }
+
+    .returns-section {
+        grid-template-columns: 32px 1fr;
+        gap: 14px;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+
+    .returns-number {
+        font-size: 19px;
+    }
+
+    .returns-section h2 {
+        font-size: 15px;
+    }
+
+    .returns-section p,
+    .returns-section ul {
+        font-size: 12px;
+    }
+
+    .returns-bottom {
+        padding: 50px 18px;
+    }
+
+    .returns-bottom h2 {
+        font-size: 30px;
+    }
+}

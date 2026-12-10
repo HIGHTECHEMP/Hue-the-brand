@@ -1108,4 +1108,12 @@ function escapeHTML(value) {
 }
 
 // START
-checkSession();
+(async () => {
+    try {
+        await checkSession();
+    } catch (error) {
+        console.error("Admin initialisation failed:", error);
+    } finally {
+        window.huePageReady?.();
+    }
+})();

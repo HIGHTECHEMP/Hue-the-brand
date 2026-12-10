@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "✓",
             "View Order Confirmation",
             () => {
-                window.location.href = "order-confirmation.html";
+                window.hueNavigate("order-confirmation.html");
             }
         );
     }
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "⚠️",
             "Return to Store",
             () => {
-                window.location.href = "index.html";
+                window.hueNavigate("index.html");
             }
         );
     }
@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "⚠️",
             "Return to Store",
             () => {
-                window.location.href = "index.html";
+                window.hueNavigate("index.html");
             }
         );
     }
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "⚠️",
                 "Return to Store",
                 () => {
-                    window.location.href = "index.html";
+                    window.hueNavigate("index.html");
                 }
             );
             return;
@@ -249,6 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     continueButton.textContent = "Check Payment Again";
                 }
             }
+            window.huePageReady?.();
         }
     }
 

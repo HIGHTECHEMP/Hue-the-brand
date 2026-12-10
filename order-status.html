@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Status | HUE THE BRAND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/order-status.css">
+    <link rel="stylesheet" href="css/page-loader.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/order-status.js" defer></script>
+    <script src="js/page-loader.js" defer></script>
+</head>
+
+<body>
+
+    <header class="status-header">
+        <a href="index.html" class="status-logo">
+            <img src="assets/images/logo.png" alt="HUE THE BRAND">
+        </a>
+
+        <nav class="status-nav">
+            <a href="shop.html">Shop</a>
+            <a href="my-orders.html" class="nav-active">My Orders</a>
+            <a href="account-settings.html">Account Settings</a>
+        </nav>
+
+        <a href="my-orders.html" class="back-orders-link">
+            Back to My Orders
+        </a>
+    </header>
+
+    <main class="status-main">
+
+        <div class="status-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="my-orders.html">My Orders</a>
+            <span>/</span>
+            <span>Order Status</span>
+        </div>
+
+        <section class="status-heading">
+            <div>
+                <span class="eyebrow">YOUR ORDER, YOUR UPDATE</span>
+                <h1>Order Status</h1>
+                <p>Follow your order's journey and review its details.</p>
+            </div>
+
+            <a href="my-orders.html" class="mobile-back-link">
+                Back to My Orders
+            </a>
+        </section>
+
+        <div id="statusMessage" class="status-message" hidden></div>
+
+        <div id="orderContent" hidden>
+
+            <!-- ORDER SUMMARY -->
+
+            <section class="order-summary-card">
+
+                <div class="summary-top">
+                    <div>
+                        <span class="summary-label">ORDER REFERENCE</span>
+                        <h2 id="orderReference">—</h2>
+                    </div>
+
+                    <span id="currentOrderStatus" class="current-status">
+                        Pending
+                    </span>
+                </div>
+
+                <div class="summary-bottom">
+                    <div>
+                        <span>Order date</span>
+                        <strong id="orderDate">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Order total</span>
+                        <strong id="orderTotal">—</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ORDER PROGRESS -->
+
+            <section class="status-section progress-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">THE JOURNEY</span>
+                        <h2>Order Progress</h2>
+                        <p>Updates on the progress of your order.</p>
+                    </div>
+                </div>
+
+                <div id="orderTimeline" class="order-timeline"></div>
+
+                <div id="statusExplanation" class="status-explanation"></div>
+
+            </section>
+
+            <!-- PRODUCT DETAILS -->
+
+            <section class="status-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WHAT YOU ORDERED</span>
+                        <h2>Order Items</h2>
+                    </div>
+                </div>
+
+                <div id="statusOrderItems" class="status-order-items"></div>
+
+                <div class="price-breakdown">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="orderSubtotal">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Delivery fee</span>
+                        <strong id="orderDeliveryFee">—</strong>
+                    </div>
+
+                    <div class="price-total">
+                        <span>Total</span>
+                        <strong id="breakdownTotal">—</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DELIVERY AND PAYMENT -->
+
+            <div class="information-grid">
+
+                <section class="status-section information-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">WHERE IT'S GOING</span>
+                            <h2>Delivery Information</h2>
+                        </div>
+                    </div>
+
+                    <div id="deliveryInformation" class="information-content"></div>
+
+                </section>
+
+                <section class="status-section information-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">HOW YOU PAID</span>
+                            <h2>Payment Information</h2>
+                        </div>
+                    </div>
+
+                    <div id="paymentInformation" class="information-content"></div>
+
+                </section>
+
+            </div>
+
+            <section class="status-section customer-information-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ORDER CONTACT</span>
+                        <h2>Customer Information</h2>
+                    </div>
+                </div>
+
+                <div id="customerInformation" class="customer-information-grid"></div>
+
+            </section>
+
+            <div class="status-bottom-actions">
+                <a href="my-orders.html" class="primary-status-button">
+                    Return to My Orders
+                </a>
+
+                <a href="shop.html" class="secondary-status-button">
+                    Continue Shopping
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="status-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="footer-logo">HUE THE BRAND.</a>
+
+            <p>Elegance in every detail.</p>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="contact.html">Support</a>
+                <a href="my-orders.html">My Orders</a>
+            </div>
+
+            <small>
+                © <span id="currentYear"></span> HUE THE BRAND. All rights reserved.
+            </small>
+        </div>
+    </footer>
+
+</body>
+</html>

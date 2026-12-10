@@ -11,17 +11,37 @@ document.addEventListener("DOMContentLoaded", async () => {
     const noFilteredOrders = document.getElementById("noFilteredOrders");
     const clearOrderFilters = document.getElementById("clearOrderFilters");
 
+    const ORDERS_PER_PAGE = 10;
+
     let allOrders = [];
     let activeStatus = "all";
     let searchTerm = "";
+    let currentPage = 1;
 
-    document.getElementById("currentYear").textContent =
-        new Date().getFullYear();
+    const currentYear = document.getElementById("currentYear");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    // CREATE PAGINATION CONTAINER
+
+    const ordersPagination = document.createElement("div");
+    ordersPagination.id = "ordersPagination";
+    ordersPagination.className = "orders-pagination";
+    ordersPagination.hidden = true;
+
+    if (ordersList) {
+        ordersList.insertAdjacentElement("afterend", ordersPagination);
+    }
 
     function showMessage(message, type = "") {
+        if (!ordersMessage) return;
+
         ordersMessage.innerHTML = `
             <div class="orders-message-content">${escapeHTML(message)}</div>
         `;
+
         ordersMessage.className = `orders-message ${type}`;
         ordersMessage.style.display = "flex";
     }
@@ -35,7 +55,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function formatDate(date) {
-        return new Date(date).toLocaleDateString("en-NG", {
+        if (!date) return "Date unavailable";
+
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+            return "Date unavailable";
+        }
+
+        return parsedDate.toLocaleDateString("en-NG", {
             day: "numeric",
             month: "long",
             year: "numeric"
@@ -61,6 +89,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             .replace(/[_-]/g, " ")
             .replace(/\b\w/g, character => character.toUpperCase());
     }
+
+    // RENDER ONE ORDER
 
     function renderOrder(order) {
         const items = order.order_items || [];
@@ -146,9 +176,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <div class="order-card-actions">
                     <a
                         class="track-order-link"
-                        href="track-order.html?reference=${encodeURIComponent(order.reference)}"
+                        href="order-status.html?reference=${encodeURIComponent(order.reference)}"
                     >
-                        Track this order &nbsp; →
+                        View Order Status <span aria-hidden="true">→</span>
                     </a>
                 </div>
 
@@ -156,12 +186,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         `;
     }
 
+    // CREATE STATUS FILTERS
+
     function createFilters() {
         const statuses = [
             ...new Set(allOrders.map(order =>
                 normaliseStatus(order.order_status)
             ))
-        ];
+        ].filter(status => status !== "all");
 
         const filters = ["all", ...statuses];
 
@@ -172,13 +204,17 @@ document.addEventListener("DOMContentLoaded", async () => {
                 data-status="${escapeHTML(status)}"
                 aria-pressed="${status === activeStatus}"
             >
-                ${status === "all" ? "All Orders" : escapeHTML(readableStatus(status))}
+                ${status === "all"
+                    ? "All Orders"
+                    : escapeHTML(readableStatus(status))}
             </button>
         `).join("");
 
         ordersFilters.querySelectorAll(".order-filter").forEach(button => {
             button.addEventListener("click", () => {
                 activeStatus = button.dataset.status;
+                currentPage = 1;
+
                 updateFilters();
                 applyFilters();
             });
@@ -194,61 +230,192 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    function applyFilters() {
-        const filteredOrders = allOrders.filter(order => {
+    // GET ORDERS MATCHING SEARCH AND FILTERS
+
+    function getFilteredOrders() {
+        return allOrders.filter(order => {
             const matchesStatus =
                 activeStatus === "all" ||
                 normaliseStatus(order.order_status) === activeStatus;
 
-            const matchesSearch =
-                String(order.reference || "")
-                    .toLowerCase()
-                    .includes(searchTerm.toLowerCase());
+            const reference = String(order.reference || "").toLowerCase();
+
+            const matchesSearch = reference.includes(searchTerm.toLowerCase());
 
             return matchesStatus && matchesSearch;
         });
-
-        ordersList.innerHTML = filteredOrders.map(renderOrder).join("");
-
-        noFilteredOrders.hidden = filteredOrders.length !== 0;
-        ordersList.style.display = filteredOrders.length ? "flex" : "none";
-
-        ordersCount.textContent =
-            `${filteredOrders.length} of ${allOrders.length} ${
-                allOrders.length === 1 ? "order" : "orders"
-            }`;
     }
+
+    // RENDER PAGINATION CONTROLS
+
+    function renderPagination(totalPages) {
+        if (totalPages <= 1) {
+            ordersPagination.hidden = true;
+            ordersPagination.innerHTML = "";
+            return;
+        }
+
+        ordersPagination.hidden = false;
+
+        let pageButtons = "";
+
+        for (let page = 1; page <= totalPages; page++) {
+            pageButtons += `
+                <button
+                    type="button"
+                    class="pagination-number ${page === currentPage ? "active" : ""}"
+                    data-page="${page}"
+                    aria-label="Go to page ${page}"
+                    aria-current="${page === currentPage ? "page" : "false"}"
+                >
+                    ${page}
+                </button>
+            `;
+        }
+
+        ordersPagination.innerHTML = `
+            <button
+                type="button"
+                class="pagination-arrow previous-page"
+                data-direction="previous"
+                ${currentPage === 1 ? "disabled" : ""}
+            >
+                Previous
+            </button>
+
+            <div class="pagination-pages">
+                ${pageButtons}
+            </div>
+
+            <span class="pagination-indicator">
+                ${currentPage} / ${totalPages}
+            </span>
+
+            <button
+                type="button"
+                class="pagination-arrow next-page"
+                data-direction="next"
+                ${currentPage === totalPages ? "disabled" : ""}
+            >
+                Next
+            </button>
+        `;
+
+        ordersPagination
+            .querySelectorAll(".pagination-number")
+            .forEach(button => {
+                button.addEventListener("click", () => {
+                    currentPage = Number(button.dataset.page);
+                    applyFilters();
+                });
+            });
+
+        ordersPagination
+            .querySelectorAll(".pagination-arrow")
+            .forEach(button => {
+                button.addEventListener("click", () => {
+                    if (button.disabled) return;
+
+                    if (button.dataset.direction === "previous") {
+                        currentPage--;
+                    } else {
+                        currentPage++;
+                    }
+
+                    applyFilters();
+                });
+            });
+    }
+
+    // APPLY FILTERS AND PAGINATION
+
+    function applyFilters() {
+        const filteredOrders = getFilteredOrders();
+
+        const totalOrders = filteredOrders.length;
+        const totalPages = Math.ceil(totalOrders / ORDERS_PER_PAGE);
+
+        if (totalPages === 0) {
+            currentPage = 1;
+        } else if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIndex = (currentPage - 1) * ORDERS_PER_PAGE;
+        const endIndex = startIndex + ORDERS_PER_PAGE;
+
+        const visibleOrders = filteredOrders.slice(startIndex, endIndex);
+
+        ordersList.innerHTML = visibleOrders.map(renderOrder).join("");
+
+        noFilteredOrders.hidden = totalOrders !== 0;
+        ordersList.style.display = totalOrders ? "flex" : "none";
+
+        if (totalOrders === 0) {
+            ordersCount.textContent = "0 orders found";
+        } else {
+            ordersCount.textContent =
+                `Showing ${startIndex + 1}–${Math.min(endIndex, totalOrders)} of ${totalOrders} ${
+                    totalOrders === 1 ? "order" : "orders"
+                }`;
+        }
+
+        renderPagination(totalPages);
+    }
+
+    // SEARCH
 
     orderSearch?.addEventListener("input", () => {
         searchTerm = orderSearch.value.trim();
+        currentPage = 1;
         applyFilters();
     });
+
+    // CLEAR FILTERS
 
     clearOrderFilters?.addEventListener("click", () => {
         activeStatus = "all";
         searchTerm = "";
-        orderSearch.value = "";
+        currentPage = 1;
+
+        if (orderSearch) {
+            orderSearch.value = "";
+        }
 
         updateFilters();
         applyFilters();
     });
 
-    if (!supabaseClient) {
-        showMessage(
-            "The store connection could not be loaded. Please refresh the page.",
-            "error"
-        );
-        return;
-    }
-
-    // GET THE SIGNED-IN CUSTOMER
+    // INITIAL ORDER LOADING
+    // The loader is dismissed in finally, regardless of the outcome.
 
     try {
+        if (!supabaseClient) {
+            showMessage(
+                "The store connection could not be loaded. Please refresh the page.",
+                "error"
+            );
+            return;
+        }
+
+        if (
+            !ordersList ||
+            !ordersMessage ||
+            !ordersCount ||
+            !ordersControls ||
+            !ordersFilters ||
+            !noFilteredOrders
+        ) {
+            throw new Error("Required My Orders page elements are missing.");
+        }
+
+        // GET THE SIGNED-IN CUSTOMER
+
         const { data: authData, error: authError } =
             await supabaseClient.auth.getUser();
 
         if (authError || !authData.user) {
-            window.location.replace("login.html");
+            window.hueNavigate("login.html");
             return;
         }
 
@@ -308,6 +475,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             throw itemsError;
         }
 
+        // GROUP ITEMS BY ORDER
+
         const itemsByOrder = {};
 
         (orderItems || []).forEach(item => {
@@ -340,6 +509,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             "error"
         );
 
-        ordersCount.textContent = "Unable to load orders";
+        if (ordersCount) {
+            ordersCount.textContent = "Unable to load orders";
+        }
+
+    } finally {
+        // Always dismiss the full-page loader after initial loading.
+
+        window.huePageReady?.();
     }
 });

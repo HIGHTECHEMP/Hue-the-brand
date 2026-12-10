@@ -55,25 +55,26 @@ async function getProductsForCart(cart) {
     return data || [];
 }
 
+
 async function renderCart() {
-    const cart = getCart();
-
-    cartItemsContainer.innerHTML = "";
-
-    if (cart.length === 0) {
-        showEmptyCart();
-        return;
-    }
-
-    emptyCart.hidden = true;
-    cartItemsContainer.hidden = false;
-
-    checkoutButton.classList.remove("disabled");
-    checkoutButton.removeAttribute("aria-disabled");
-
-    cartItemsContainer.innerHTML = "<p>Loading your bag...</p>";
-
     try {
+        const cart = getCart();
+
+        cartItemsContainer.innerHTML = "";
+
+        if (cart.length === 0) {
+            showEmptyCart();
+            return;
+        }
+
+        emptyCart.hidden = true;
+        cartItemsContainer.hidden = false;
+
+        checkoutButton.classList.remove("disabled");
+        checkoutButton.removeAttribute("aria-disabled");
+
+        cartItemsContainer.innerHTML = "<p>Loading your bag...</p>";
+
         const products = await getProductsForCart(cart);
 
         const productMap = new Map(
@@ -228,8 +229,13 @@ async function renderCart() {
         console.error("Cart loading error:", error);
         cartItemsContainer.innerHTML =
             "<p>Unable to load your bag. Please refresh the page and try again.</p>";
+
+    } finally {
+        // Reveal the cart page after its initial loading is complete.
+        window.huePageReady?.();
     }
 }
+
 
 function showEmptyCart() {
     emptyCart.hidden = false;

@@ -1080,3 +1080,154 @@ input {
         font-size: 16px;
     }
 }
+
+/* ========================================
+   MY ORDERS PAGINATION
+======================================== */
+
+
+.orders-pagination {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0 10px;
+    padding: 20px 0;
+    border-top: 1px solid #e8dedb;
+    box-sizing: border-box;
+}
+
+.orders-pagination[hidden] {
+    display: none;
+}
+
+.pagination-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pagination-number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border: 1px solid #e3d7d5;
+    border-radius: 3px;
+    background: #fff;
+    color: #702b3b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pagination-number:hover {
+    background: #f5ebeb;
+    border-color: #702b3b;
+}
+
+.pagination-number.active {
+    background: #702b3b;
+    border-color: #702b3b;
+    color: #fff;
+}
+
+.pagination-arrow {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid #702b3b;
+    border-radius: 3px;
+    background: #702b3b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pagination-arrow:hover:not(:disabled) {
+    background: #51202d;
+    border-color: #51202d;
+}
+
+.pagination-arrow:disabled {
+    background: #e9e1df;
+    border-color: #e9e1df;
+    color: #9a8e90;
+    cursor: not-allowed;
+}
+
+.pagination-indicator {
+    display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 760px) {
+    .orders-pagination {
+        gap: 8px;
+        padding: 18px 0;
+    }
+
+    .pagination-pages {
+        gap: 5px;
+    }
+
+    .pagination-number {
+        width: 33px;
+        height: 34px;
+        min-width: 33px;
+    }
+
+    .pagination-arrow {
+        padding: 0 10px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .orders-pagination {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 16px 0;
+        overflow: hidden;
+    }
+
+    .pagination-arrow {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 0;
+        height: 33px;
+        min-height: 33px;
+        padding: 0 8px;
+        font-size: 10px;
+        letter-spacing: -.2px;
+    }
+
+    .pagination-pages {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 3px;
+        overflow: hidden;
+    }
+
+    .pagination-number {
+        flex: 0 1 30px;
+        width: 30px;
+        min-width: 0;
+        max-width: 30px;
+        height: 32px;
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | HUE THE BRAND</title>
+    <meta name="description" content="Find answers to common questions about shopping, orders, payments, delivery, returns and customer accounts at HUE THE BRAND.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/store-header.css">
+    <link rel="stylesheet" href="css/legal.css">
+    <link rel="stylesheet" href="css/faqs.css">
+
+    
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        <p>FREE DELIVERY ON ORDERS ABOVE ₦100,000</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+
+            <nav class="main-nav" id="mainNav">
+                <div class="mobile-nav-top">
+                    <span>EXPLORE HUE</span>
+                    <button class="close-menu" id="closeMenu" aria-label="Close menu">&times;</button>
+                </div>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html?category=Women">Women</a>
+                <a href="shop.html?category=Men">Men</a>
+                <a href="shop.html?category=Accessories">Accessories</a>
+                <a href="shop.html?filter=new">New Arrivals</a>
+                <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+                <div class="mobile-nav-account" id="mobileAccountArea">
+                    <a href="login.html" id="mobileLoginLink">Login</a>
+                    <a href="signup.html" id="mobileSignupLink">Create Account</a>
+                </div>
+            </nav>
+
+            <a href="index.html" class="logo logo-placeholder" aria-label="Hue The Brand homepage">
+                <img src="assets/images/logo.png" alt="HUE THE BRAND">
+            </a>
+
+            <div class="header-actions">
+
+                <a href="favourites.html" class="icon-button favourites-header-button" aria-label="My favourites" title="My favourites">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/>
+                    </svg>
+                    <span class="favourites-count" hidden>0</span>
+                </a>
+
+                <!-- CUSTOMER ACCOUNT -->
+                <div class="account-menu-wrapper" id="accountMenuWrapper">
+                    <a href="login.html" class="icon-button desktop-account" id="accountButton" aria-label="Login or open account menu" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                        </svg>
+                    </a>
+
+                    <div class="account-dropdown" id="accountDropdown" hidden>
+                        <div class="account-dropdown-heading">
+                            <strong id="dropdownCustomerName">My Account</strong>
+                            <span id="dropdownCustomerEmail"></span>
+                        </div>
+
+                        <a href="my-orders.html" class="account-dropdown-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/>
+                                <path d="M3 7.5 12 12l9-4.5"/>
+                                <path d="M12 12v9"/>
+                                <path d="m7.5 5.25 9 4.5"/>
+                            </svg>
+                            <span>My Orders</span>
+                        </a>
+
+                        <a href="track-order.html" class="account-dropdown-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                                <path d="M15 18H9"/>
+                                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                                <circle cx="17" cy="18" r="2"/>
+                                <circle cx="7" cy="18" r="2"/>
+                            </svg>
+                            <span>Track Order</span>
+                        </a>
+
+                        <a href="account-settings.html" class="account-dropdown-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <span>Account Settings</span>
+                        </a>
+
+                        <a href="support.html" class="account-dropdown-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+                                <path d="M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6H4ZM20 13h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6h1Z"/>
+                                <path d="M18 19a6 6 0 0 1-6 3h-2"/>
+                            </svg>
+                            <span>Contact Support</span>
+                        </a>
+
+                        <button type="button" id="headerLogoutButton" class="account-dropdown-link account-logout">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 17l5-5-5-5M15 12H3"/>
+                                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                            </svg>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="icon-button bag-button" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 8h14l1 13H4L5 8Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 7h18M3 12h18M3 17h18"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <button class="menu-backdrop" id="menuBackdrop" aria-label="Close navigation menu" tabindex="-1"></button>
+
+    <!-- FAQ CONTENT -->
+    <main class="legal-page faq-page">
+
+        <section class="legal-hero">
+            <span class="legal-eyebrow">HERE TO HELP</span>
+            <h1>Frequently Asked Questions</h1>
+            <p>
+                Find answers to common questions about shopping with
+                HUE THE BRAND. If you need further assistance, we're
+                happy to hear from you.
+            </p>
+        </section>
+
+        <div class="faq-container">
+
+            <div class="faq-intro">
+                <h2>How can we help?</h2>
+                <p>Browse the questions below to find the information you need.</p>
+            </div>
+
+            <div class="faq-group">
+                <h2>ORDERS &amp; SHOPPING</h2>
+
+                <details class="faq-item">
+                    <summary>How do I place an order?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Browse our collections, select the product you
+                            like, choose your preferred size and colour where
+                            available, and add it to your shopping bag.
+                            Proceed to checkout when you're ready and follow
+                            the instructions to complete your order.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do I need an account to shop?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Account requirements will be shown during checkout.
+                            Creating an account allows you to access the
+                            account features available on our website,
+                            including order-related information.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I know if my order was successful?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            After placing an order, look out for the order
+                            confirmation or status information provided
+                            through the website. If you are unsure whether
+                            your order went through, contact us with the
+                            details you entered during checkout.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I change my order after placing it?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Please contact us as soon as possible if you
+                            need to make a change. Changes may not be possible
+                            once an order has entered processing or dispatch.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h2>PAYMENTS</h2>
+
+                <details class="faq-item">
+                    <summary>What payment methods can I use?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Available payment methods are displayed during
+                            checkout. Please select one of the options
+                            presented to complete your purchase.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is it safe to make payments on your website?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Payments are processed through the payment
+                            options made available at checkout. Where a
+                            third-party payment provider is used, its
+                            security and privacy practices also apply.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What should I do if my payment fails?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Check with your bank or payment provider to
+                            confirm the transaction status. If money was
+                            deducted but your order was not confirmed,
+                            contact us with your order details and
+                            available payment reference.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h2>DELIVERY &amp; SHIPPING</h2>
+
+                <details class="faq-item">
+                    <summary>Do you deliver outside your location?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Delivery availability depends on the locations
+                            and options supported by our delivery arrangements.
+                            Available delivery options will be communicated
+                            during the ordering process.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How much does delivery cost?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Applicable delivery charges will be shown or
+                            communicated during the ordering process.
+                            Orders above ₦100,000 qualify for the free
+                            delivery offer advertised on our website,
+                            subject to the applicable delivery conditions.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How long does delivery take?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Delivery estimates depend on your location,
+                            order processing and courier arrangements.
+                            Any available estimated delivery information
+                            will be communicated during order processing.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I track my order?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            If tracking information is available for your
+                            order, you can use the Track Order feature
+                            on our website or follow the tracking details
+                            provided to you.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h2>PRODUCTS &amp; SIZING</h2>
+
+                <details class="faq-item">
+                    <summary>How do I choose the right size?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Check the size options and any size information
+                            provided on the product page before placing
+                            your order. If you are unsure about a particular
+                            item, contact us before purchasing.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Will the product look exactly like the picture?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            We aim to display our products as accurately
+                            as possible. However, slight differences in
+                            colour and appearance may occur due to lighting,
+                            photography and individual screen settings.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What if a product is out of stock?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Products that are unavailable may not be
+                            available for purchase until restocked.
+                            You can check the website again later or
+                            contact us to enquire about availability.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h2>RETURNS &amp; REFUNDS</h2>
+
+                <details class="faq-item">
+                    <summary>Can I return an item?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Return requests are considered under our
+                            applicable returns policy and consumer
+                            protection requirements. Please contact us
+                            with your order details before sending
+                            an item back.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What if I receive a damaged or incorrect item?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Contact us promptly and provide your order
+                            details along with clear photographs or
+                            other relevant information showing the issue.
+                            We will review your complaint and advise
+                            you on the next steps.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do refunds work?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Approved refunds will be handled through
+                            the applicable refund process. The refund
+                            method and expected processing information
+                            will be communicated to you when your
+                            request is reviewed.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="faq-group">
+                <h2>ACCOUNTS &amp; CUSTOMER SUPPORT</h2>
+
+                <details class="faq-item">
+                    <summary>I forgot my password. What should I do?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Visit the login page and use the password
+                            recovery option if available. Follow the
+                            instructions sent to your registered email
+                            address.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I contact HUE THE BRAND?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            You can email our customer support team at
+                            <a href="mailto:odega_vivian@yahoo.com">odega_vivian@yahoo.com</a>.
+                            Please include relevant order details if
+                            your enquiry concerns a purchase.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <section class="faq-contact">
+                <span class="legal-eyebrow">STILL HAVE QUESTIONS?</span>
+                <h2>We're happy to help.</h2>
+                <p>
+                    If you couldn't find the answer you were looking for,
+                    reach out to our team.
+                </p>
+                <a href="mailto:odega_vivian@yahoo.com" class="faq-contact-link">
+                    CONTACT US
+                </a>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img src="assets/images/logo.png" alt="HUE THE BRAND">
+                </a>
+                <p>Made for your expression.</p>
+            </div>
+
+            <div>
+                <h3>EXPLORE</h3>
+                <a href="shop.html?category=Women">Women</a>
+                <a href="shop.html?category=Men">Men</a>
+                <a href="shop.html?category=Accessories">Accessories</a>
+                <a href="shop.html?filter=new">New Arrivals</a>
+            </div>
+
+            <div>
+                <h3>CLIENT CARE</h3>
+                <a href="mailto:odega_vivian@yahoo.com">Contact Us</a>
+                <a href="#">Delivery Information</a>
+                <a href="#">Returns &amp; Refunds</a>
+                <a href="faqs.html">FAQs</a>
+            </div>
+
+            <div>
+                <h3>THE BRAND</h3>
+                <a href="our-story.html">Our Story</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+            <p>MADE FOR YOUR EXPRESSION.</p>
+        </div>
+    </footer>
+
+    <!-- SHARED WEBSITE SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/favourites.js"></script>
+    <script src="js/store-header.js"></script>
+    <script src="js/animations.js"></script>
+
+</body>
+</html>

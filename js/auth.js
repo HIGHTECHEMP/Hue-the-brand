@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  const HOME_PAGE = `${window.location.origin}/index.html`;
+
   const signupForm = document.getElementById("signupForm");
   const loginForm = document.getElementById("loginForm");
   const googleButton = document.getElementById("googleAuth");
@@ -33,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const showing = target.type === "text";
       target.type = showing ? "password" : "text";
+
       button.setAttribute(
         "aria-label",
         showing ? "Show password" : "Hide password"
@@ -49,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: "google",
           options: {
-            redirectTo: `${window.location.origin}/account.html`
+            redirectTo: HOME_PAGE
           }
         });
 
@@ -94,7 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (!termsAccepted) {
-        showMessage(message, "Please agree to the Terms and Conditions and Privacy Policy.");
+        showMessage(
+          message,
+          "Please agree to the Terms and Conditions and Privacy Policy."
+        );
         return;
       }
 
@@ -108,25 +114,34 @@ document.addEventListener("DOMContentLoaded", () => {
             data: {
               full_name: fullName
             },
-            emailRedirectTo: `${window.location.origin}/account.html`
+            emailRedirectTo: HOME_PAGE
           }
         });
 
         if (error) throw error;
 
         if (data.session) {
-          showMessage(message, "Your account has been created. Redirecting to your account...", "success");
-          window.location.href = "account.html";
+          showMessage(
+            message,
+            "Your account has been created. Redirecting...",
+            "success"
+          );
+
+          window.hueNavigate("index.html");
         } else {
           showMessage(
             message,
             "Your signup was received. Please check your email for the confirmation link before logging in.",
             "success"
           );
+
           signupForm.reset();
         }
       } catch (error) {
-        showMessage(message, error.message || "We couldn't create your account.");
+        showMessage(
+          message,
+          error.message || "We couldn't create your account."
+        );
       } finally {
         setLoading(submitButton, false, "Create Account");
       }
@@ -164,10 +179,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (data.user) {
           showMessage(message, "Login successful. Redirecting...", "success");
-          window.location.href = "account.html";
+
+          window.hueNavigate("index.html");
         }
       } catch (error) {
-        showMessage(message, error.message || "Login failed. Check your details and try again.");
+        showMessage(
+          message,
+          error.message || "Login failed. Check your details and try again."
+        );
       } finally {
         setLoading(submitButton, false, "Log In");
       }

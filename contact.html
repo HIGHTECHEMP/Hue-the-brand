@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Get in touch with HUE THE BRAND. We're here to help with your orders, products and enquiries."
+    />
+
+    <title>Contact Us | HUE THE BRAND</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/store-header.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/store-header.js" defer></script>
+    <script src="js/contact.js" defer></script>
+  </head>
+
+  <body>
+    <div class="announcement-bar">FREE DELIVERY ON ORDERS ABOVE ₦100,000</div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <nav class="main-nav" id="mainNav">
+          <div class="mobile-nav-top">
+            <span>EXPLORE HUE</span>
+            <button class="close-menu" id="closeMenu" aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+
+          <a href="index.html">Home</a>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+          <a href="shop.html?filter=new">New Arrivals</a>
+          <a href="shop.html?filter=sale" class="sale-link">Sale</a>
+
+          <div class="mobile-nav-account" id="mobileAccountArea">
+            <a href="login.html" id="mobileLoginLink">Login</a>
+            <a href="signup.html" id="mobileSignupLink">Create Account</a>
+          </div>
+        </nav>
+
+        <a
+          href="index.html"
+          class="logo logo-placeholder"
+          aria-label="Hue The Brand homepage"
+        >
+          <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+        </a>
+
+        <div class="header-actions">
+          <a
+            href="favourites.html"
+            class="icon-button favourites-header-button"
+            aria-label="My favourites"
+            title="My favourites"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"
+              />
+            </svg>
+            <span class="favourites-count" hidden>0</span>
+          </a>
+
+          <div class="account-menu-wrapper" id="accountMenuWrapper">
+            <a
+              href="login.html"
+              class="icon-button desktop-account"
+              id="accountButton"
+              aria-label="Login or open account menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </a>
+
+            <div class="account-dropdown" id="accountDropdown" hidden>
+              <div class="account-dropdown-heading">
+                <strong id="dropdownCustomerName">My Account</strong>
+                <span id="dropdownCustomerEmail"></span>
+              </div>
+
+              <a href="account.html">My Account</a>
+              <a href="my-orders.html">My Orders</a>
+              <a href="track-order.html">Track Order</a>
+              <a href="account.html#settings">Account Settings</a>
+              <button type="button" id="headerLogoutButton">Log Out</button>
+            </div>
+          </div>
+
+          <a
+            href="cart.html"
+            class="icon-button bag-button"
+            aria-label="Shopping bag"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <button
+      class="menu-backdrop"
+      id="menuBackdrop"
+      aria-label="Close navigation menu"
+      tabindex="-1"
+    ></button>
+
+    <!-- CONTACT PAGE -->
+    <main class="contact-page">
+      <section class="contact-intro">
+        <p class="eyebrow">WE'RE HERE TO HELP</p>
+        <h1>Get in Touch</h1>
+        <p>
+          Have a question about an order, a product or anything else? We'd love
+          to hear from you.
+        </p>
+      </section>
+
+      <section class="contact-content">
+        <div class="contact-information">
+          <h2>How can we help?</h2>
+
+          <p>
+            Have a question about an order, a product, or anything else? We'd
+            love to hear from you.
+          </p>
+
+          <a class="contact-method" href="mailto:odega_vivian@yahoo.com" target="_blank">
+            <span class="contact-method-icon">✉</span>
+            <div>
+              <h3>Email</h3>
+              <p>odega_vivian@yahoo.com</p>
+            </div>
+          </a>
+
+          <a class="contact-method" href="tel:+2348100783176" target="_blank">
+            <span class="contact-method-icon">☎</span>
+            <div>
+              <h3>Phone</h3>
+              <p>08100783176</p>
+            </div>
+          </a>
+
+          <a
+            class="contact-method"
+            href="https://wa.me/2348100783176"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="contact-method-icon whatsapp-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12.04 2C6.52 2 2.03 6.49 2.03 12.01c0 1.77.46 3.5 1.34 5.03L2 22l5.09-1.33a9.96 9.96 0 0 0 4.95 1.31h.01c5.52 0 10.01-4.49 10.01-10.01A9.94 9.94 0 0 0 19.13 4.9 9.94 9.94 0 0 0 12.04 2Zm.01 18.28h-.01a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.02.79.81-2.94-.2-.31a8.25 8.25 0 1 1 6.95 3.8Zm4.53-6.19c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.15-.25-.02-.39.11-.52.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.03 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.43.54.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.48-.3Z"
+                />
+              </svg>
+            </span>
+            <div>
+              <h3>WhatsApp</h3>
+              <p>Chat with us on WhatsApp</p>
+            </div>
+          </a>
+
+          <div class="contact-note">
+            <h3>Order enquiries</h3>
+            <p>
+              Please include your order number when contacting us about an
+              existing order.
+            </p>
+          </div>
+
+          <div class="contact-note">
+            <h3>Product enquiries</h3>
+            <p>
+              Need help with sizing, availability, or product details? We're
+              happy to assist.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <p class="eyebrow">SEND US A MESSAGE</p>
+          <h2>Let's talk.</h2>
+
+          <form id="contactForm">
+            <div class="contact-form-row">
+              <div class="contact-field">
+                <label for="contactName">Full name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div class="contact-field">
+                <label for="contactEmail">Email address</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  placeholder="Your email address"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" name="subject" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option value="Order enquiry">Order enquiry</option>
+                <option value="Product enquiry">Product enquiry</option>
+                <option value="Delivery enquiry">Delivery enquiry</option>
+                <option value="Returns and refunds">Returns and refunds</option>
+                <option value="General enquiry">General enquiry</option>
+              </select>
+            </div>
+
+            <div class="contact-field">
+              <label for="contactMessage">Message</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="6"
+                placeholder="How can we help you?"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit-button">
+              SEND MESSAGE
+            </button>
+
+            <p
+              id="contactFormMessage"
+              class="contact-form-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a
+            href="index.html"
+            class="footer-logo"
+            aria-label="HUE THE BRAND Home"
+          >
+            <img src="assets/images/logo.png" alt="HUE THE BRAND" />
+          </a>
+          <p>Elegance in every detail.</p>
+        </div>
+
+        <div>
+          <h3>SHOP</h3>
+          <a href="shop.html?category=Women">Women</a>
+          <a href="shop.html?category=Men">Men</a>
+          <a href="shop.html?category=Accessories">Accessories</a>
+        </div>
+
+        <div>
+          <h3>HELP</h3>
+          <a href="contact.html">Contact Us</a>
+          <a href="delivery.html">Delivery Information</a>
+          <a href="returns.html">Returns</a>
+        </div>
+
+        <div>
+          <h3>ABOUT</h3>
+          <a href="our-story.html">Our Story</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 HUE THE BRAND. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
