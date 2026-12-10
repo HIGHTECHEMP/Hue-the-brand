@@ -367,7 +367,10 @@ input:focus-visible {
 
 
 /* HUE PRODUCT IMAGE FRAME */
+
 .product-card .product-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
     background: #EDE4E2;
     overflow: hidden;
     position: relative;
@@ -377,9 +380,9 @@ input:focus-visible {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: center bottom;
     display: block;
 }
-
 /* PRODUCT CARD — ADD TO BAG */
 .product-card .product-add-button {
     background: var(--burgundy);

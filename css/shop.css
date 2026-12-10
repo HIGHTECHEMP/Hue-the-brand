@@ -377,7 +377,8 @@
     object-position: center bottom;
     background: transparent;
     border-radius: 46% 46% 0 0 / 24% 24% 0 0;
-    transition: transform .6s ease;
+    transition: transform .4s ease;
+        image-rendering: auto;
 }
 
 .shop-product-card:hover .shop-product-image img {
@@ -389,25 +390,51 @@
 }
 
 /* PRODUCT BADGES */
+/* PRODUCT BADGES */
 
 .product-badge {
     position: absolute;
     top: 18px;
     left: 18px;
+    right: auto;
     z-index: 4;
-    padding: 8px 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% - 36px);
+    min-height: 30px;
+    padding: 9px 13px;
+
     background: var(--burgundy);
     color: var(--cream);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    line-height: 1;
-    border-radius: 2px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
 }
 
-.sale-badge {
+.product-badge.sale-badge {
+    top: 56px;
+    left: 18px;
+    right: auto;
+
     background: var(--champagne);
     color: var(--charcoal);
+
+    border: 1px solid rgba(91, 62, 54, .25);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
 }
 
 /* PRODUCT INFORMATION */
@@ -628,12 +655,21 @@
         font-size: 13px;
     }
 
-    .product-badge {
-        top: 12px;
-        left: 10px;
-        padding: 6px 8px;
-        font-size: 8px;
-    }
+  .product-badge {
+    top: 12px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    min-height: 22px;
+    padding: 5px 8px;
+    font-size: 8px;
+    letter-spacing: .8px;
+}
+
+.product-badge.sale-badge {
+    top: 42px;
+    left: 10px;
+    right: auto;
+}
 
     /* MOBILE FILTER DRAWER */
 
@@ -804,13 +840,22 @@
     .shop-product-info h3 {
         font-size: 11px;
     }
-
     .product-badge {
-        top: 10px;
-        left: 8px;
-        padding: 5px 7px;
-        font-size: 7px;
-    }
+    top: 9px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    min-height: 20px;
+    padding: 4px 7px;
+    font-size: 7px;
+    letter-spacing: .6px;
+}
+
+.product-badge.sale-badge {
+    top: 36px;
+    left: 8px;
+    right: auto;
+}
+    
 }
 
 /* =========================================
@@ -823,5 +868,79 @@
     .apply-filters-button,
     .filter-backdrop {
         display: none !important;
+    }
+}
+
+/* PRODUCT BADGES — STACKED TOP LEFT */
+
+.shop-product-image {
+    position: relative;
+}
+
+.shop-product-image .product-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    max-width: calc(100% - 24px);
+}
+
+.shop-product-image .product-badges .product-badge {
+    position: static;
+    display: inline-block;
+
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 7px 10px;
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    font-weight: 700;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.shop-product-image .product-badges .sale-badge {
+    background: var(--champagne);
+    color: var(--charcoal);
+}
+
+@media (max-width: 768px) {
+    .shop-product-image .product-badges {
+        top: 9px;
+        left: 9px;
+        max-width: calc(100% - 18px);
+        gap: 5px;
+    }
+
+    .shop-product-image .product-badges .product-badge {
+        padding: 5px 7px;
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+}
+
+@media (max-width: 420px) {
+    .shop-product-image .product-badges {
+        top: 7px;
+        left: 7px;
+        max-width: calc(100% - 14px);
+        gap: 4px;
+    }
+
+    .shop-product-image .product-badges .product-badge {
+        padding: 4px 6px;
+        font-size: 7px;
+        letter-spacing: .5px;
     }
 }

@@ -45,9 +45,9 @@
 }
 
 .main-product-image {
-    width: 90%;
-    height: 380px;
-    aspect-ratio: auto;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
     margin-left: 0;
     margin-right: auto;
     background: #EDE4E2;
@@ -62,7 +62,7 @@
 .main-product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     display: block;
 }
@@ -383,8 +383,8 @@
 /* Smaller image area */
 .related-products .shop-product-image {
     width: 100%;
-    height: 185px;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     border-radius: 3px;
     background: #F3EFEB;
@@ -399,7 +399,7 @@
 .related-products .shop-product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     transition: transform 0.5s ease;
 }
@@ -448,9 +448,7 @@
         gap: 22px 14px;
     }
 
-    .related-products .shop-product-image {
-        height: 170px;
-    }
+    
 }
 
 /* Small phones */
@@ -460,9 +458,7 @@
         gap: 18px 10px;
     }
 
-    .related-products .shop-product-image {
-        height: 145px;
-    }
+    
 
     .related-products .shop-product-info h3,
     .related-products .shop-product-info .product-price {
@@ -535,10 +531,10 @@
     }
 
     .main-product-image {
-        width: 100%;
-        height: 350px;
-        aspect-ratio: auto;
-    }
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+}
 
     .thumbnail {
         flex-basis: 70px;

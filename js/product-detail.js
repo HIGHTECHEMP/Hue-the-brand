@@ -382,6 +382,8 @@ function loadImages() {
     return;
   }
 
+  mainImage.decoding = "async";
+  mainImage.fetchPriority = "high";
   mainImage.src = images[0];
   mainImage.alt = product.name;
 
@@ -614,6 +616,7 @@ function renderRelatedProducts(data) {
         image.src = item.image_url || "";
         image.alt = item.name;
         image.loading = "lazy";
+        image.decoding = "async";
 
         imageWrapper.appendChild(image);
 

@@ -201,43 +201,126 @@ productImageFile.addEventListener("change", () => {
 });
 
 // UPLOAD IMAGE TO CLOUDFLARE R2
+
 async function uploadProductImage(file) {
-  // Request a temporary upload URL from Supabase
-  const { data, error } = await db.functions.invoke("r2-upload-url", {
-    body: {
-      contentType: file.type,
-      fileSize: file.size,
-    },
-  });
+  const maxUploadSize = 5 * 1024 * 1024; // 5 MB
+  const maxDimension = 2400;
 
-  if (error) {
-    throw new Error(error.message || "Could not prepare image upload.");
+  // Decode the original image
+  let imageBitmap;
+
+  try {
+    imageBitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("This image could not be opened. Try another image.");
   }
 
-  if (!data?.uploadUrl || !data?.publicUrl) {
-    throw new Error(
-      data?.error ||
-        "Image upload URL was not returned. Check R2_PUBLIC_BASE_URL.",
+  try {
+    // Calculate proportional dimensions without cropping
+    const scale = Math.min(
+      1,
+      maxDimension / Math.max(imageBitmap.width, imageBitmap.height)
     );
-  }
 
-  // Upload the actual image directly to R2
-  const uploadResponse = await fetch(data.uploadUrl, {
-    method: "PUT",
-    headers: {
-      "Content-Type": file.type,
-    },
-    body: file,
-  });
+    const width = Math.round(imageBitmap.width * scale);
+    const height = Math.round(imageBitmap.height * scale);
 
-  if (!uploadResponse.ok) {
-    throw new Error(
-      `Image upload failed (${uploadResponse.status}). Check the R2 bucket CORS policy.`,
+    // Draw the image onto a canvas
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) {
+      throw new Error("Could not process this image.");
+    }
+
+    // Preserve transparency
+    context.clearRect(0, 0, width, height);
+    context.drawImage(imageBitmap, 0, 0, width, height);
+
+    // Convert to WebP and compress
+    const createWebP = (quality) =>
+      new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              resolve(blob);
+            } else {
+              reject(new Error("Image conversion failed."));
+            }
+          },
+          "image/webp",
+          quality
+        );
+      });
+
+    let quality = 0.90;
+    let optimizedImage = await createWebP(quality);
+
+    while (optimizedImage.size > maxUploadSize && quality > 0.50) {
+      quality -= 0.10;
+      optimizedImage = await createWebP(quality);
+    }
+
+    if (optimizedImage.size > maxUploadSize) {
+      throw new Error(
+        "This image is still too large after compression. Use a smaller image."
+      );
+    }
+
+    // Give the converted image a WebP filename
+    const webpFile = new File(
+      [optimizedImage],
+      `${file.name.replace(/\.[^/.]+$/, "")}.webp`,
+      {
+        type: "image/webp",
+        lastModified: Date.now(),
+      }
     );
-  }
 
-  return data.publicUrl;
+    // Request a temporary upload URL from Supabase
+    const { data, error } = await db.functions.invoke("r2-upload-url", {
+      body: {
+        contentType: webpFile.type,
+        fileSize: webpFile.size,
+      },
+    });
+
+    if (error) {
+      throw new Error(error.message || "Could not prepare image upload.");
+    }
+
+    if (!data?.uploadUrl || !data?.publicUrl) {
+      throw new Error(
+        data?.error ||
+          "Image upload URL was not returned. Check R2_PUBLIC_BASE_URL."
+      );
+    }
+
+    // Upload the optimised WebP image to R2
+    const uploadResponse = await fetch(data.uploadUrl, {
+      method: "PUT",
+      headers: {
+        "Content-Type": webpFile.type,
+      },
+      body: webpFile,
+    });
+
+    if (!uploadResponse.ok) {
+      throw new Error(
+        `Image upload failed (${uploadResponse.status}). Check the R2 bucket CORS policy.`
+      );
+    }
+
+    return data.publicUrl;
+
+  } finally {
+    imageBitmap.close();
+  }
 }
+
 
 // PRODUCT IMAGE AND VARIANT HELPERS
 
@@ -272,17 +355,21 @@ const allowedImageTypes = [
   "image/avif",
 ];
 
+
 function validateImageFiles(files) {
+  const maxOriginalSize = 15 * 1024 * 1024; // 15 MB
+
   for (const file of files) {
     if (!allowedImageTypes.includes(file.type)) {
       throw new Error("Use JPG, PNG, WebP or AVIF images only.");
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      throw new Error("Each image must be 5 MB or smaller.");
+    if (file.size > maxOriginalSize) {
+      throw new Error("Each original image must be 15 MB or smaller.");
     }
   }
 }
+
 
 function getSelectedSizes() {
   return Array.from(

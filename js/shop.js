@@ -158,9 +158,10 @@ function displayProducts(items) {
     imageWrapper.className = "shop-product-image";
 
     const image = document.createElement("img");
-    image.src = product.image;
     image.alt = product.name;
     image.loading = "lazy";
+    image.decoding = "async";
+    image.src = product.image;
 
     image.onerror = () => {
       image.style.display = "none";
@@ -169,19 +170,9 @@ function displayProducts(items) {
 
     imageWrapper.appendChild(image);
 
-    if (product.isNew) {
-      const badge = document.createElement("span");
-      badge.className = "product-badge";
-      badge.textContent = "NEW IN";
-      imageWrapper.appendChild(badge);
-    }
+    const badges = document.createElement("div");
+    badges.className = "product-badges";
 
-    if (product.isSale) {
-      const badge = document.createElement("span");
-      badge.className = "product-badge sale-badge";
-      badge.textContent = "SALE";
-      imageWrapper.appendChild(badge);
-    }
 
     // FAVOURITES BUTTON
     imageWrapper.insertAdjacentHTML(

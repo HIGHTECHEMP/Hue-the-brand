@@ -778,3 +778,9 @@
         max-width: 100%;
     }
 }
+@media (max-width: 768px) {
+    .main-header {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
