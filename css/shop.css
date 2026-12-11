@@ -344,7 +344,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
-    padding: 9px;
+    padding: 0;
     overflow: hidden;
     background: #E8D8D5;
     border: 1px solid #C9B5A8;
@@ -373,12 +373,11 @@
     z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
+    object-fit: cover;
+    object-position: center;
     background: transparent;
     border-radius: 46% 46% 0 0 / 24% 24% 0 0;
     transition: transform .4s ease;
-        image-rendering: auto;
 }
 
 .shop-product-card:hover .shop-product-image img {
@@ -635,7 +634,7 @@
     }
 
     .shop-product-image {
-        padding: 6px;
+        padding: 0;
         aspect-ratio: 3 / 4.25;
     }
 
