@@ -46,6 +46,93 @@ const colourHexCodes = {
   Pink: "#e8a0b4",
 };
 
+
+function normalizeHomeColour(colour) {
+  // Parse colour records stored as JSON strings.
+  for (let i = 0; i < 3 && typeof colour === "string"; i++) {
+    try {
+      colour = JSON.parse(colour);
+    } catch {
+      const name = colour.trim();
+
+      return {
+        name: name || "Default",
+        value:
+          colourHexCodes[
+            name.charAt(0).toUpperCase() + name.slice(1).toLowerCase()
+          ] || "#777777",
+        images: [],
+      };
+    }
+  }
+
+  if (!colour || typeof colour !== "object" || Array.isArray(colour)) {
+    return {
+      name: "Default",
+      value: "#777777",
+      images: [],
+    };
+  }
+
+  let name = colour.name;
+
+  // Handle records with another JSON object inside the name.
+  for (let i = 0; i < 3 && typeof name === "string"; i++) {
+    try {
+      const parsed = JSON.parse(name);
+
+      if (parsed && typeof parsed === "object") {
+        name = parsed.name || "";
+      } else {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+
+  name = String(name || "Default").trim();
+
+  const formattedName =
+    name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+
+  return {
+    name: formattedName,
+    value: /^#[0-9a-fA-F]{6}$/.test(colour.value || "")
+      ? colour.value
+      : colourHexCodes[formattedName] || "#777777",
+    images: Array.isArray(colour.images)
+      ? colour.images.filter(
+          (url) => typeof url === "string" && url.trim()
+        )
+      : [],
+  };
+}
+
+// SHOW TRACK ORDER BUTTON TO GUESTS ONLY
+// SHOW TRACK ORDER BUTTON TO GUESTS ONLY
+async function updateGuestTrackOrderButton() {
+  const trackButton = document.getElementById("guestTrackOrderButton");
+
+  if (!trackButton || !window.supabaseClient) return;
+
+  try {
+    const { data, error } = await window.supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    trackButton.hidden = Boolean(data.session);
+
+    window.supabaseClient.auth.onAuthStateChange((_event, session) => {
+      trackButton.hidden = Boolean(session);
+    });
+  } catch (error) {
+    console.error("Unable to check customer session:", error);
+    trackButton.hidden = false;
+  }
+}
+
+
 function formatHomePrice(price) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -504,36 +591,34 @@ function renderHomePopupSizes(product) {
   });
 }
 
+
 function renderHomePopupColours(product) {
   const container = document.getElementById("huePopupColours");
   const label = document.getElementById("huePopupSelectedColour");
+  const popupImage = document.getElementById("huePopupImage");
 
-  let colours =
+  const defaultImage = product.image_url || "";
+
+  const rawColours =
     Array.isArray(product.colours) && product.colours.length
       ? product.colours
       : coloursByCategory[product.category] || [
-          { name: "Default", value: "#777777" },
+          { name: "Default", value: "#777777", images: [] },
         ];
 
-  colours = colours.map((colour) => {
-    if (typeof colour === "string") {
-      return {
-        name: colour,
-        value: colourHexCodes[colour] || "#777777",
-      };
-    }
-
-    return {
-      name: colour.name || "Default",
-      value: colour.value || colourHexCodes[colour.name] || "#777777",
-    };
-  });
+  const colours = rawColours.map(normalizeHomeColour);
 
   container.innerHTML = "";
   label.textContent = "";
+  selectedHomeColour = "";
+
+  // Restore the product's main image whenever the popup opens.
+  popupImage.src = defaultImage;
+  popupImage.alt = product.name;
 
   colours.forEach((colour) => {
     const button = document.createElement("button");
+
     button.type = "button";
     button.className = "hue-colour-option";
     button.style.backgroundColor = colour.value;
@@ -548,13 +633,24 @@ function renderHomePopupColours(product) {
       });
 
       button.classList.add("selected");
+
       label.textContent = `Selected: ${colour.name}`;
+
+      // Show this colour's first image, if one was uploaded.
+      // Otherwise, return to the product's main image.
+      popupImage.src = colour.images.length
+        ? colour.images[0]
+        : defaultImage;
+
+      popupImage.alt = `${product.name} - ${colour.name}`;
+
       document.getElementById("huePopupFeedback").textContent = "";
     });
 
     container.appendChild(button);
   });
 }
+
 
 function addSelectedHomeProduct() {
   const product = selectedHomeProduct;
@@ -855,6 +951,7 @@ async function initialiseHomePage() {
     addHomePopupStyles();
     createHomePopup();
     updateHomeCartCount();
+    await updateGuestTrackOrderButton();
 
     // Load both homepage product sections
     await Promise.all([

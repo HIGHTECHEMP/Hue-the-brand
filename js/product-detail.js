@@ -61,6 +61,60 @@ const colourHexCodes = {
   Pink: "#e8a0b4",
 };
 
+function normalizeProductColour(colour) {
+  // Parse colour records that were saved as JSON strings.
+  for (let i = 0; i < 3 && typeof colour === "string"; i++) {
+    try {
+      colour = JSON.parse(colour);
+    } catch {
+      return {
+        name: colour,
+        value: colourHexCodes[colour] || "#777777",
+        images: [],
+      };
+    }
+  }
+
+  if (!colour || typeof colour !== "object" || Array.isArray(colour)) {
+    return {
+      name: "Default",
+      value: "#777777",
+      images: [],
+    };
+  }
+
+  let name = colour.name;
+
+  // Handle the extra JSON string inside some existing colour names.
+  for (let i = 0; i < 3 && typeof name === "string"; i++) {
+    try {
+      const parsed = JSON.parse(name);
+
+      if (parsed && typeof parsed === "object") {
+        name = parsed.name || "";
+      } else {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+
+  name = String(name || "Default");
+
+  return {
+    name: name.charAt(0).toUpperCase() + name.slice(1),
+    value: /^#[0-9a-fA-F]{6}$/.test(colour.value || "")
+      ? colour.value
+      : colourHexCodes[name] || "#777777",
+    images: Array.isArray(colour.images)
+      ? colour.images.filter(
+          (url) => typeof url === "string" && url.trim()
+        )
+      : [],
+  };
+}
+
 function formatProductPrice(price) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -443,36 +497,28 @@ function loadSizes() {
 }
 
 function loadColours() {
-  let colours = product.colours.length
+  const rawColours = product.colours.length
     ? product.colours
     : coloursByCategory[product.category] || [
-        { name: "Default", value: "#777777" },
+        { name: "Default", value: "#777777", images: [] },
       ];
 
-  // Supports both simple colour names and objects
-  // containing a name and hex value.
-  colours = colours.map((colour) => {
-    if (typeof colour === "string") {
-      return {
-        name: colour,
-        value: colourHexCodes[colour] || "#777777",
-      };
-    }
-
-    return {
-      name: colour.name || "Default",
-      value: colour.value || colourHexCodes[colour.name] || "#777777",
-    };
-  });
+  const colours = rawColours.map(normalizeProductColour);
 
   colourOptions.innerHTML = "";
   selectedColour = "";
 
   document.getElementById("selectedColour").textContent = "";
 
+  // Restore the normal product gallery.
+  function restoreDefaultGallery() {
+    loadImages();
+  }
+
   colours.forEach((colour) => {
     const button = document.createElement("button");
 
+    button.type = "button";
     button.className = "colour-swatch";
     button.style.backgroundColor = colour.value;
     button.title = colour.name;
@@ -487,7 +533,48 @@ function loadColours() {
 
       button.classList.add("selected");
 
-      document.getElementById("selectedColour").textContent = colour.name;
+      document.getElementById("selectedColour").textContent =
+        colour.name;
+
+      if (colour.images.length > 0) {
+        mainImage.src = colour.images[0];
+        mainImage.alt = `${product.name} - ${colour.name}`;
+
+        thumbnailGallery.innerHTML = "";
+
+        colour.images.forEach((image, index) => {
+          const thumbnail = document.createElement("button");
+
+          thumbnail.type = "button";
+          thumbnail.className =
+            `thumbnail ${index === 0 ? "active" : ""}`;
+
+          thumbnail.setAttribute(
+            "aria-label",
+            `View ${colour.name} image ${index + 1}`
+          );
+
+          const img = document.createElement("img");
+          img.src = image;
+          img.alt = `${product.name} - ${colour.name}`;
+
+          thumbnail.appendChild(img);
+
+          thumbnail.addEventListener("click", () => {
+            mainImage.src = image;
+
+            thumbnailGallery.querySelectorAll(".thumbnail").forEach(
+              (item) => item.classList.remove("active")
+            );
+
+            thumbnail.classList.add("active");
+          });
+
+          thumbnailGallery.appendChild(thumbnail);
+        });
+      } else {
+        restoreDefaultGallery();
+      }
 
       feedback.textContent = "";
     });

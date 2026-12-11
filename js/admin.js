@@ -355,6 +355,55 @@ const allowedImageTypes = [
   "image/avif",
 ];
 
+function normalizeColourVariant(colour) {
+  // Handle entries stored as JSON strings.
+  for (let i = 0; i < 3 && typeof colour === "string"; i++) {
+    try {
+      colour = JSON.parse(colour);
+    } catch {
+      return {
+        name: colour,
+        value: "#54232F",
+        images: [],
+      };
+    }
+  }
+
+  if (!colour || typeof colour !== "object" || Array.isArray(colour)) {
+    return {
+      name: "",
+      value: "#54232F",
+      images: [],
+    };
+  }
+
+  let name = colour.name;
+
+  // Some existing records contain another JSON object inside name.
+  for (let i = 0; i < 3 && typeof name === "string"; i++) {
+    try {
+      const parsed = JSON.parse(name);
+
+      if (parsed && typeof parsed === "object") {
+        name = parsed.name || "";
+      } else {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+
+  return {
+    name: String(name || ""),
+    value: /^#[0-9a-fA-F]{6}$/.test(colour.value || "")
+      ? colour.value
+      : "#54232F",
+    images: Array.isArray(colour.images)
+      ? colour.images.filter((url) => typeof url === "string" && url)
+      : [],
+  };
+}
 
 function validateImageFiles(files) {
   const maxOriginalSize = 15 * 1024 * 1024; // 15 MB
@@ -466,13 +515,38 @@ function addColourVariant(variant = {}) {
   nameInput.value = variant.name || "";
   nameInput.required = true;
 
-  const valueLabel = document.createElement("label");
-  valueLabel.textContent = "Colour swatch";
+  
+const valueLabel = document.createElement("label");
+valueLabel.textContent = "Colour swatch";
 
-  const valueInput = document.createElement("input");
-  valueInput.type = "color";
-  valueInput.className = "variant-colour-value";
-  valueInput.value = variant.value || "#54232F";
+const valueInput = document.createElement("input");
+valueInput.type = "color";
+valueInput.className = "variant-colour-value";
+valueInput.value = /^#[0-9a-fA-F]{6}$/.test(variant.value || "")
+  ? variant.value
+  : "#54232F";
+
+const colourControl = document.createElement("div");
+colourControl.className = "variant-colour-control";
+
+const colourPreview = document.createElement("span");
+colourPreview.className = "variant-colour-preview";
+colourPreview.style.backgroundColor = valueInput.value;
+colourPreview.setAttribute("aria-hidden", "true");
+
+const colourHex = document.createElement("span");
+colourHex.className = "variant-colour-hex";
+colourHex.textContent = valueInput.value.toUpperCase();
+
+valueInput.setAttribute("aria-label", "Choose colour swatch");
+
+valueInput.addEventListener("input", () => {
+  colourPreview.style.backgroundColor = valueInput.value;
+  colourHex.textContent = valueInput.value.toUpperCase();
+});
+
+colourControl.append(valueInput, colourPreview, colourHex);
+
 
   const imageLabel = document.createElement("label");
   imageLabel.textContent = "Images for this colour";
@@ -546,7 +620,7 @@ function addColourVariant(variant = {}) {
     nameLabel,
     nameInput,
     valueLabel,
-    valueInput,
+     colourControl,
     imageLabel,
     imageInput,
     help,
@@ -790,22 +864,8 @@ function editProduct(id) {
   setSelectedSizes(Array.isArray(product.sizes) ? product.sizes : []);
 
   existingColourVariants = Array.isArray(product.colours)
-    ? product.colours.map((colour) => {
-        if (typeof colour === "string") {
-          return {
-            name: colour,
-            value: "#54232F",
-            images: [],
-          };
-        }
-
-        return {
-          name: colour.name || "",
-          value: colour.value || "#54232F",
-          images: Array.isArray(colour.images) ? colour.images : [],
-        };
-      })
-    : [];
+  ? product.colours.map(normalizeColourVariant)
+  : [];
 
   existingColourVariants.forEach((variant) => {
     addColourVariant(variant);

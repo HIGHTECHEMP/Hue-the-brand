@@ -465,3 +465,43 @@ th {
 .remove-variant-button:hover {
     background: #682323;
 }
+
+
+/* COLOUR SWATCH VISUAL CONFIRMATION */
+
+.variant-colour-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 18px;
+}
+
+.variant-colour-control .variant-colour-value {
+    width: 58px;
+    height: 46px;
+    padding: 4px;
+    margin: 0;
+    border: 1px solid #d5d0ca;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+
+.variant-colour-preview {
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 3px solid white;
+    border-radius: 50%;
+    outline: 1px solid #aaa;
+    box-shadow: 0 0 0 2px #eee;
+}
+
+.variant-colour-hex {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    font-family: monospace;
+}

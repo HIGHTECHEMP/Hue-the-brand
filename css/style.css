@@ -250,6 +250,10 @@ img {
     max-width: 570px;
     position: relative;
     z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .hero-subtitle,
@@ -1409,4 +1413,71 @@ img {
 .product-card .product-image,
 .shop-product-card .shop-product-image {
     position: relative;
+}
+
+/* HUE — GUEST ORDER TRACKING */
+
+.hero-track-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+    margin-top: 18px;
+    padding: 13px 18px;
+
+    border: 1px solid rgba(217, 191, 192, 0.8);
+    background: rgba(246, 241, 233, 0.96);
+    color: var(--burgundy-dark);
+
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-track-order:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--cream);
+    transform: translateY(-2px);
+}
+
+.track-order-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.hero-track-order strong {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero-track-order small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+    opacity: 0.8;
+}
+
+.hero-track-order[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .hero-track-order {
+        margin-top: 16px;
+        padding: 11px 14px;
+    }
+
+    .hero-track-order small {
+        font-size: 9px;
+    }
 }
