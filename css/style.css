@@ -234,15 +234,22 @@ img {
     align-items: center;
     padding: 8%;
     color: var(--cream);
+    overflow: hidden;
+    background: none;
+}
 
-    background:
-        linear-gradient(
-            90deg,
-            rgba(35, 21, 22, 0.68) 0%,
-            rgba(35, 21, 22, 0.35) 38%,
-            rgba(35, 21, 22, 0.02) 75%
-        ),
-        url("../assets/images/hero.jpg") center center / cover no-repeat;
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(35, 21, 22, 0.68) 0%,
+        rgba(35, 21, 22, 0.35) 38%,
+        rgba(35, 21, 22, 0.02) 75%
+    );
 }
 
 
@@ -1481,3 +1488,38 @@ img {
         font-size: 9px;
     }
 }
+/* Remove default mobile tap highlight */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove default tap outline */
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep keyboard navigation accessible */
+:focus-visible {
+    outline: 2px solid #222;
+    outline-offset: 3px;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* .hero-content,
+.hero-caption {
+    position: relative;
+    z-index: 2;
+} */

@@ -480,10 +480,6 @@
         min-height: 720px;
         align-items: flex-start;
         padding: 65px 7%;
-
-        background-position: 78% center;
-        background-size: auto 100%;
-        background-repeat: no-repeat;
     }
 
     .hero::before {
