@@ -1,323 +1,1342 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#48202c" />
+
     <title>HUE THE BRAND | Administration</title>
-    <link rel="stylesheet" href="css/admin.css">
-    <link rel="stylesheet" href="css/page-loader.css">
+
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/admin-delivery.css" />
+    <link rel="stylesheet" href="css/admin-promotions.css" />
+    <link rel="stylesheet" href="css/page-loader.css" />
 
     <script src="js/page-loader.js"></script>
+  </head>
 
-</head>
-<body>
+  <body>
+    <!-- =========================
+       ADMIN LOGIN
+  ========================== -->
 
-    <!-- LOGIN -->
     <section id="loginSection" class="login-section">
-        <div class="login-card">
-            <p class="eyebrow">HUE THE BRAND</p>
-            <h1>Welcome back</h1>
-            <p class="muted">Sign in to manage your store.</p>
+      <div class="login-card">
+        <p class="eyebrow">HUE THE BRAND</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage your store.</p>
 
-            <form id="loginForm">
-                <label>Email address</label>
-                <input type="email" id="adminEmail" required>
+        <form id="loginForm">
+          <label for="adminEmail">Email address</label>
+          <input type="email" id="adminEmail" required />
 
-                <label>Password</label>
-                <input type="password" id="adminPassword" required>
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required />
 
-                <button type="submit" id="loginButton">Sign in</button>
-                <p id="loginMessage" class="message"></p>
-            </form>
-        </div>
+          <button type="submit" id="loginButton">Sign in</button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+      </div>
     </section>
 
-    <!-- DASHBOARD -->
-    <div id="dashboard" class="dashboard hidden">
+    <!-- =========================
+       ADMIN DASHBOARD
+  ========================== -->
 
-        <aside class="sidebar">
-            <div class="brand">
-                <span>HUE THE BRAND</span>
-                <small>ADMINISTRATION</small>
+    <div id="dashboard" class="dashboard hidden">
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="adminSidebar">
+        <div class="brand">
+          <span>HUE THE BRAND</span>
+          <small>STORE ADMINISTRATION</small>
+        </div>
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <nav>
+          <button class="nav-link active" data-section="overview">
+            <span class="nav-icon">⌂</span>
+            Overview
+          </button>
+
+          <button class="nav-link" data-section="products">
+            <span class="nav-icon">▣</span>
+            Products
+          </button>
+
+          <button class="nav-link" data-section="orders">
+            <span class="nav-icon">▤</span>
+            Orders
+          </button>
+
+          <button class="nav-link" data-section="delivery">
+            <span class="nav-icon">⇢</span>
+            Delivery
+          </button>
+
+          <button class="nav-link" data-section="promotions">
+            <span class="nav-icon">◇</span>
+            Promotions
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-store-info">
+            <span class="store-indicator"></span>
+            <div>
+              <strong>HUE THE BRAND</strong>
+              <small>Store management</small>
+            </div>
+          </div>
+
+          <button id="logoutButton" class="logout-button">Sign out</button>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- MAIN CONTENT -->
+
+      <main class="main-content">
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="adminSidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="topbar-heading">
+            <p class="eyebrow">STORE MANAGEMENT</p>
+            <h1 id="pageTitle">Overview</h1>
+          </div>
+
+          <div class="topbar-account">
+            <span class="account-indicator"></span>
+            <span id="adminEmailDisplay"></span>
+          </div>
+        </header>
+
+        <p id="dashboardMessage" class="message"></p>
+
+        <!-- =========================
+           OVERVIEW
+      ========================== -->
+
+        <section id="overviewSection" class="page-section">
+          <div class="welcome-heading">
+            <div>
+              <p class="eyebrow">STORE OVERVIEW</p>
+              <h2>Your store at a glance</h2>
+              <p class="muted">Monitor your products, orders and inventory.</p>
+            </div>
+          </div>
+
+          <!-- SUMMARY CARDS -->
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span>Total products</span>
+                <span class="stat-icon">▣</span>
+              </div>
+              <strong id="totalProducts">0</strong>
+              <small>Products in your catalogue</small>
             </div>
 
-            <nav>
-                <button class="nav-link active" data-section="overview">Overview</button>
-                <button class="nav-link" data-section="products">Products</button>
-                <button class="nav-link" data-section="orders">Orders</button>
-            </nav>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span>Total orders</span>
+                <span class="stat-icon">▤</span>
+              </div>
+              <strong id="totalOrders">0</strong>
+              <small>Orders received</small>
+            </div>
 
-            <button id="logoutButton" class="logout-button">Sign out</button>
-        </aside>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span>Pending orders</span>
+                <span class="stat-icon">◷</span>
+              </div>
+              <strong id="pendingOrders">0</strong>
+              <small>Orders awaiting processing</small>
+            </div>
 
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <p class="eyebrow">STORE MANAGEMENT</p>
-                    <h1 id="pageTitle">Overview</h1>
-                </div>
-                <span id="adminEmailDisplay"></span>
-            </header>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span>Low-stock products</span>
+                <span class="stat-icon">!</span>
+              </div>
+              <strong id="lowStock">0</strong>
+              <small>Products with 5 or fewer units</small>
+            </div>
+          </div>
 
-            <p id="dashboardMessage" class="message"></p>
+          <!-- RECENT ORDERS -->
 
-            <!-- OVERVIEW -->
-            <section id="overviewSection" class="page-section">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <span>Total products</span>
-                        <strong id="totalProducts">0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span>Total orders</span>
-                        <strong id="totalOrders">0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span>Pending orders</span>
-                        <strong id="pendingOrders">0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span>Low-stock products</span>
-                        <strong id="lowStock">0</strong>
-                    </div>
-                </div>
+          <div class="panel overview-orders-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ORDER ACTIVITY</p>
+                <h2>Recent orders</h2>
+                <p class="muted">The latest orders received by your store.</p>
+              </div>
 
-                <div class="panel">
-                    <h2>Recent orders</h2>
-                    <div id="recentOrders" class="table-wrap"></div>
-                </div>
-            </section>
+              <button
+                type="button"
+                class="secondary-button"
+                data-section-link="orders"
+              >
+                View all orders
+              </button>
+            </div>
 
-            <!-- PRODUCTS -->
-            <section id="productsSection" class="page-section hidden">
-                <div class="section-heading">
-                    <div>
-                        <h2>Products</h2>
-                        <p class="muted">Manage your store catalogue and inventory.</p>
-                    </div>
-                    <button id="addProductButton">Add product</button>
-                </div>
+            <div id="recentOrders" class="table-wrap"></div>
+          </div>
+        </section>
 
-                <div id="productFormPanel" class="panel hidden">
-                    <h2 id="productFormTitle">Add a product</h2>
+        <!-- =========================
+           PRODUCTS
+      ========================== -->
 
-                    <form id="productForm" class="product-form">
-                        <input type="hidden" id="productId">
+        <section id="productsSection" class="page-section hidden">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">CATALOGUE MANAGEMENT</p>
+              <h2>Products</h2>
+              <p class="muted">
+                Organise your collections, manage inventory and update product
+                information.
+              </p>
+            </div>
 
-                        <div class="form-grid">
-                            <div>
-                                <label>Product name</label>
-                                <input id="productName" required>
-                            </div>
+            <button type="button" id="addProductButton">
+              + Add new product
+            </button>
+          </div>
 
-                            <div>
-                                <label>Category</label>
-                                <select id="productCategory" required>
-                                    <option value="">Select category</option>
-                                    <option value="Men">Men's Clothing</option>
-                                    <option value="Women">Women's Clothing</option>
-                                    <option value="Shoes">Shoes</option>
-                                    <option value="Accessories">Accessories</option>
-                                </select>
-                            </div>
+          <!-- PRODUCT CATEGORY NAVIGATION -->
 
-                            <div>
-                                <label>Price (₦)</label>
-                                <input type="number" id="productPrice" min="0" required>
-                            </div>
+          <div class="product-category-navigation panel">
+            <div class="category-navigation-heading">
+              <div>
+                <p class="eyebrow">YOUR COLLECTIONS</p>
+                <h3>Browse by category</h3>
+              </div>
+            </div>
 
-                            <div>
-                                <label>Original price (₦), if on sale</label>
-                                <input type="number" id="productOldPrice" min="0">
-                            </div>
+            <div class="category-tabs" id="productCategoryTabs">
+              <button
+                type="button"
+                class="category-tab active"
+                data-product-category="all"
+              >
+                All products
+              </button>
 
-                            <div>
-                                <label>Stock quantity</label>
-                                <input type="number" id="productStock" min="0" required>
-                            </div>
-                        </div>
+              <button
+                type="button"
+                class="category-tab"
+                data-product-category="Men"
+              >
+                Men's clothing
+              </button>
 
-                        <!-- MAIN PRODUCT IMAGE -->
-                        <div class="image-upload-area">
-                            <h3 class="form-subheading">Main product image</h3>
+              <button
+                type="button"
+                class="category-tab"
+                data-product-category="Women"
+              >
+                Women's clothing
+              </button>
 
-                            <label for="productImageFile">Choose main image</label>
-                            <input
-                                type="file"
-                                id="productImageFile"
-                                accept="image/jpeg,image/png,image/webp,image/avif"
-                            >
+              <button
+                type="button"
+                class="category-tab"
+                data-product-category="Shoes"
+              >
+                Shoes
+              </button>
 
-                            <small class="image-upload-help">
-                                JPG, PNG, WebP or AVIF. Maximum 5 MB per image.
-                                Uploads to Cloudflare R2 when you save.
-                            </small>
+              <button
+                type="button"
+                class="category-tab"
+                data-product-category="Accessories"
+              >
+                Accessories
+              </button>
+            </div>
+          </div>
 
-                            <img
-                                id="productImagePreview"
-                                class="image-preview hidden"
-                                alt="Main product preview"
-                            >
+          <!-- PRODUCT FORM -->
 
-                            <p id="productImageStatus" class="message"></p>
-
-                            <label for="productImage">
-                                Main image URL
-                            </label>
-                            <input
-                                id="productImage"
-                                placeholder="Automatically filled after upload"
-                            >
-                        </div>
-
-                        <!-- ADDITIONAL PRODUCT IMAGES -->
-                        <div class="image-upload-area">
-                            <h3 class="form-subheading">Additional product images</h3>
-
-                            <label for="additionalProductImages">
-                                Choose additional images
-                            </label>
-
-                            <input
-                                type="file"
-                                id="additionalProductImages"
-                                accept="image/jpeg,image/png,image/webp,image/avif"
-                                multiple
-                            >
-
-                            <small class="image-upload-help">
-                                Add different angles and close-up details of this product.
-                            </small>
-
-                            <div id="additionalImagesPreview"></div>
-                            <p id="additionalImagesStatus" class="message"></p>
-                        </div>
-
-                        <!-- PRODUCT SIZES -->
-                        <div class="product-options-area">
-                            <h3 class="form-subheading">Available sizes</h3>
-
-                            <div id="clothingSizesPanel" class="option-panel hidden">
-                                <h3>Clothing sizes</h3>
-                                <p class="image-upload-help">
-                                    Select only the sizes available for this clothing item.
-                                </p>
-
-                                <div class="size-checkboxes">
-                                    <label><input type="checkbox" name="productSize" value="XS"> XS</label>
-                                    <label><input type="checkbox" name="productSize" value="S"> S</label>
-                                    <label><input type="checkbox" name="productSize" value="M"> M</label>
-                                    <label><input type="checkbox" name="productSize" value="L"> L</label>
-                                    <label><input type="checkbox" name="productSize" value="XL"> XL</label>
-                                    <label><input type="checkbox" name="productSize" value="XXL"> XXL</label>
-                                </div>
-                            </div>
-
-                            <div id="shoeSizesPanel" class="option-panel hidden">
-                                <h3>Shoe sizes — EU</h3>
-                                <p class="image-upload-help">
-                                    Select the EU shoe sizes available for this product.
-                                </p>
-
-                                <div class="size-checkboxes">
-                                    <label><input type="checkbox" name="productSize" value="36"> 36</label>
-                                    <label><input type="checkbox" name="productSize" value="37"> 37</label>
-                                    <label><input type="checkbox" name="productSize" value="38"> 38</label>
-                                    <label><input type="checkbox" name="productSize" value="39"> 39</label>
-                                    <label><input type="checkbox" name="productSize" value="40"> 40</label>
-                                    <label><input type="checkbox" name="productSize" value="41"> 41</label>
-                                    <label><input type="checkbox" name="productSize" value="42"> 42</label>
-                                    <label><input type="checkbox" name="productSize" value="43"> 43</label>
-                                    <label><input type="checkbox" name="productSize" value="44"> 44</label>
-                                    <label><input type="checkbox" name="productSize" value="45"> 45</label>
-                                    <label><input type="checkbox" name="productSize" value="46"> 46</label>
-                                </div>
-                            </div>
-
-                            <p id="noSizesMessage" class="image-upload-help">
-                                Select a category to configure product sizes.
-                            </p>
-                        </div>
-
-                        <!-- COLOUR VARIANTS -->
-                        <div class="product-options-area">
-                            <h3 class="form-subheading">Colour variants</h3>
-
-                            <p class="image-upload-help">
-                                Add each available colour and upload images showing that
-                                specific colour. Customers will see the matching images
-                                when they select a colour.
-                            </p>
-
-                            <div id="colourVariantsContainer"></div>
-
-                            <button
-                                type="button"
-                                id="addColourVariantButton"
-                                class="secondary-button"
-                            >
-                                + Add colour
-                            </button>
-
-                            <p id="colourVariantsStatus" class="message"></p>
-                        </div>
-
-                        <!-- PRODUCT SETTINGS -->
-                        <label class="check-label">
-                            <input type="checkbox" id="productIsNew">
-                            New arrival
-                        </label>
-
-                        <label class="check-label">
-                            <input type="checkbox" id="productIsBestSeller">
-                            Best seller
-                        </label>
-
-                        <label class="check-label">
-                            <input type="checkbox" id="productIsActive" checked>
-                            Active on store
-                        </label>
-
-                        <div class="form-actions">
-                            <button type="submit" id="saveProductButton">
-                                Save product
-                            </button>
-
-                            <button
-                                type="button"
-                                id="cancelProductButton"
-                                class="secondary-button"
-                            >
-                                Cancel
-                            </button>
-                        </div>
-
-                        <p id="productMessage" class="message"></p>
-                    </form>
-                </div>
-
-                <div class="panel">
-                    <div id="productsTable" class="table-wrap"></div>
-                </div>
-            </section>
-
-            <!-- ORDERS -->
-            <section id="ordersSection" class="page-section hidden">
-                <h2>Orders</h2>
+          <div id="productFormPanel" class="panel product-form-panel hidden">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">PRODUCT DETAILS</p>
+                <h2 id="productFormTitle">Add a product</h2>
                 <p class="muted">
-                    View customer orders and update fulfilment status.
+                  Enter the product information, images, sizes and available
+                  colour options.
                 </p>
+              </div>
+            </div>
 
-                <div class="panel">
-                    <div id="ordersTable" class="table-wrap"></div>
+            <form id="productForm" class="product-form">
+              <input type="hidden" id="productId" />
+
+              <!-- BASIC INFORMATION -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">01</span>
+                  <div>
+                    <h3>Basic information</h3>
+                    <p>Product name, category and pricing.</p>
+                  </div>
                 </div>
-            </section>
-        </main>
+
+                <div class="form-grid">
+                  <div>
+                    <label for="productName">Product name</label>
+                    <input
+                      id="productName"
+                      placeholder="Enter product name"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label for="productCategory">Product category</label>
+                    <select id="productCategory" required>
+                      <option value="">Select category</option>
+                      <option value="Men">Men's Clothing</option>
+                      <option value="Women">Women's Clothing</option>
+                      <option value="Shoes">Shoes</option>
+                      <option value="Accessories">Accessories</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="productPrice">Selling price (₦)</label>
+                    <input
+                      type="number"
+                      id="productPrice"
+                      min="0"
+                      placeholder="0"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label for="productOldPrice">Original price (₦)</label>
+                    <input
+                      type="number"
+                      id="productOldPrice"
+                      min="0"
+                      placeholder="Optional — for sale products"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="productStock">Available stock</label>
+                    <input
+                      type="number"
+                      id="productStock"
+                      min="0"
+                      placeholder="Enter quantity"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- MAIN IMAGE -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">02</span>
+                  <div>
+                    <h3>Main product image</h3>
+                    <p>
+                      This is the primary image customers see in your store.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="image-upload-area">
+                  <label for="productImageFile">Upload main image</label>
+
+                  <input
+                    type="file"
+                    id="productImageFile"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                  />
+
+                  <small class="image-upload-help">
+                    JPG, PNG, WebP or AVIF. Maximum 5 MB per image. Uploads to
+                    Cloudflare R2 when you save.
+                  </small>
+
+                  <img
+                    id="productImagePreview"
+                    class="image-preview hidden"
+                    alt="Main product preview"
+                  />
+
+                  <p id="productImageStatus" class="message"></p>
+
+                  <label for="productImage">Main image URL</label>
+                  <input
+                    id="productImage"
+                    placeholder="Automatically filled after upload"
+                  />
+                </div>
+              </div>
+
+              <!-- ADDITIONAL IMAGES -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">03</span>
+                  <div>
+                    <h3>Additional product images</h3>
+                    <p>
+                      Show different angles, details and views of the product.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="image-upload-area">
+                  <label for="additionalProductImages">
+                    Upload additional images
+                  </label>
+
+                  <input
+                    type="file"
+                    id="additionalProductImages"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    multiple
+                  />
+
+                  <small class="image-upload-help">
+                    Select multiple images if needed.
+                  </small>
+
+                  <div id="additionalImagesPreview"></div>
+
+                  <p id="additionalImagesStatus" class="message"></p>
+                </div>
+              </div>
+
+              <!-- SIZES -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">04</span>
+                  <div>
+                    <h3>Available sizes</h3>
+                    <p>
+                      Select the sizes customers can choose when purchasing.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="product-options-area">
+                  <div id="clothingSizesPanel" class="option-panel hidden">
+                    <h3>Clothing sizes</h3>
+
+                    <p class="image-upload-help">
+                      Select only the clothing sizes available.
+                    </p>
+
+                    <div class="size-checkboxes">
+                      <label>
+                        <input type="checkbox" name="productSize" value="XS" />
+                        XS
+                      </label>
+
+                      <label>
+                        <input type="checkbox" name="productSize" value="S" />
+                        S
+                      </label>
+
+                      <label>
+                        <input type="checkbox" name="productSize" value="M" />
+                        M
+                      </label>
+
+                      <label>
+                        <input type="checkbox" name="productSize" value="L" />
+                        L
+                      </label>
+
+                      <label>
+                        <input type="checkbox" name="productSize" value="XL" />
+                        XL
+                      </label>
+
+                      <label>
+                        <input type="checkbox" name="productSize" value="XXL" />
+                        XXL
+                      </label>
+                    </div>
+                  </div>
+
+                  <div id="shoeSizesPanel" class="option-panel hidden">
+                    <h3>Shoe sizes — EU</h3>
+
+                    <p class="image-upload-help">
+                      Select the available EU shoe sizes.
+                    </p>
+
+                    <div class="size-checkboxes">
+                      <label
+                        ><input type="checkbox" name="productSize" value="36" />
+                        36</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="37" />
+                        37</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="38" />
+                        38</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="39" />
+                        39</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="40" />
+                        40</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="41" />
+                        41</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="42" />
+                        42</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="43" />
+                        43</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="44" />
+                        44</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="45" />
+                        45</label
+                      >
+                      <label
+                        ><input type="checkbox" name="productSize" value="46" />
+                        46</label
+                      >
+                    </div>
+                  </div>
+
+                  <p id="noSizesMessage" class="image-upload-help">
+                    Select a category to configure product sizes.
+                  </p>
+                </div>
+              </div>
+
+              <!-- COLOUR VARIANTS -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">05</span>
+                  <div>
+                    <h3>Colour variants</h3>
+                    <p>Add the colours available for this product.</p>
+                  </div>
+                </div>
+
+                <div class="product-options-area">
+                  <p class="image-upload-help">
+                    Add each available colour and upload images showing that
+                    specific colour. Customers will see the matching images when
+                    they select a colour.
+                  </p>
+
+                  <div id="colourVariantsContainer"></div>
+
+                  <button
+                    type="button"
+                    id="addColourVariantButton"
+                    class="secondary-button"
+                  >
+                    + Add colour variant
+                  </button>
+
+                  <p id="colourVariantsStatus" class="message"></p>
+                </div>
+              </div>
+
+              <!-- PRODUCT VISIBILITY -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">06</span>
+                  <div>
+                    <h3>Product visibility</h3>
+                    <p>Control how the product is presented in your store.</p>
+                  </div>
+                </div>
+
+                <div class="product-settings-grid">
+                  <label class="setting-option">
+                    <input type="checkbox" id="productIsNew" />
+                    <span>
+                      <strong>New arrival</strong>
+                      <small>Mark this as a recently added product.</small>
+                    </span>
+                  </label>
+
+                  <label class="setting-option">
+                    <input type="checkbox" id="productIsBestSeller" />
+                    <span>
+                      <strong>Best seller</strong>
+                      <small>Feature this product as a best seller.</small>
+                    </span>
+                  </label>
+
+                  <label class="setting-option">
+                    <input type="checkbox" id="productIsActive" checked />
+                    <span>
+                      <strong>Active on store</strong>
+                      <small>Allow customers to see this product.</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- FORM ACTIONS -->
+
+              <div class="form-actions product-form-actions">
+                <button type="submit" id="saveProductButton">
+                  Save product
+                </button>
+
+                <button
+                  type="button"
+                  id="cancelProductButton"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <p id="productMessage" class="message"></p>
+            </form>
+          </div>
+
+          <!-- PRODUCT FILTERS -->
+
+          <div class="panel product-management-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                <h2>Product catalogue</h2>
+                <p class="muted">Search, filter and manage your products.</p>
+              </div>
+            </div>
+
+            <div class="management-filters product-filters">
+              <div class="filter-search">
+                <label for="productSearch">Search products</label>
+                <input
+                  type="search"
+                  id="productSearch"
+                  placeholder="Search by product name..."
+                />
+              </div>
+
+              <div>
+                <label for="productStockFilter">Stock level</label>
+                <select id="productStockFilter">
+                  <option value="all">All stock levels</option>
+                  <option value="in-stock">In stock</option>
+                  <option value="low-stock">Low stock (5 or fewer)</option>
+                  <option value="out-of-stock">Out of stock</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="productStatusFilter">Store status</label>
+                <select id="productStatusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-list-heading">
+              <div>
+                <h3 id="productListTitle">All products</h3>
+                <p class="muted">
+                  Products are organised according to their selected category.
+                </p>
+              </div>
+            </div>
+
+            <div
+              id="productsTable"
+              class="product-catalogue-list table-wrap"
+            ></div>
+          </div>
+        </section>
+
+        <!-- =========================
+           ORDERS
+      ========================== -->
+
+        <section id="ordersSection" class="page-section hidden">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">SALES MANAGEMENT</p>
+              <h2>Orders</h2>
+              <p class="muted">
+                Monitor customer purchases, payment status and order fulfilment.
+              </p>
+            </div>
+          </div>
+
+          <!-- ORDER SUMMARY -->
+
+          <div class="order-summary-grid">
+            <div class="order-summary-card">
+              <span>All orders</span>
+              <strong id="ordersTotalCount">—</strong>
+            </div>
+
+            <div class="order-summary-card">
+              <span>Pending payment</span>
+              <strong id="ordersPendingPaymentCount">—</strong>
+            </div>
+
+            <div class="order-summary-card">
+              <span>Paid orders</span>
+              <strong id="ordersPaidCount">—</strong>
+            </div>
+
+            <div class="order-summary-card">
+              <span>Delivered</span>
+              <strong id="ordersDeliveredCount">—</strong>
+            </div>
+          </div>
+
+          <!-- ORDER MANAGEMENT -->
+
+          <div class="panel order-management-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CUSTOMER PURCHASES</p>
+                <h2>Order management</h2>
+                <p class="muted">
+                  Find orders and monitor their payment and delivery progress.
+                </p>
+              </div>
+            </div>
+
+            <!-- ORDER FILTERS -->
+
+            <div class="management-filters order-filters">
+              <div class="filter-search">
+                <label for="orderSearch">Search orders</label>
+                <input
+                  type="search"
+                  id="orderSearch"
+                  placeholder="Order reference, customer name or email..."
+                />
+              </div>
+
+              <div>
+                <label for="orderPaymentFilter">Payment status</label>
+                <select id="orderPaymentFilter">
+                  <option value="all">All payments</option>
+                  <option value="pending">Pending</option>
+                  <option value="paid">Paid</option>
+                  <option value="failed">Failed</option>
+                  <option value="abandoned">Abandoned</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="orderStatusFilter">Fulfilment status</label>
+                <select id="orderStatusFilter">
+                  <option value="all">All order statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="dispatched">Dispatched</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="orderDateFilter">Order date</label>
+                <select id="orderDateFilter">
+                  <option value="all">All dates</option>
+                  <option value="today">Today</option>
+                  <option value="7days">Last 7 days</option>
+                  <option value="30days">Last 30 days</option>
+                </select>
+              </div>
+
+              <button
+                type="button"
+                id="clearOrderFilters"
+                class="secondary-button clear-filters-button"
+              >
+                Clear filters
+              </button>
+            </div>
+
+            <!-- ORDER LIST -->
+
+            <div class="order-list-heading">
+              <div>
+                <h3>All customer orders</h3>
+                <p class="muted">
+                  Update fulfilment status using the action beside each order.
+                </p>
+              </div>
+            </div>
+
+            <div
+              id="ordersTable"
+              class="order-table-container table-wrap"
+            ></div>
+          </div>
+        </section>
+
+        <!-- =========================
+           DELIVERY
+      ========================== -->
+
+        <section id="deliverySection" class="page-section hidden">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">FULFILMENT SETTINGS</p>
+              <h2>Delivery management</h2>
+              <p class="muted">
+                Configure how customers receive their orders and how delivery
+                charges are calculated.
+              </p>
+            </div>
+          </div>
+
+          <!-- DELIVERY SETTINGS INTRO -->
+
+          <div class="delivery-intro-card">
+            <div>
+              <span class="delivery-intro-icon">⇢</span>
+            </div>
+
+            <div>
+              <h3>Delivery configuration</h3>
+              <p>
+                Manage your free delivery threshold, available delivery methods
+                and location-based delivery prices.
+              </p>
+            </div>
+          </div>
+
+          <!-- FREE DELIVERY AND METHODS -->
+
+          <div class="delivery-admin-grid">
+            <!-- FREE DELIVERY -->
+
+            <div class="panel delivery-admin-card">
+              <div class="delivery-card-heading">
+                <p class="eyebrow">01 — DELIVERY INCENTIVE</p>
+                <h2>Free delivery settings</h2>
+                <p class="muted">
+                  Set the minimum order value customers must reach to qualify
+                  for free delivery.
+                </p>
+              </div>
+
+              <form id="deliverySettingsForm">
+                <label for="freeDeliveryThreshold">
+                  Minimum order amount (₦)
+                </label>
+
+                <input
+                  type="number"
+                  id="freeDeliveryThreshold"
+                  min="0"
+                  step="1"
+                  required
+                />
+
+                <label class="check-label">
+                  <input type="checkbox" id="freeDeliveryEnabled" />
+                  Enable free delivery
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" id="saveDeliverySettingsButton">
+                    Save settings
+                  </button>
+                </div>
+
+                <p id="deliverySettingsMessage" class="message"></p>
+              </form>
+            </div>
+
+            <!-- DELIVERY METHODS -->
+
+            <div class="panel delivery-admin-card">
+              <div class="delivery-card-heading">
+                <p class="eyebrow">02 — DELIVERY OPTIONS</p>
+                <h2>Delivery methods</h2>
+                <p class="muted">
+                  Create and manage the delivery options available to customers.
+                </p>
+              </div>
+
+              <form id="deliveryMethodForm">
+                <input type="hidden" id="deliveryMethodId" />
+
+                <label for="deliveryMethodName">Method name</label>
+
+                <input
+                  type="text"
+                  id="deliveryMethodName"
+                  placeholder="e.g. Standard Delivery"
+                  required
+                />
+
+                <label for="deliveryMethodDescription"> Description </label>
+
+                <textarea
+                  id="deliveryMethodDescription"
+                  rows="3"
+                  placeholder="Describe this delivery method"
+                ></textarea>
+
+                <label class="check-label">
+                  <input type="checkbox" id="deliveryMethodActive" checked />
+                  Available to customers
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" id="saveDeliveryMethodButton">
+                    Save method
+                  </button>
+
+                  <button
+                    type="button"
+                    id="cancelDeliveryMethodButton"
+                    class="secondary-button"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <p id="deliveryMethodMessage" class="message"></p>
+              </form>
+
+              <div class="delivery-list-heading">
+                <h3>Configured delivery methods</h3>
+                <p class="muted">
+                  Edit or change the availability of existing methods.
+                </p>
+              </div>
+
+              <div id="deliveryMethodsList" class="delivery-list"></div>
+            </div>
+          </div>
+
+          <!-- LOCATION-BASED RATES -->
+
+          <div class="panel delivery-admin-card delivery-rates-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">03 — LOCATION PRICING</p>
+                <h2>Location-based delivery rates</h2>
+                <p class="muted">
+                  Configure delivery fees for different states and cities. City
+                  rates take priority over state rates.
+                </p>
+              </div>
+            </div>
+
+            <div class="delivery-rate-guide">
+              <div>
+                <strong>Default rate</strong>
+                <p>Leave both location fields blank.</p>
+              </div>
+
+              <div>
+                <strong>State rate</strong>
+                <p>Enter a state and leave the city blank.</p>
+              </div>
+
+              <div>
+                <strong>City rate</strong>
+                <p>Enter both the state and city.</p>
+              </div>
+            </div>
+
+            <form id="deliveryRateForm">
+              <input type="hidden" id="deliveryRateId" />
+
+              <div class="form-grid">
+                <div>
+                  <label for="deliveryRateMethod"> Delivery method </label>
+
+                  <select id="deliveryRateMethod" required>
+                    <option value="">Select method</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="deliveryRateState">State</label>
+
+                  <input
+                    type="text"
+                    id="deliveryRateState"
+                    placeholder="Leave blank for default rate"
+                  />
+                </div>
+
+                <div>
+                  <label for="deliveryRateCity">City</label>
+
+                  <input
+                    type="text"
+                    id="deliveryRateCity"
+                    placeholder="Leave blank for state rate"
+                  />
+                </div>
+
+                <div>
+                  <label for="deliveryRateFee"> Delivery fee (₦) </label>
+
+                  <input
+                    type="number"
+                    id="deliveryRateFee"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <label class="check-label">
+                <input type="checkbox" id="deliveryRateActive" checked />
+                Rate is active
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" id="saveDeliveryRateButton">
+                  Save delivery rate
+                </button>
+
+                <button
+                  type="button"
+                  id="cancelDeliveryRateButton"
+                  class="secondary-button"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <p id="deliveryRateMessage" class="message"></p>
+            </form>
+
+            <div class="delivery-list-heading">
+              <h3>Configured delivery rates</h3>
+              <p class="muted">
+                Review and manage your existing location-based charges.
+              </p>
+            </div>
+
+            <div id="deliveryRatesList" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+           PROMOTIONS
+      ========================== -->
+
+        <section id="promotionsSection" class="page-section hidden">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">MARKETING MANAGEMENT</p>
+              <h2>Homepage promotions</h2>
+              <p class="muted">
+                Create and manage the campaigns displayed on your homepage.
+              </p>
+            </div>
+
+            <button type="button" id="addPromotionButton">
+              + Create campaign
+            </button>
+          </div>
+
+          <!-- PROMOTION FORM -->
+
+          <div
+            id="promotionFormPanel"
+            class="panel promotion-form-panel hidden"
+          >
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CAMPAIGN SETUP</p>
+                <h2 id="promotionFormTitle">Create promotion</h2>
+                <p class="muted">
+                  Configure your campaign message, destination and schedule.
+                </p>
+              </div>
+            </div>
+
+            <form id="promotionForm">
+              <input type="hidden" id="promotionId" />
+
+              <!-- CAMPAIGN CONTENT -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">01</span>
+                  <div>
+                    <h3>Campaign information</h3>
+                    <p>Set the main message customers will see.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div>
+                    <label for="promotionTitle">Promotion title</label>
+
+                    <input
+                      type="text"
+                      id="promotionTitle"
+                      maxlength="120"
+                      required
+                      placeholder="e.g. The December Edit"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="promotionSubtitle">Subtitle</label>
+
+                    <input
+                      type="text"
+                      id="promotionSubtitle"
+                      maxlength="160"
+                      placeholder="e.g. A season of considered style"
+                    />
+                  </div>
+                </div>
+
+                <label for="promotionDescription"> Campaign description </label>
+
+                <textarea
+                  id="promotionDescription"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Write a short campaign description"
+                ></textarea>
+              </div>
+
+              <!-- BUTTON AND DESTINATION -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">02</span>
+                  <div>
+                    <h3>Campaign destination</h3>
+                    <p>Choose the button text and the page customers visit.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div>
+                    <label for="promotionButtonText"> Button text </label>
+
+                    <input
+                      type="text"
+                      id="promotionButtonText"
+                      maxlength="40"
+                      value="Shop now"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="promotionButtonUrl"> Button destination </label>
+
+                    <input
+                      type="text"
+                      id="promotionButtonUrl"
+                      placeholder="shop.html or shop.html?category=Women"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCHEDULE -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">03</span>
+                  <div>
+                    <h3>Campaign schedule</h3>
+                    <p>Control when the promotion should run.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div>
+                    <label for="promotionStart"> Start date and time </label>
+
+                    <input type="datetime-local" id="promotionStart" />
+                  </div>
+
+                  <div>
+                    <label for="promotionEnd"> End date and time </label>
+
+                    <input type="datetime-local" id="promotionEnd" />
+                  </div>
+
+                  <div>
+                    <label for="promotionSortOrder"> Display order </label>
+
+                    <input
+                      type="number"
+                      id="promotionSortOrder"
+                      min="0"
+                      step="1"
+                      value="0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- VISIBILITY -->
+
+              <div class="form-section">
+                <div class="form-section-heading">
+                  <span class="form-section-number">04</span>
+                  <div>
+                    <h3>Campaign visibility</h3>
+                    <p>Choose whether this promotion is active.</p>
+                  </div>
+                </div>
+
+                <label class="setting-option">
+                  <input type="checkbox" id="promotionIsActive" checked />
+
+                  <span>
+                    <strong>Promotion is active</strong>
+                    <small>
+                      Allow this campaign to appear on the homepage when its
+                      schedule permits.
+                    </small>
+                  </span>
+                </label>
+              </div>
+
+              <!-- FORM ACTIONS -->
+
+              <div class="form-actions">
+                <button type="submit" id="savePromotionButton">
+                  Save promotion
+                </button>
+
+                <button
+                  type="button"
+                  id="cancelPromotionButton"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <p id="promotionMessage" class="message"></p>
+            </form>
+          </div>
+
+          <!-- PROMOTION MANAGEMENT -->
+
+          <div class="panel promotion-management-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CAMPAIGN LIBRARY</p>
+                <h2>All promotions</h2>
+                <p class="muted">
+                  Search and manage your saved homepage campaigns.
+                </p>
+              </div>
+            </div>
+
+            <!-- PROMOTION FILTERS -->
+
+            <div class="management-filters promotion-filters">
+              <div class="filter-search">
+                <label for="promotionSearch"> Search campaigns </label>
+
+                <input
+                  type="search"
+                  id="promotionSearch"
+                  placeholder="Search by campaign title..."
+                />
+              </div>
+
+              <div>
+                <label for="promotionStatusFilter"> Campaign status </label>
+
+                <select id="promotionStatusFilter">
+                  <option value="all">All campaigns</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="promotion-list-heading">
+              <h3>Saved campaigns</h3>
+            </div>
+
+            <div
+              id="promotionsTable"
+              class="promotions-list-container table-wrap"
+            >
+              Loading promotions...
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
+    <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script src="js/supabase.js"></script>
     <script src="js/admin.js"></script>
-</body>
+    <script src="js/admin-mobile-menu.js"></script>
+    <script src="js/admin-delivery.js"></script>
+    <script src="js/admin-promotions.js"></script>
+    <script src="js/admin-custom-selects.js"></script>
+  </body>
 </html>

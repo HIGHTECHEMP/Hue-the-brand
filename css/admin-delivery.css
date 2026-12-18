@@ -1,0 +1,303 @@
+/* ==========================================
+   HUE THE BRAND — DELIVERY ADMIN
+   ========================================== */
+
+.delivery-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.delivery-admin-card {
+    padding: 28px;
+    background: #fffdf9;
+    border: 1px solid #e9dfd5;
+    border-radius: 5px;
+    margin-bottom: 24px;
+}
+
+.delivery-admin-card h2 {
+    color: #54232f;
+    margin-bottom: 9px;
+}
+
+.delivery-admin-card .eyebrow {
+    color: #94745c;
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.delivery-admin-card label {
+    display: block;
+    margin: 17px 0 7px;
+    color: #342b2b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delivery-admin-card input:not([type="checkbox"]),
+.delivery-admin-card select,
+.delivery-admin-card textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 13px;
+    border: 1px solid #ded3c8;
+    border-radius: 3px;
+    background: #fff;
+    color: #292323;
+    font: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.delivery-admin-card textarea {
+    resize: vertical;
+}
+
+.delivery-admin-card input:focus,
+.delivery-admin-card select:focus,
+.delivery-admin-card textarea:focus {
+    border-color: #54232f;
+    box-shadow: 0 0 0 3px rgba(84, 35, 47, .08);
+}
+
+.delivery-admin-card .check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    margin: 17px 0;
+}
+
+.delivery-admin-card .check-label input {
+    accent-color: #54232f;
+    width: 16px;
+    height: 16px;
+}
+
+.delivery-admin-card button:not(.secondary-button) {
+    background: #54232f;
+    color: #fff;
+    border: 1px solid #54232f;
+    padding: 12px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background .2s, border-color .2s;
+}
+
+.delivery-admin-card button:not(.secondary-button):hover {
+    background: #3e1822;
+    border-color: #3e1822;
+}
+
+.delivery-admin-card button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.delivery-admin-card .secondary-button {
+    background: #f4eee7;
+    color: #54232f;
+    border: 1px solid #dfd0c2;
+    padding: 11px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.delivery-admin-card .secondary-button:hover {
+    background: #eadfd4;
+}
+
+.delivery-admin-card .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.delivery-list {
+    margin-top: 24px;
+    border-top: 1px solid #e9dfd5;
+}
+
+.delivery-method-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee7df;
+}
+
+.delivery-method-item strong {
+    display: block;
+    color: #54232f;
+    margin-bottom: 5px;
+}
+
+.delivery-method-item p {
+    color: #77706b;
+    font-size: 12px;
+    margin: 0 0 8px;
+}
+
+.delivery-method-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.delivery-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.delivery-status.active {
+    background: #e8f0e8;
+    color: #365c3b;
+}
+
+.delivery-status.inactive {
+    background: #f2e9e7;
+    color: #8a4545;
+}
+
+#deliveryRatesList {
+    margin-top: 25px;
+}
+
+#deliveryRatesList table {
+    min-width: 650px;
+}
+
+#deliveryRatesList th {
+    background: #f6f0e9;
+    color: #54232f;
+}
+
+#deliveryRatesList td {
+    vertical-align: middle;
+}
+
+#deliveryRatesList .table-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+#deliveryRatesList .table-actions button {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+#deliveryRatesList .delete-button {
+    background: #f5e9e7;
+    color: #8b3838;
+    border: 1px solid #e7cfca;
+}
+
+#deliveryRatesList .delete-button:hover {
+    background: #ead6d2;
+}
+
+#deliverySettingsMessage,
+#deliveryMethodMessage,
+#deliveryRateMessage {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+#deliverySettingsMessage.error-message,
+#deliveryMethodMessage.error-message,
+#deliveryRateMessage.error-message {
+    color: #a33131;
+}
+
+@media (max-width: 850px) {
+    .delivery-admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .delivery-admin-card {
+        padding: 19px;
+    }
+
+    .delivery-method-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .delivery-method-actions {
+        width: 100%;
+    }
+
+    .delivery-admin-card .form-actions button {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   HUE DELIVERY ACTION BUTTONS
+========================================= */
+
+#deliverySection .delivery-method-actions,
+#deliverySection .table-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#deliverySection .delivery-method-actions button,
+#deliverySection .table-actions button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #e4d8d9;
+  border-radius: 4px;
+  background: #f7f0f1;
+  color: #48202c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#deliverySection .delivery-method-actions button:hover,
+#deliverySection .table-actions button:hover {
+  border-color: #48202c;
+  background: #48202c;
+  color: #fff;
+}
+
+#deliverySection .delivery-method-actions button:focus-visible,
+#deliverySection .table-actions button:focus-visible {
+  outline: 2px solid #a77b55;
+  outline-offset: 2px;
+}
+
+#deliverySection .delivery-method-actions .delete-button,
+#deliverySection .table-actions .delete-button {
+  border-color: #ecd3d3;
+  background: #fff4f3;
+  color: #a33333;
+}
+
+#deliverySection .delivery-method-actions .delete-button:hover,
+#deliverySection .table-actions .delete-button:hover {
+  border-color: #a33333;
+  background: #a33333;
+  color: #fff;
+}

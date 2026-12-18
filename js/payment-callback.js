@@ -36,40 +36,42 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    function showVerifiedPayment(data) {
-        // Update the saved order preview.
-        try {
-            const orderPreview = JSON.parse(
-                localStorage.getItem("fashionOrderPreview") || "null"
-            );
-
-            if (
-                orderPreview &&
-                orderPreview.reference === data.orderReference
-            ) {
-                orderPreview.paymentStatus = "paid";
-                orderPreview.paymentVerified = true;
-                orderPreview.paystackReference = reference;
-
-                localStorage.setItem(
-                    "fashionOrderPreview",
-                    JSON.stringify(orderPreview)
-                );
-            }
-        } catch (error) {
-            console.error("Could not update saved order:", error);
-        }
-
-        showResult(
-            "Payment Successful!",
-            "Your payment has been verified successfully. Your order is now being processed.",
-            "✓",
-            "View Order Confirmation",
-            () => {
-                window.hueNavigate("order-confirmation.html");
-            }
+    
+function showVerifiedPayment(data) {
+    // Update the saved order preview.
+    try {
+        const orderPreview = JSON.parse(
+            localStorage.getItem("fashionOrderPreview") || "null"
         );
+
+        if (
+            orderPreview &&
+            orderPreview.reference === data.orderReference
+        ) {
+            orderPreview.paymentStatus = "paid";
+            orderPreview.paymentVerified = true;
+            orderPreview.paystackReference = reference;
+
+            localStorage.setItem(
+                "fashionOrderPreview",
+                JSON.stringify(orderPreview)
+            );
+        }
+    } catch (error) {
+        console.error("Could not update saved order:", error);
     }
+
+    showResult(
+        "Payment Successful!",
+        "Your payment has been verified successfully. Taking you to your order confirmation...",
+        "✓"
+    );
+
+    // Automatically open confirmation after successful verification.
+    setTimeout(() => {
+        window.hueNavigate("order-confirmation.html");
+    }, 1200);
+}
 
     function showManualReview() {
         showResult(

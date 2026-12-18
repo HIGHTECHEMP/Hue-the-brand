@@ -33,6 +33,155 @@ const searchTerms = [
 ];
 
 /* =========================================
+   HUE CUSTOM SELECT
+   Keeps the original select working
+========================================= */
+
+function createHueCustomSelect(selectElement) {
+  if (!selectElement || selectElement.dataset.hueCustomised === "true") {
+    return;
+  }
+
+  const wrapper = selectElement.parentElement;
+
+  if (!wrapper) return;
+
+  selectElement.dataset.hueCustomised = "true";
+  selectElement.classList.add("hue-select-native");
+
+  const customSelect = document.createElement("div");
+  customSelect.className = "hue-custom-select";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "hue-select-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+
+  const selectedText = document.createElement("span");
+  selectedText.className = "hue-select-value";
+
+  const chevron = document.createElement("span");
+  chevron.className = "hue-select-chevron";
+  chevron.setAttribute("aria-hidden", "true");
+
+  trigger.append(selectedText, chevron);
+
+  const menu = document.createElement("div");
+  menu.className = "hue-select-menu";
+  menu.setAttribute("role", "listbox");
+
+  const optionButtons = [];
+
+  function closeMenu(returnFocus = false) {
+    customSelect.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+
+    if (returnFocus) trigger.focus();
+  }
+
+  function openMenu() {
+    customSelect.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+
+    const selectedIndex = Math.max(selectElement.selectedIndex, 0);
+    optionButtons[selectedIndex]?.focus();
+  }
+
+  function syncCustomSelect() {
+    const selectedOption = selectElement.options[selectElement.selectedIndex];
+
+    selectedText.textContent = selectedOption
+      ? selectedOption.textContent
+      : "Select an option";
+
+    optionButtons.forEach((button, index) => {
+      const selected = index === selectElement.selectedIndex;
+
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+  }
+
+  Array.from(selectElement.options).forEach((option, index) => {
+    const optionButton = document.createElement("button");
+
+    optionButton.type = "button";
+    optionButton.className = "hue-select-option";
+    optionButton.textContent = option.textContent;
+    optionButton.setAttribute("role", "option");
+    optionButton.setAttribute("aria-selected", "false");
+    optionButton.tabIndex = -1;
+
+    optionButton.addEventListener("click", () => {
+      selectElement.selectedIndex = index;
+
+      // Preserve the existing shop sorting event.
+      selectElement.dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      syncCustomSelect();
+      closeMenu(true);
+    });
+
+    optionButton.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        optionButtons[(index + 1) % optionButtons.length]?.focus();
+      }
+
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        optionButtons[
+          (index - 1 + optionButtons.length) % optionButtons.length
+        ]?.focus();
+      }
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      }
+
+      if (event.key === "Tab") {
+        closeMenu();
+      }
+    });
+
+    optionButtons.push(optionButton);
+    menu.appendChild(optionButton);
+  });
+
+  trigger.addEventListener("click", () => {
+    if (customSelect.classList.contains("is-open")) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openMenu();
+    }
+  });
+
+  selectElement.addEventListener("change", syncCustomSelect);
+
+  customSelect.append(trigger, menu);
+  wrapper.appendChild(customSelect);
+
+  document.addEventListener("click", (event) => {
+    if (!customSelect.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  syncCustomSelect();
+}
+
+/* =========================================
    PRICE FORMATTING
 ========================================= */
 
@@ -285,6 +434,7 @@ productSearch.addEventListener("input", () => {
   filterProducts();
 });
 
+createHueCustomSelect(sortProducts);
 sortProducts.addEventListener("change", filterProducts);
 
 categoryFilters.forEach((filter) => {
@@ -307,8 +457,7 @@ clearFilters.addEventListener("click", () => {
 
   inStockFilter.checked = false;
   sortProducts.value = "featured";
-
-  filterProducts();
+  sortProducts.dispatchEvent(new Event("change", { bubbles: true }));
 });
 
 /* =========================================

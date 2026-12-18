@@ -1,0 +1,422 @@
+
+/* =========================================
+   HUE THE BRAND
+   TEXT-ONLY LUXURY PROMOTION BANNERS
+========================================= */
+
+/* MAIN SECTION */
+
+.home-promotions {
+    width: 100%;
+    margin: 24px auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+.home-promotions[hidden] {
+    display: none !important;
+}
+
+/* VIEWPORT */
+
+.home-promotion-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #54232f;
+}
+
+/* SLIDESHOW TRACK */
+
+.home-promotion-track {
+    display: flex;
+    width: 100%;
+    transform: translateX(0);
+    will-change: transform;
+}
+
+/* INDIVIDUAL PROMOTION SLIDES */
+
+.home-promotion-card {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    min-height: 190px;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: hidden;
+    padding: 24px 7%;
+
+    color: #fff9f1;
+    text-align: left;
+
+    background:
+        radial-gradient(
+            circle at 12% 15%,
+            rgba(211, 176, 133, 0.20),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #381720 0%,
+            #54232f 48%,
+            #713d48 100%
+        );
+}
+
+/* ALTERNATIVE BACKGROUND DESIGNS */
+
+.home-promotion-card[data-theme="1"] {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(211, 176, 133, 0.22),
+            transparent 34%
+        ),
+        linear-gradient(
+            120deg,
+            #4b202b,
+            #713d48
+        );
+}
+
+.home-promotion-card[data-theme="2"] {
+    color: #54232f;
+
+    background:
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(153, 110, 69, 0.15),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #f2e8dc,
+            #e8d6c3
+        );
+}
+
+/* DECORATIVE BACKGROUND DETAIL */
+
+.home-promotion-decoration {
+    position: absolute;
+    z-index: 1;
+
+    width: 190px;
+    height: 190px;
+
+    right: 7%;
+    top: 50%;
+
+    transform: translateY(-50%) rotate(45deg);
+
+    border: 1px solid rgba(216, 185, 143, 0.18);
+
+    pointer-events: none;
+}
+
+.home-promotion-decoration::before,
+.home-promotion-decoration::after {
+    content: "";
+    position: absolute;
+    inset: 17px;
+
+    border: 1px solid rgba(216, 185, 143, 0.15);
+}
+
+.home-promotion-decoration::after {
+    inset: 35px;
+}
+
+.home-promotion-card[data-theme="2"] .home-promotion-decoration {
+    border-color: rgba(84, 35, 47, 0.15);
+}
+
+.home-promotion-card[data-theme="2"] .home-promotion-decoration::before,
+.home-promotion-card[data-theme="2"] .home-promotion-decoration::after {
+    border-color: rgba(84, 35, 47, 0.12);
+}
+
+/* TEXT CONTENT */
+
+.home-promotion-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 780px;
+    margin: 0;
+
+    text-align: left;
+}
+
+/* SMALL CAMPAIGN LABEL */
+
+.home-promotion-eyebrow {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #d8b98f;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.home-promotion-card[data-theme="2"] .home-promotion-eyebrow {
+    color: #956d48;
+}
+
+/* PROMOTION TITLE */
+
+.home-promotion-title {
+    margin: 0;
+
+    color: inherit;
+
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 37px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+
+    text-align: left;
+}
+
+/* PROMOTION DESCRIPTION */
+
+.home-promotion-description {
+    max-width: 620px;
+
+    margin: 8px 0 13px;
+
+    color: inherit;
+
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.88;
+
+    text-align: left;
+}
+
+/* ACTION BUTTON */
+
+.home-promotion-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 8px 23px;
+
+    border: 1px solid #d8b98f;
+    border-radius: 2px;
+
+    color: #54232f;
+    background: #e8d6c3;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.home-promotion-button:hover {
+    color: #fff9f1;
+    background: #8a5c48;
+    border-color: #8a5c48;
+}
+
+.home-promotion-card[data-theme="2"] .home-promotion-button {
+    color: #fff9f1;
+    background: #54232f;
+    border-color: #54232f;
+}
+
+.home-promotion-card[data-theme="2"] .home-promotion-button:hover {
+    background: #713d48;
+    border-color: #713d48;
+}
+
+/* SLIDESHOW CONTROLS */
+
+.home-promotion-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.home-promotion-controls[hidden] {
+    display: none !important;
+}
+
+/* PREVIOUS AND NEXT ARROWS */
+
+.home-promotion-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid #d7c4b3;
+    border-radius: 50%;
+
+    color: #54232f;
+    background: transparent;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.home-promotion-arrow:hover {
+    color: #fff;
+    background: #54232f;
+}
+
+/* DOT INDICATORS */
+
+.home-promotion-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.home-promotion-dot {
+    width: 7px;
+    height: 7px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: #d7c4b3;
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease;
+}
+
+.home-promotion-dot[aria-current="true"] {
+    width: 19px;
+    border-radius: 10px;
+    background: #54232f;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .home-promotions {
+        margin: 16px auto;
+    }
+
+    .home-promotion-card {
+        min-height: 155px;
+        height: 155px;
+
+        padding: 18px 20px;
+
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .home-promotion-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+
+        text-align: left;
+    }
+
+    .home-promotion-eyebrow {
+        margin-bottom: 5px;
+
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .home-promotion-title {
+        font-size: 23px;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    .home-promotion-description {
+        max-width: 90%;
+        margin: 6px 0 10px;
+
+        font-size: 11px;
+        line-height: 1.4;
+
+        text-align: left;
+    }
+
+    .home-promotion-button {
+        min-height: 31px;
+        padding: 7px 17px;
+        font-size: 9px;
+    }
+
+    .home-promotion-decoration {
+        width: 115px;
+        height: 115px;
+
+        right: -35px;
+        opacity: 0.65;
+    }
+
+    .home-promotion-decoration::before {
+        inset: 11px;
+    }
+
+    .home-promotion-decoration::after {
+        inset: 23px;
+    }
+
+    .home-promotion-controls {
+        margin-top: 8px;
+        gap: 12px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-promotion-track {
+        transition: none !important;
+    }
+
+    .home-promotion-button,
+    .home-promotion-arrow,
+    .home-promotion-dot {
+        transition: none !important;
+    }
+}

@@ -6,7 +6,255 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
 
+
+/* =========================================
+   HUE THE BRAND — CUSTOM ADMIN MESSAGES
+========================================= */
+
+(function () {
+  if (window.hueNotify && window.hueConfirm) return;
+
+  function addHueMessageStyles() {
+    if (document.getElementById("hueAdminMessageStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "hueAdminMessageStyles";
+
+    style.textContent = `
+      .hue-admin-toast {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 100000;
+        width: min(380px, calc(100% - 32px));
+        padding: 17px 21px;
+        background: #48202c;
+        color: #fff;
+        border-left: 3px solid #bd9a65;
+        box-shadow: 0 12px 35px rgba(40,16,24,.2);
+        font: 12px/1.6 "DM Sans", sans-serif;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .25s ease;
+      }
+
+      .hue-admin-toast.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .hue-admin-toast.success { border-left-color: #bdcda9; }
+      .hue-admin-toast.error { border-left-color: #d99a9a; }
+
+      .hue-confirm-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(25, 12, 16, .55);
+        opacity: 0;
+        visibility: hidden;
+        transition: .2s ease;
+      }
+
+      .hue-confirm-overlay.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .hue-confirm-box {
+        width: min(430px, 100%);
+        padding: 32px;
+        background: #fbf9f5;
+        border-top: 3px solid #bd9a65;
+        box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        transform: translateY(10px);
+        transition: .2s ease;
+      }
+
+      .hue-confirm-overlay.is-visible .hue-confirm-box {
+        transform: translateY(0);
+      }
+
+      .hue-confirm-eyebrow {
+        margin: 0 0 12px;
+        color: #75434c;
+        font: 700 9px "DM Sans", sans-serif;
+        letter-spacing: 2px;
+      }
+
+      .hue-confirm-box h3 {
+        margin: 0 0 12px;
+        color: #3d1923;
+        font: 500 25px "Playfair Display", serif;
+      }
+
+      .hue-confirm-box p {
+        margin: 0;
+        color: #655c60;
+        font: 13px/1.7 "DM Sans", sans-serif;
+      }
+
+      .hue-confirm-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .hue-confirm-actions button {
+        min-height: 42px;
+        padding: 0 18px;
+        border: 1px solid #48202c;
+        cursor: pointer;
+        font: 600 10px "DM Sans", sans-serif;
+        letter-spacing: .8px;
+      }
+
+      .hue-confirm-cancel {
+        background: transparent;
+        color: #48202c;
+      }
+
+      .hue-confirm-accept {
+        background: #48202c;
+        color: #fff;
+      }
+
+      .hue-confirm-accept.danger {
+        background: #a33e46;
+        border-color: #a33e46;
+      }
+
+      @media(max-width: 480px) {
+        .hue-admin-toast {
+          top: 15px;
+          right: 15px;
+        }
+
+        .hue-confirm-box {
+          padding: 25px 21px;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  window.hueNotify = function (message, type = "success") {
+    addHueMessageStyles();
+
+    let toast = document.querySelector(".hue-admin-toast");
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "hue-admin-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.className = `hue-admin-toast ${type}`;
+
+    requestAnimationFrame(() => {
+      toast.classList.add("is-visible");
+    });
+
+    clearTimeout(toast._hueTimer);
+
+    toast._hueTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 3500);
+  };
+
+  window.hueConfirm = function ({
+    title = "Please confirm",
+    message = "Are you sure you want to continue?",
+    confirmText = "CONFIRM",
+    cancelText = "CANCEL",
+    danger = false
+  } = {}) {
+    addHueMessageStyles();
+
+    return new Promise((resolve) => {
+      const overlay = document.createElement("div");
+      overlay.className = "hue-confirm-overlay";
+
+      overlay.innerHTML = `
+        <div class="hue-confirm-box" role="dialog"
+             aria-modal="true" aria-labelledby="hueConfirmTitle">
+          <p class="hue-confirm-eyebrow">HUE THE BRAND</p>
+          <h3 id="hueConfirmTitle"></h3>
+          <p class="hue-confirm-message"></p>
+          <div class="hue-confirm-actions">
+            <button type="button" class="hue-confirm-cancel"></button>
+            <button type="button" class="hue-confirm-accept"></button>
+          </div>
+        </div>
+      `;
+
+      overlay.querySelector("h3").textContent = title;
+      overlay.querySelector(".hue-confirm-message").textContent = message;
+
+      const cancelButton = overlay.querySelector(".hue-confirm-cancel");
+      const acceptButton = overlay.querySelector(".hue-confirm-accept");
+
+      cancelButton.textContent = cancelText;
+      acceptButton.textContent = confirmText;
+
+      acceptButton.classList.toggle("danger", danger);
+
+      document.body.appendChild(overlay);
+
+      let finished = false;
+
+      function close(result) {
+        if (finished) return;
+        finished = true;
+
+        document.removeEventListener("keydown", handleKeydown);
+        overlay.remove();
+        resolve(result);
+      }
+
+      function handleKeydown(event) {
+        if (event.key === "Escape") close(false);
+      }
+
+      cancelButton.addEventListener("click", () => close(false));
+      acceptButton.addEventListener("click", () => close(true));
+
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) close(false);
+      });
+
+      document.addEventListener("keydown", handleKeydown);
+
+      requestAnimationFrame(() => {
+        overlay.classList.add("is-visible");
+        cancelButton.focus();
+      });
+    });
+  };
+})();
+
+
 let currentProducts = [];
+let currentOrders = [];
+
+let activeProductCategory = "all";
+let activeOrderFilters = {
+  search: "",
+  payment: "all",
+  status: "all",
+  date: "all",
+};
 
 function showLogin(message = "") {
   dashboard.classList.add("hidden");
@@ -81,33 +329,60 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   showLogin("You have signed out.");
 });
 
+// =====================================
 // NAVIGATION
+// =====================================
+
+const pageTitles = {
+  overview: "Overview",
+  products: "Product management",
+  orders: "Order management",
+  delivery: "Delivery management",
+  promotions: "Promotions",
+};
+
+function navigateToSection(section) {
+  const target = document.getElementById(section + "Section");
+
+  if (!target) return;
+
+  document.querySelectorAll(".page-section").forEach((page) => {
+    page.classList.add("hidden");
+  });
+
+  target.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.classList.toggle("active", link.dataset.section === section);
+  });
+
+  const title = document.getElementById("pageTitle");
+
+  if (title) {
+    title.textContent = pageTitles[section] || section;
+  }
+
+  if (section === "overview") loadDashboard();
+  if (section === "products") loadProducts();
+  if (section === "orders") loadOrders();
+  if (section === "delivery") loadDeliverySettings();
+  if (section === "promotions") {
+    if (typeof window.loadPromotions === "function") {
+      window.loadPromotions();
+    }
+  }
+}
+
 document.querySelectorAll(".nav-link").forEach((button) => {
   button.addEventListener("click", () => {
-    const section = button.dataset.section;
+    navigateToSection(button.dataset.section);
+  });
+});
 
-    document.querySelectorAll(".page-section").forEach((page) => {
-      page.classList.add("hidden");
-    });
-
-    document.getElementById(section + "Section").classList.remove("hidden");
-
-    document.querySelectorAll(".nav-link").forEach((link) => {
-      link.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    const titles = {
-      overview: "Overview",
-      products: "Products",
-      orders: "Orders",
-    };
-
-    document.getElementById("pageTitle").textContent = titles[section];
-
-    if (section === "products") loadProducts();
-    if (section === "orders") loadOrders();
+// Buttons that navigate to another admin section
+document.querySelectorAll("[data-section-link]").forEach((button) => {
+  button.addEventListener("click", () => {
+    navigateToSection(button.dataset.sectionLink);
   });
 });
 
@@ -723,8 +998,240 @@ function resetProductForm() {
 }
 
 // LOAD PRODUCTS
+// =====================================
+// PRODUCT FILTERS AND CATEGORY MANAGEMENT
+// =====================================
+
+function getFilteredProducts() {
+  const search =
+    document.getElementById("productSearch")?.value.trim().toLowerCase() || "";
+
+  const stockFilter =
+    document.getElementById("productStockFilter")?.value || "all";
+
+  const statusFilter =
+    document.getElementById("productStatusFilter")?.value || "all";
+
+  return currentProducts.filter((product) => {
+    const categoryMatch =
+      activeProductCategory === "all" ||
+      product.category === activeProductCategory;
+
+    const searchMatch =
+      !search ||
+      [product.name, product.category, product.slug]
+        .some((value) => String(value || "").toLowerCase().includes(search));
+
+    const stock = Number(product.stock || 0);
+
+    const stockMatch =
+      stockFilter === "all" ||
+      (stockFilter === "in-stock" && stock > 5) ||
+      (stockFilter === "low-stock" && stock > 0 && stock <= 5) ||
+      (stockFilter === "out-of-stock" && stock <= 0);
+
+    const statusMatch =
+      statusFilter === "all" ||
+      (statusFilter === "active" && product.is_active) ||
+      (statusFilter === "inactive" && !product.is_active);
+
+    return categoryMatch && searchMatch && stockMatch && statusMatch;
+  });
+}
+
+function renderProducts() {
+  const container = document.getElementById("productsTable");
+  const title = document.getElementById("productListTitle");
+
+  if (!container) return;
+
+  const products = getFilteredProducts();
+
+  const categoryNames = {
+    all: "All products",
+    Men: "Men",
+    Women: "Women",
+    Shoes: "Shoes",
+    Accessories: "Accessories",
+  };
+
+  if (title) {
+    title.textContent = categoryNames[activeProductCategory] || "Products";
+  }
+
+  // Update category button counts
+  document.querySelectorAll("[data-product-category]").forEach((button) => {
+    const category = button.dataset.productCategory;
+
+    button.classList.toggle(
+      "active",
+      category === activeProductCategory
+    );
+
+    const count = currentProducts.filter((product) => {
+      return category === "all" || product.category === category;
+    }).length;
+
+    const countElement = button.querySelector("[data-category-count]");
+
+    if (countElement) {
+      countElement.textContent = count;
+    }
+  });
+
+  if (!products.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No products match your current filters.</p>
+        <button type="button" id="resetProductFilters">
+          Clear filters
+        </button>
+      </div>
+    `;
+
+    document
+      .getElementById("resetProductFilters")
+      ?.addEventListener("click", clearProductFilters);
+
+    return;
+  }
+
+  const categories = ["Men", "Women", "Shoes", "Accessories"];
+
+  const groupedProducts =
+    activeProductCategory === "all"
+      ? categories
+          .map((category) => ({
+            category,
+            products: products.filter(
+              (product) => product.category === category
+            ),
+          }))
+          .filter((group) => group.products.length)
+      : [{
+          category: activeProductCategory,
+          products,
+        }];
+
+  container.innerHTML = groupedProducts
+    .map((group) => {
+      const rows = group.products
+        .map((product) => {
+          const stock = Number(product.stock || 0);
+
+          const stockLabel =
+            stock <= 0
+              ? "Out of stock"
+              : stock <= 5
+                ? "Low stock"
+                : "In stock";
+
+          const stockClass =
+            stock <= 0
+              ? "out-of-stock"
+              : stock <= 5
+                ? "low-stock"
+                : "in-stock";
+
+          return `
+            <tr>
+              <td>
+                <div class="admin-product-cell">
+                  ${
+                    product.image_url
+                      ? `<img src="${escapeHTML(product.image_url)}"
+                           alt="${escapeHTML(product.name)}"
+                           class="admin-product-thumbnail">`
+                      : ""
+                  }
+                  <div>
+                    <strong>${escapeHTML(product.name)}</strong>
+                    <small>${escapeHTML(product.slug || "")}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>₦${Number(product.price || 0).toLocaleString("en-NG")}</td>
+
+              <td>
+                <span class="stock-status ${stockClass}">
+                  ${stockLabel}
+                </span>
+                <small>${stock} units</small>
+              </td>
+
+              <td>
+                <span class="product-status ${
+                  product.is_active ? "active" : "inactive"
+                }">
+                  ${product.is_active ? "Active" : "Inactive"}
+                </span>
+              </td>
+
+              <td>
+                <div class="table-actions">
+                  <button type="button" data-edit="${escapeHTML(product.id)}">
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="delete-button"
+                    data-delete="${escapeHTML(product.id)}"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      return `
+        <section class="product-category-group">
+          <div class="product-category-group-heading">
+            <h3>${escapeHTML(group.category)}</h3>
+            <span>${group.products.length} product(s)</span>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    })
+    .join("");
+
+  container.querySelectorAll("[data-edit]").forEach((button) => {
+    button.addEventListener("click", () => {
+      editProduct(button.dataset.edit);
+    });
+  });
+
+  container.querySelectorAll("[data-delete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      deleteProduct(button.dataset.delete);
+    });
+  });
+}
+
+// LOAD PRODUCTS
 async function loadProducts() {
   const container = document.getElementById("productsTable");
+
+  if (!container) return;
 
   container.textContent = "Loading products...";
 
@@ -740,79 +1247,43 @@ async function loadProducts() {
 
   currentProducts = data || [];
 
-  if (!currentProducts.length) {
-    container.textContent = "No products found.";
-    return;
-  }
-
-  const rows = currentProducts
-    .map(
-      (product) => `
-        <tr>
-            <td>${escapeHTML(product.name)}</td>
-
-            <td>${escapeHTML(product.category || "")}</td>
-
-            <td>₦${Number(product.price).toLocaleString("en-NG")}</td>
-
-            <td>${product.stock}</td>
-
-            <td>${product.is_active ? "Active" : "Inactive"}</td>
-
-            <td>
-                <div class="table-actions">
-
-                    <button data-edit="${escapeHTML(product.id)}">
-                        Edit
-                    </button>
-
-                    <button
-                        class="delete-button"
-                        data-delete="${escapeHTML(product.id)}"
-                    >
-                        Delete
-                    </button>
-
-                </div>
-            </td>
-        </tr>
-    `,
-    )
-    .join("");
-
-  container.innerHTML = `
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Stock</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                ${rows}
-            </tbody>
-
-        </table>
-    `;
-
-  container.querySelectorAll("[data-edit]").forEach((button) => {
-    button.addEventListener("click", () => {
-      editProduct(button.dataset.edit);
-    });
-  });
-
-  container.querySelectorAll("[data-delete]").forEach((button) => {
-    button.addEventListener("click", () => {
-      deleteProduct(button.dataset.delete);
-    });
-  });
+  renderProducts();
 }
+
+// CATEGORY NAVIGATION
+document.querySelectorAll("[data-product-category]").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeProductCategory = button.dataset.productCategory;
+    renderProducts();
+  });
+});
+
+// PRODUCT SEARCH AND FILTERS
+document.getElementById("productSearch")?.addEventListener("input", renderProducts);
+
+document.getElementById("productStockFilter")?.addEventListener(
+  "change",
+  renderProducts
+);
+
+document.getElementById("productStatusFilter")?.addEventListener(
+  "change",
+  renderProducts
+);
+
+function clearProductFilters() {
+  const search = document.getElementById("productSearch");
+  const stock = document.getElementById("productStockFilter");
+  const status = document.getElementById("productStatusFilter");
+
+  if (search) search.value = "";
+  if (stock) stock.value = "all";
+  if (status) status.value = "all";
+
+  activeProductCategory = "all";
+  renderProducts();
+}
+
 
 // EDIT PRODUCT
 
@@ -1054,49 +1525,65 @@ document
 // DELETE PRODUCT
 // =====================================
 
+
 async function deleteProduct(id) {
   const product = currentProducts.find((item) => item.id === id);
 
   if (!product) return;
 
-  const confirmed = confirm(`Delete "${product.name}" from the catalogue?`);
+  const confirmed = await window.hueConfirm({
+    title: "Delete product?",
+    message: `Are you sure you want to delete "${product.name}" from the catalogue? This action cannot be undone.`,
+    confirmText: "DELETE PRODUCT",
+    cancelText: "KEEP PRODUCT",
+    danger: true
+  });
 
   if (!confirmed) return;
 
-  const { error } = await db.from("products").delete().eq("id", id);
+  const { error } = await db
+    .from("products")
+    .delete()
+    .eq("id", id);
 
   if (error) {
-    alert(error.message);
+    window.hueNotify(error.message, "error");
     return;
   }
 
-  await loadProducts();
+  window.hueNotify("Product deleted successfully.", "success");
 
+  await loadProducts();
   await loadDashboard();
 }
+
 
 // =====================================
 // ORDER MANAGEMENT
 // =====================================
+// =====================================
+// ORDER MANAGEMENT
+// =====================================
 
+// LOAD ORDERS
 async function loadOrders() {
   const container = document.getElementById("ordersTable");
+
+  if (!container) return;
 
   container.textContent = "Loading orders...";
 
   const { data, error } = await db
     .from("orders")
-    .select(
-      `
-            reference,
-            customer_name,
-            customer_email,
-            total,
-            payment_status,
-            order_status,
-            created_at
-        `,
-    )
+    .select(`
+      reference,
+      customer_name,
+      customer_email,
+      total,
+      payment_status,
+      order_status,
+      created_at
+    `)
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -1104,137 +1591,340 @@ async function loadOrders() {
     return;
   }
 
-  renderOrdersTable(container, data, true);
+  currentOrders = data || [];
+
+  updateOrderSummary();
+  renderFilteredOrders();
 }
+
+// ORDER SUMMARY CARDS
+function updateOrderSummary() {
+  const setCount = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+
+  setCount("ordersTotalCount", currentOrders.length);
+
+  setCount(
+    "ordersPendingPaymentCount",
+    currentOrders.filter(
+      (order) => order.payment_status === "pending"
+    ).length
+  );
+
+  setCount(
+    "ordersPaidCount",
+    currentOrders.filter(
+      (order) => order.payment_status === "paid"
+    ).length
+  );
+
+  setCount(
+    "ordersDeliveredCount",
+    currentOrders.filter(
+      (order) => order.order_status === "delivered"
+    ).length
+  );
+}
+
+// FILTER ORDERS
+function getFilteredOrders() {
+  const search = activeOrderFilters.search.toLowerCase();
+
+  const now = new Date();
+
+  return currentOrders.filter((order) => {
+    const searchMatch =
+      !search ||
+      [
+        order.reference,
+        order.customer_name,
+        order.customer_email,
+      ].some((value) =>
+        String(value || "").toLowerCase().includes(search)
+      );
+
+    const paymentMatch =
+      activeOrderFilters.payment === "all" ||
+      order.payment_status === activeOrderFilters.payment;
+
+    const statusMatch =
+      activeOrderFilters.status === "all" ||
+      order.order_status === activeOrderFilters.status;
+
+    let dateMatch = true;
+
+    if (activeOrderFilters.date !== "all" && order.created_at) {
+      const orderDate = new Date(order.created_at);
+      const today = new Date(now);
+
+      today.setHours(0, 0, 0, 0);
+
+      if (activeOrderFilters.date === "today") {
+        dateMatch = orderDate >= today;
+      }
+
+      if (activeOrderFilters.date === "7days") {
+        const sevenDaysAgo = new Date(now);
+        sevenDaysAgo.setDate(now.getDate() - 7);
+        dateMatch = orderDate >= sevenDaysAgo;
+      }
+
+      if (activeOrderFilters.date === "30days") {
+        const thirtyDaysAgo = new Date(now);
+        thirtyDaysAgo.setDate(now.getDate() - 30);
+        dateMatch = orderDate >= thirtyDaysAgo;
+      }
+    }
+
+    return searchMatch && paymentMatch && statusMatch && dateMatch;
+  });
+}
+
+// DISPLAY FILTERED ORDERS
+function renderFilteredOrders() {
+  const container = document.getElementById("ordersTable");
+  if (!container) return;
+
+  renderOrdersTable(container, getFilteredOrders(), true);
+}
+
+// CLEAR ORDER FILTERS
+function clearOrderFilters() {
+  activeOrderFilters = {
+    search: "",
+    payment: "all",
+    status: "all",
+    date: "all",
+  };
+
+  const search = document.getElementById("orderSearch");
+  const payment = document.getElementById("orderPaymentFilter");
+  const status = document.getElementById("orderStatusFilter");
+  const date = document.getElementById("orderDateFilter");
+
+  if (search) search.value = "";
+  if (payment) payment.value = "all";
+  if (status) status.value = "all";
+  if (date) date.value = "all";
+
+  renderFilteredOrders();
+}
+
+// ORDER FILTER EVENT LISTENERS
+document.getElementById("orderSearch")?.addEventListener("input", (event) => {
+  activeOrderFilters.search = event.target.value;
+  renderFilteredOrders();
+});
+
+document.getElementById("orderPaymentFilter")?.addEventListener(
+  "change",
+  (event) => {
+    activeOrderFilters.payment = event.target.value;
+    renderFilteredOrders();
+  }
+);
+
+document.getElementById("orderStatusFilter")?.addEventListener(
+  "change",
+  (event) => {
+    activeOrderFilters.status = event.target.value;
+    renderFilteredOrders();
+  }
+);
+
+document.getElementById("orderDateFilter")?.addEventListener(
+  "change",
+  (event) => {
+    activeOrderFilters.date = event.target.value;
+    renderFilteredOrders();
+  }
+);
+
+document.getElementById("clearOrderFilters")?.addEventListener(
+  "click",
+  clearOrderFilters
+);
 
 // RENDER ORDERS TABLE
 function renderOrdersTable(container, orders, allowStatusUpdate = false) {
   if (!orders || !orders.length) {
-    container.textContent = "No orders have been received yet.";
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No orders match your current filters.</p>
+        ${
+          allowStatusUpdate
+            ? `<button type="button" id="resetOrderFilters">Clear filters</button>`
+            : ""
+        }
+      </div>
+    `;
+
+    container.querySelector("#resetOrderFilters")?.addEventListener(
+      "click",
+      clearOrderFilters
+    );
+
     return;
   }
 
   container.innerHTML = `
-        <table>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Order reference</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Order status</th>
+            ${allowStatusUpdate ? "<th>Update status</th>" : ""}
+          </tr>
+        </thead>
 
-            <thead>
-                <tr>
-                    <th>Reference</th>
-                    <th>Customer</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    ${allowStatusUpdate ? "<th>Update</th>" : ""}
-                </tr>
-            </thead>
+        <tbody>
+          ${orders.map((order) => {
+            const paymentStatus = String(
+              order.payment_status || "unknown"
+            );
 
-            <tbody>
+            const orderStatus = String(
+              order.order_status || "pending"
+            );
 
-                ${orders
-                  .map(
-                    (order) => `
-                    <tr>
+            const date = order.created_at
+              ? new Date(order.created_at).toLocaleDateString("en-NG", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })
+              : "—";
 
-                        <td>${escapeHTML(order.reference)}</td>
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHTML(order.reference)}</strong>
+                </td>
 
-                        <td>${escapeHTML(order.customer_name)}</td>
+                <td>
+                  <div class="order-customer-cell">
+                    <strong>${escapeHTML(order.customer_name)}</strong>
+                    <small>${escapeHTML(order.customer_email || "")}</small>
+                  </div>
+                </td>
 
-                        <td>
-                            ₦${Number(order.total).toLocaleString("en-NG")}
-                        </td>
+                <td>${date}</td>
 
-                        <td>${escapeHTML(order.order_status)}</td>
+                <td>
+                  ₦${Number(order.total || 0).toLocaleString("en-NG")}
+                </td>
 
-                        ${
-                          allowStatusUpdate
-                            ? `
+                <td>
+                  <span class="order-payment-status ${escapeHTML(paymentStatus)}">
+                    ${escapeHTML(paymentStatus)}
+                  </span>
+                </td>
 
-                            <td>
+                <td>
+                  <span class="order-status ${escapeHTML(orderStatus)}">
+                    ${escapeHTML(orderStatus)}
+                  </span>
+                </td>
 
-                                <select
-                                    class="status-select"
-                                    data-order="${escapeHTML(order.reference)}"
-                                >
+                ${
+                  allowStatusUpdate
+                    ? `
+                      <td>
+                        <select
+                          class="status-select"
+                          data-order="${escapeHTML(order.reference)}"
+                          data-original-status="${escapeHTML(orderStatus)}"
+                        >
+                          ${[
+                            "pending",
+                            "processing",
+                            "dispatched",
+                            "shipped",
+                            "delivered",
+                            "cancelled",
+                          ].map((status) => `
+                            <option
+                              value="${status}"
+                              ${orderStatus === status ? "selected" : ""}
+                            >
+                              ${status.charAt(0).toUpperCase() + status.slice(1)}
+                            </option>
+                          `).join("")}
+                        </select>
+                      </td>
+                    `
+                    : ""
+                }
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 
-                                    ${[
-                                      "pending",
-                                      "processing",
-                                      "dispatched",
-                                      "shipped",
-                                      "delivered",
-                                      "cancelled",
-                                    ]
-                                      .map(
-                                        (status) => `
+ 
+// SECURE ORDER STATUS UPDATE THROUGH EDGE FUNCTION
+container.querySelectorAll("[data-order]").forEach((select) => {
+  select.addEventListener("change", async () => {
+    const originalStatus = select.dataset.originalStatus;
+    const newStatus = select.value;
 
-                                        <option
-                                            value="${status}"
-                                            ${order.order_status === status ? "selected" : ""}
-                                        >
-                                            ${status}
-                                        </option>
+    if (newStatus === originalStatus) return;
 
-                                    `,
-                                      )
-                                      .join("")}
+    select.disabled = true;
 
-                                </select>
-
-                            </td>
-
-                        `
-                            : ""
-                        }
-
-                    </tr>
-                `,
-                  )
-                  .join("")}
-
-            </tbody>
-
-        </table>
-    `;
-
-  // UPDATE ORDER STATUS SECURELY THROUGH EDGE FUNCTION
-  container.querySelectorAll("[data-order]").forEach((select) => {
-    select.addEventListener("change", async () => {
-      const originalStatus = select.dataset.originalStatus || "";
-
-      select.disabled = true;
-
-      try {
-        const { data, error } = await db.functions.invoke(
-          "update-order-status",
-          {
-            body: {
-              reference: select.dataset.order,
-              status: select.value,
-            },
+    try {
+      const { data, error } = await db.functions.invoke(
+        "update-order-status",
+        {
+          body: {
+            reference: select.dataset.order,
+            status: newStatus,
           },
+        }
+      );
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error ||
+          error?.message ||
+          "Could not update order status."
         );
-
-        if (error || !data?.success) {
-          throw new Error(
-            data?.error || error?.message || "Could not update order status.",
-          );
-        }
-
-        if (data.unchanged) {
-          await loadOrders();
-          return;
-        }
-
-        await loadOrders();
-        await loadDashboard();
-      } catch (error) {
-        alert(error.message || "Order status update failed.");
-        await loadOrders();
-      } finally {
-        select.disabled = false;
       }
-    });
+
+      // Update the stored status without reloading the table.
+      select.dataset.originalStatus = newStatus;
+
+      window.hueNotify(
+        "Order status updated successfully.",
+        "success"
+      );
+
+    } catch (error) {
+      // Restore the previous status if the update fails.
+      select.value = originalStatus;
+
+      window.hueNotify(
+        error.message || "Order status update failed.",
+        "error"
+      );
+
+    } finally {
+      select.disabled = false;
+    }
   });
+});
+
 }
+
 
 // =====================================
 // BASIC HTML ESCAPING

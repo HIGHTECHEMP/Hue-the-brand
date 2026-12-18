@@ -1,0 +1,254 @@
+/* HUE THE BRAND — PROMOTIONS ADMIN */
+
+#promotionsSection {
+    color: #302a28;
+}
+
+#promotionsSection .panel {
+    background: #fffdf9;
+    border: 1px solid #e7ded4;
+    border-radius: 10px;
+    box-shadow: 0 5px 22px rgba(65, 35, 35, 0.035);
+}
+
+#promotionsSection h2 {
+    color: #54232f;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+#promotionsSection input,
+#promotionsSection textarea {
+    border: 1px solid #ded4ca;
+    border-radius: 5px;
+    background: #fff;
+}
+
+#promotionsSection input:focus,
+#promotionsSection textarea:focus {
+    border-color: #8a5360;
+    box-shadow: 0 0 0 3px rgba(84, 35, 47, 0.08);
+}
+
+#promotionsSection button:not(.secondary-button):not(.delete-button) {
+    background: #54232f;
+}
+
+#promotionsSection button:not(.secondary-button):not(.delete-button):hover {
+    background: #713644;
+}
+
+#promotionsSection .secondary-button {
+    background: #eee7df;
+    color: #54232f;
+}
+
+#promotionsSection .secondary-button:hover {
+    background: #e3d8cd;
+}
+
+#promotionsSection .delete-button {
+    background: #8b3030;
+}
+
+.promotion-image-preview {
+    display: block;
+    width: min(100%, 420px);
+    max-height: 260px;
+    object-fit: cover;
+    margin-top: 14px;
+    border: 1px solid #e5d9ce;
+    border-radius: 7px;
+    background: #f6f1e9;
+}
+
+.promotion-table-image {
+    display: block;
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #f6f1e9;
+}
+
+.promotion-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.promotion-status.is-active {
+    background: #e9f1e9;
+    color: #315d3b;
+}
+
+.promotion-status.is-inactive {
+    background: #f2e9e7;
+    color: #8b4540;
+}
+
+.promotions-table {
+    min-width: 850px;
+}
+
+.promotions-table td {
+    vertical-align: middle;
+}
+
+.promotions-table small {
+    display: inline-block;
+    margin-top: 5px;
+    color: #81766e;
+}
+
+#promotionFormPanel {
+    scroll-margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+    .promotion-image-preview {
+        max-height: 210px;
+    }
+
+    .promotions-table {
+        min-width: 800px;
+    }
+
+    #promotionsSection .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   HUE PROMOTION ACTION BUTTONS
+========================================= */
+
+#promotionsSection .table-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#promotionsSection .table-actions button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #e4d8d9;
+  border-radius: 4px;
+  background: #f7f0f1;
+  color: #48202c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#promotionsSection .table-actions button:hover {
+  border-color: #48202c;
+  background: #48202c;
+  color: #fff;
+}
+
+#promotionsSection .table-actions button:focus-visible {
+  outline: 2px solid #a77b55;
+  outline-offset: 2px;
+}
+
+#promotionsSection .table-actions .delete-button {
+  border-color: #ecd3d3;
+  background: #fff4f3;
+  color: #a33333;
+}
+
+#promotionsSection .table-actions .delete-button:hover {
+  border-color: #a33333;
+  background: #a33333;
+  color: #fff;
+}
+
+/* =========================================
+   PROMOTIONS — FINAL STYLE CORRECTIONS
+========================================= */
+
+/* Campaign status custom dropdown */
+#promotionsSection .hue-admin-custom-select .hue-admin-select-trigger {
+  background: #fffdfa !important;
+  color: #48202c !important;
+  border: 1px solid #ded3d1 !important;
+  box-shadow: none !important;
+}
+
+#promotionsSection .hue-admin-custom-select .hue-admin-select-trigger:hover,
+#promotionsSection .hue-admin-custom-select .hue-admin-select-trigger[aria-expanded="true"] {
+  background: #fffdfa !important;
+  color: #48202c !important;
+  border-color: #48202c !important;
+}
+
+#promotionsSection .hue-admin-select-chevron {
+  border-color: #48202c !important;
+}
+
+#promotionsSection .hue-admin-select-menu {
+  background: #fffdfa !important;
+  border: 1px solid #e8ddda !important;
+}
+
+#promotionsSection .hue-admin-select-option {
+  background: transparent !important;
+  color: #403438 !important;
+}
+
+#promotionsSection .hue-admin-select-option:hover,
+#promotionsSection .hue-admin-select-option:focus-visible {
+  background: #f5edef !important;
+  color: #48202c !important;
+}
+
+#promotionsSection .hue-admin-select-option[aria-selected="true"] {
+  background: #f1e7e9 !important;
+  color: #48202c !important;
+}
+
+/* Promotion Edit button — soft neutral appearance */
+#promotionsSection .table-actions button[data-promotion-edit] {
+  background: #f7f0f1 !important;
+  color: #48202c !important;
+  border: 1px solid #e4d8d9 !important;
+}
+
+#promotionsSection .table-actions button[data-promotion-edit]:hover {
+  background: #48202c !important;
+  color: #ffffff !important;
+  border-color: #48202c !important;
+}
+
+/* Activate / Deactivate buttons — neutral appearance */
+#promotionsSection .table-actions button[data-promotion-toggle] {
+  background: #f7f0f1 !important;
+  color: #48202c !important;
+  border: 1px solid #e4d8d9 !important;
+}
+
+#promotionsSection .table-actions button[data-promotion-toggle]:hover {
+  background: #48202c !important;
+  color: #ffffff !important;
+  border-color: #48202c !important;
+}
+
+/* Delete button remains distinct */
+#promotionsSection .table-actions button[data-promotion-delete] {
+  background: #fff4f3 !important;
+  color: #a33333 !important;
+  border: 1px solid #ecd3d3 !important;
+}
+
+#promotionsSection .table-actions button[data-promotion-delete]:hover {
+  background: #a33333 !important;
+  color: #ffffff !important;
+  border-color: #a33333 !important;
+}
