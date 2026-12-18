@@ -6,7 +6,6 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
 
-
 /* =========================================
    HUE THE BRAND — CUSTOM ADMIN MESSAGES
 ========================================= */
@@ -178,7 +177,7 @@ const dashboardMessage = document.getElementById("dashboardMessage");
     message = "Are you sure you want to continue?",
     confirmText = "CONFIRM",
     cancelText = "CANCEL",
-    danger = false
+    danger = false,
   } = {}) {
     addHueMessageStyles();
 
@@ -243,7 +242,6 @@ const dashboardMessage = document.getElementById("dashboardMessage");
     });
   };
 })();
-
 
 let currentProducts = [];
 let currentOrders = [];
@@ -494,7 +492,7 @@ async function uploadProductImage(file) {
     // Calculate proportional dimensions without cropping
     const scale = Math.min(
       1,
-      maxDimension / Math.max(imageBitmap.width, imageBitmap.height)
+      maxDimension / Math.max(imageBitmap.width, imageBitmap.height),
     );
 
     const width = Math.round(imageBitmap.width * scale);
@@ -527,21 +525,21 @@ async function uploadProductImage(file) {
             }
           },
           "image/webp",
-          quality
+          quality,
         );
       });
 
-    let quality = 0.90;
+    let quality = 0.9;
     let optimizedImage = await createWebP(quality);
 
-    while (optimizedImage.size > maxUploadSize && quality > 0.50) {
-      quality -= 0.10;
+    while (optimizedImage.size > maxUploadSize && quality > 0.5) {
+      quality -= 0.1;
       optimizedImage = await createWebP(quality);
     }
 
     if (optimizedImage.size > maxUploadSize) {
       throw new Error(
-        "This image is still too large after compression. Use a smaller image."
+        "This image is still too large after compression. Use a smaller image.",
       );
     }
 
@@ -552,7 +550,7 @@ async function uploadProductImage(file) {
       {
         type: "image/webp",
         lastModified: Date.now(),
-      }
+      },
     );
 
     // Request a temporary upload URL from Supabase
@@ -570,7 +568,7 @@ async function uploadProductImage(file) {
     if (!data?.uploadUrl || !data?.publicUrl) {
       throw new Error(
         data?.error ||
-          "Image upload URL was not returned. Check R2_PUBLIC_BASE_URL."
+          "Image upload URL was not returned. Check R2_PUBLIC_BASE_URL.",
       );
     }
 
@@ -585,17 +583,15 @@ async function uploadProductImage(file) {
 
     if (!uploadResponse.ok) {
       throw new Error(
-        `Image upload failed (${uploadResponse.status}). Check the R2 bucket CORS policy.`
+        `Image upload failed (${uploadResponse.status}). Check the R2 bucket CORS policy.`,
       );
     }
 
     return data.publicUrl;
-
   } finally {
     imageBitmap.close();
   }
 }
-
 
 // PRODUCT IMAGE AND VARIANT HELPERS
 
@@ -694,7 +690,6 @@ function validateImageFiles(files) {
   }
 }
 
-
 function getSelectedSizes() {
   return Array.from(
     document.querySelectorAll('input[name="productSize"]:checked'),
@@ -790,38 +785,36 @@ function addColourVariant(variant = {}) {
   nameInput.value = variant.name || "";
   nameInput.required = true;
 
-  
-const valueLabel = document.createElement("label");
-valueLabel.textContent = "Colour swatch";
+  const valueLabel = document.createElement("label");
+  valueLabel.textContent = "Colour swatch";
 
-const valueInput = document.createElement("input");
-valueInput.type = "color";
-valueInput.className = "variant-colour-value";
-valueInput.value = /^#[0-9a-fA-F]{6}$/.test(variant.value || "")
-  ? variant.value
-  : "#54232F";
+  const valueInput = document.createElement("input");
+  valueInput.type = "color";
+  valueInput.className = "variant-colour-value";
+  valueInput.value = /^#[0-9a-fA-F]{6}$/.test(variant.value || "")
+    ? variant.value
+    : "#54232F";
 
-const colourControl = document.createElement("div");
-colourControl.className = "variant-colour-control";
+  const colourControl = document.createElement("div");
+  colourControl.className = "variant-colour-control";
 
-const colourPreview = document.createElement("span");
-colourPreview.className = "variant-colour-preview";
-colourPreview.style.backgroundColor = valueInput.value;
-colourPreview.setAttribute("aria-hidden", "true");
-
-const colourHex = document.createElement("span");
-colourHex.className = "variant-colour-hex";
-colourHex.textContent = valueInput.value.toUpperCase();
-
-valueInput.setAttribute("aria-label", "Choose colour swatch");
-
-valueInput.addEventListener("input", () => {
+  const colourPreview = document.createElement("span");
+  colourPreview.className = "variant-colour-preview";
   colourPreview.style.backgroundColor = valueInput.value;
+  colourPreview.setAttribute("aria-hidden", "true");
+
+  const colourHex = document.createElement("span");
+  colourHex.className = "variant-colour-hex";
   colourHex.textContent = valueInput.value.toUpperCase();
-});
 
-colourControl.append(valueInput, colourPreview, colourHex);
+  valueInput.setAttribute("aria-label", "Choose colour swatch");
 
+  valueInput.addEventListener("input", () => {
+    colourPreview.style.backgroundColor = valueInput.value;
+    colourHex.textContent = valueInput.value.toUpperCase();
+  });
+
+  colourControl.append(valueInput, colourPreview, colourHex);
 
   const imageLabel = document.createElement("label");
   imageLabel.textContent = "Images for this colour";
@@ -895,7 +888,7 @@ colourControl.append(valueInput, colourPreview, colourHex);
     nameLabel,
     nameInput,
     valueLabel,
-     colourControl,
+    colourControl,
     imageLabel,
     imageInput,
     help,
@@ -1019,8 +1012,11 @@ function getFilteredProducts() {
 
     const searchMatch =
       !search ||
-      [product.name, product.category, product.slug]
-        .some((value) => String(value || "").toLowerCase().includes(search));
+      [product.name, product.category, product.slug].some((value) =>
+        String(value || "")
+          .toLowerCase()
+          .includes(search),
+      );
 
     const stock = Number(product.stock || 0);
 
@@ -1063,10 +1059,7 @@ function renderProducts() {
   document.querySelectorAll("[data-product-category]").forEach((button) => {
     const category = button.dataset.productCategory;
 
-    button.classList.toggle(
-      "active",
-      category === activeProductCategory
-    );
+    button.classList.toggle("active", category === activeProductCategory);
 
     const count = currentProducts.filter((product) => {
       return category === "all" || product.category === category;
@@ -1104,14 +1097,16 @@ function renderProducts() {
           .map((category) => ({
             category,
             products: products.filter(
-              (product) => product.category === category
+              (product) => product.category === category,
             ),
           }))
           .filter((group) => group.products.length)
-      : [{
-          category: activeProductCategory,
-          products,
-        }];
+      : [
+          {
+            category: activeProductCategory,
+            products,
+          },
+        ];
 
   container.innerHTML = groupedProducts
     .map((group) => {
@@ -1120,18 +1115,10 @@ function renderProducts() {
           const stock = Number(product.stock || 0);
 
           const stockLabel =
-            stock <= 0
-              ? "Out of stock"
-              : stock <= 5
-                ? "Low stock"
-                : "In stock";
+            stock <= 0 ? "Out of stock" : stock <= 5 ? "Low stock" : "In stock";
 
           const stockClass =
-            stock <= 0
-              ? "out-of-stock"
-              : stock <= 5
-                ? "low-stock"
-                : "in-stock";
+            stock <= 0 ? "out-of-stock" : stock <= 5 ? "low-stock" : "in-stock";
 
           return `
             <tr>
@@ -1259,17 +1246,17 @@ document.querySelectorAll("[data-product-category]").forEach((button) => {
 });
 
 // PRODUCT SEARCH AND FILTERS
-document.getElementById("productSearch")?.addEventListener("input", renderProducts);
+document
+  .getElementById("productSearch")
+  ?.addEventListener("input", renderProducts);
 
-document.getElementById("productStockFilter")?.addEventListener(
-  "change",
-  renderProducts
-);
+document
+  .getElementById("productStockFilter")
+  ?.addEventListener("change", renderProducts);
 
-document.getElementById("productStatusFilter")?.addEventListener(
-  "change",
-  renderProducts
-);
+document
+  .getElementById("productStatusFilter")
+  ?.addEventListener("change", renderProducts);
 
 function clearProductFilters() {
   const search = document.getElementById("productSearch");
@@ -1283,7 +1270,6 @@ function clearProductFilters() {
   activeProductCategory = "all";
   renderProducts();
 }
-
 
 // EDIT PRODUCT
 
@@ -1335,8 +1321,8 @@ function editProduct(id) {
   setSelectedSizes(Array.isArray(product.sizes) ? product.sizes : []);
 
   existingColourVariants = Array.isArray(product.colours)
-  ? product.colours.map(normalizeColourVariant)
-  : [];
+    ? product.colours.map(normalizeColourVariant)
+    : [];
 
   existingColourVariants.forEach((variant) => {
     addColourVariant(variant);
@@ -1525,7 +1511,6 @@ document
 // DELETE PRODUCT
 // =====================================
 
-
 async function deleteProduct(id) {
   const product = currentProducts.find((item) => item.id === id);
 
@@ -1536,15 +1521,12 @@ async function deleteProduct(id) {
     message: `Are you sure you want to delete "${product.name}" from the catalogue? This action cannot be undone.`,
     confirmText: "DELETE PRODUCT",
     cancelText: "KEEP PRODUCT",
-    danger: true
+    danger: true,
   });
 
   if (!confirmed) return;
 
-  const { error } = await db
-    .from("products")
-    .delete()
-    .eq("id", id);
+  const { error } = await db.from("products").delete().eq("id", id);
 
   if (error) {
     window.hueNotify(error.message, "error");
@@ -1556,7 +1538,6 @@ async function deleteProduct(id) {
   await loadProducts();
   await loadDashboard();
 }
-
 
 // =====================================
 // ORDER MANAGEMENT
@@ -1575,7 +1556,8 @@ async function loadOrders() {
 
   const { data, error } = await db
     .from("orders")
-    .select(`
+    .select(
+      `
       reference,
       customer_name,
       customer_email,
@@ -1583,7 +1565,8 @@ async function loadOrders() {
       payment_status,
       order_status,
       created_at
-    `)
+    `,
+    )
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -1608,23 +1591,17 @@ function updateOrderSummary() {
 
   setCount(
     "ordersPendingPaymentCount",
-    currentOrders.filter(
-      (order) => order.payment_status === "pending"
-    ).length
+    currentOrders.filter((order) => order.payment_status === "pending").length,
   );
 
   setCount(
     "ordersPaidCount",
-    currentOrders.filter(
-      (order) => order.payment_status === "paid"
-    ).length
+    currentOrders.filter((order) => order.payment_status === "paid").length,
   );
 
   setCount(
     "ordersDeliveredCount",
-    currentOrders.filter(
-      (order) => order.order_status === "delivered"
-    ).length
+    currentOrders.filter((order) => order.order_status === "delivered").length,
   );
 }
 
@@ -1637,12 +1614,11 @@ function getFilteredOrders() {
   return currentOrders.filter((order) => {
     const searchMatch =
       !search ||
-      [
-        order.reference,
-        order.customer_name,
-        order.customer_email,
-      ].some((value) =>
-        String(value || "").toLowerCase().includes(search)
+      [order.reference, order.customer_name, order.customer_email].some(
+        (value) =>
+          String(value || "")
+            .toLowerCase()
+            .includes(search),
       );
 
     const paymentMatch =
@@ -1718,34 +1694,30 @@ document.getElementById("orderSearch")?.addEventListener("input", (event) => {
   renderFilteredOrders();
 });
 
-document.getElementById("orderPaymentFilter")?.addEventListener(
-  "change",
-  (event) => {
+document
+  .getElementById("orderPaymentFilter")
+  ?.addEventListener("change", (event) => {
     activeOrderFilters.payment = event.target.value;
     renderFilteredOrders();
-  }
-);
+  });
 
-document.getElementById("orderStatusFilter")?.addEventListener(
-  "change",
-  (event) => {
+document
+  .getElementById("orderStatusFilter")
+  ?.addEventListener("change", (event) => {
     activeOrderFilters.status = event.target.value;
     renderFilteredOrders();
-  }
-);
+  });
 
-document.getElementById("orderDateFilter")?.addEventListener(
-  "change",
-  (event) => {
+document
+  .getElementById("orderDateFilter")
+  ?.addEventListener("change", (event) => {
     activeOrderFilters.date = event.target.value;
     renderFilteredOrders();
-  }
-);
+  });
 
-document.getElementById("clearOrderFilters")?.addEventListener(
-  "click",
-  clearOrderFilters
-);
+document
+  .getElementById("clearOrderFilters")
+  ?.addEventListener("click", clearOrderFilters);
 
 // RENDER ORDERS TABLE
 function renderOrdersTable(container, orders, allowStatusUpdate = false) {
@@ -1761,10 +1733,9 @@ function renderOrdersTable(container, orders, allowStatusUpdate = false) {
       </div>
     `;
 
-    container.querySelector("#resetOrderFilters")?.addEventListener(
-      "click",
-      clearOrderFilters
-    );
+    container
+      .querySelector("#resetOrderFilters")
+      ?.addEventListener("click", clearOrderFilters);
 
     return;
   }
@@ -1785,24 +1756,21 @@ function renderOrdersTable(container, orders, allowStatusUpdate = false) {
         </thead>
 
         <tbody>
-          ${orders.map((order) => {
-            const paymentStatus = String(
-              order.payment_status || "unknown"
-            );
+          ${orders
+            .map((order) => {
+              const paymentStatus = String(order.payment_status || "unknown");
 
-            const orderStatus = String(
-              order.order_status || "pending"
-            );
+              const orderStatus = String(order.order_status || "pending");
 
-            const date = order.created_at
-              ? new Date(order.created_at).toLocaleDateString("en-NG", {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                })
-              : "—";
+              const date = order.created_at
+                ? new Date(order.created_at).toLocaleDateString("en-NG", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "—";
 
-            return `
+              return `
               <tr>
                 <td>
                   <strong>${escapeHTML(order.reference)}</strong>
@@ -1849,14 +1817,18 @@ function renderOrdersTable(container, orders, allowStatusUpdate = false) {
                             "shipped",
                             "delivered",
                             "cancelled",
-                          ].map((status) => `
+                          ]
+                            .map(
+                              (status) => `
                             <option
                               value="${status}"
                               ${orderStatus === status ? "selected" : ""}
                             >
                               ${status.charAt(0).toUpperCase() + status.slice(1)}
                             </option>
-                          `).join("")}
+                          `,
+                            )
+                            .join("")}
                         </select>
                       </td>
                     `
@@ -1864,67 +1836,66 @@ function renderOrdersTable(container, orders, allowStatusUpdate = false) {
                 }
               </tr>
             `;
-          }).join("")}
+            })
+            .join("")}
         </tbody>
       </table>
     </div>
   `;
 
- 
-// SECURE ORDER STATUS UPDATE THROUGH EDGE FUNCTION
-container.querySelectorAll("[data-order]").forEach((select) => {
-  select.addEventListener("change", async () => {
-    const originalStatus = select.dataset.originalStatus;
-    const newStatus = select.value;
+  // SECURE ORDER STATUS UPDATE THROUGH EDGE FUNCTION
+  container.querySelectorAll("[data-order]").forEach((select) => {
+    select.addEventListener("change", async () => {
+      const originalStatus = select.dataset.originalStatus;
+      const newStatus = select.value;
 
-    if (newStatus === originalStatus) return;
+      if (newStatus === originalStatus) return;
 
-    select.disabled = true;
+      select.disabled = true;
 
-    try {
-      const { data, error } = await db.functions.invoke(
-        "update-order-status",
-        {
-          body: {
-            reference: select.dataset.order,
-            status: newStatus,
+      try {
+        const { data, error } = await db.functions.invoke(
+          "update-order-status",
+          {
+            body: {
+              reference: select.dataset.order,
+              status: newStatus,
+            },
           },
-        }
-      );
-
-      if (error || !data?.success) {
-        throw new Error(
-          data?.error ||
-          error?.message ||
-          "Could not update order status."
         );
+
+        if (error || !data?.success) {
+          throw new Error(
+            data?.error || error?.message || "Could not update order status.",
+          );
+        }
+
+        // Update the stored status without reloading the table.
+        select.dataset.originalStatus = newStatus;
+
+        // Update the visible order status badge in the same row.
+        const orderRow = select.closest("tr");
+        const statusBadge = orderRow?.querySelector(".order-status");
+
+        if (statusBadge) {
+          statusBadge.className = `order-status ${newStatus}`;
+          statusBadge.textContent = newStatus;
+        }
+        window.hueNotify("Order status updated successfully.", "success");
+      } catch (error) {
+        // Restore the previous status if the update fails.
+        select.value = originalStatus;
+
+        window.hueNotify(
+          error.message || "Order status update failed.",
+          "error",
+        );
+      } finally {
+        select.disabled = false;
       }
-
-      // Update the stored status without reloading the table.
-      select.dataset.originalStatus = newStatus;
-
-      window.hueNotify(
-        "Order status updated successfully.",
-        "success"
-      );
-
-    } catch (error) {
-      // Restore the previous status if the update fails.
-      select.value = originalStatus;
-
-      window.hueNotify(
-        error.message || "Order status update failed.",
-        "error"
-      );
-
-    } finally {
-      select.disabled = false;
-    }
+    });
   });
-});
-
 }
-
 
 // =====================================
 // BASIC HTML ESCAPING
@@ -1946,11 +1917,11 @@ function escapeHTML(value) {
 
 // START
 (async () => {
-    try {
-        await checkSession();
-    } catch (error) {
-        console.error("Admin initialisation failed:", error);
-    } finally {
-        window.huePageReady?.();
-    }
+  try {
+    await checkSession();
+  } catch (error) {
+    console.error("Admin initialisation failed:", error);
+  } finally {
+    window.huePageReady?.();
+  }
 })();
