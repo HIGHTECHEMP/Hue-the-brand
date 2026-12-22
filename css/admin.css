@@ -2549,3 +2549,74 @@ textarea:focus-visible {
     background: #f1e7e9 !important;
     color: #48202c !important;
 }
+
+
+/* =========================================================
+   HUE THE BRAND — MOBILE ORDERS WIDTH FIX
+   Keeps wide order tables inside their own scroll area.
+========================================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.dashboard,
+.main-content,
+.page-section,
+#ordersSection,
+.order-management-panel {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.order-management-panel {
+  width: 100%;
+  overflow: hidden;
+}
+
+#ordersTable {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#ordersTable .table-responsive {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+#ordersTable table {
+  width: 100%;
+  min-width: 690px;
+  margin: 0;
+}
+
+/* Mobile containment */
+@media (max-width: 650px) {
+  .order-management-panel,
+  #ordersTable {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #ordersTable .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #ordersTable table {
+    min-width: 690px;
+  }
+}

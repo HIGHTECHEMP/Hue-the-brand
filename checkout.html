@@ -10,7 +10,7 @@
     />
 
     <title>Checkout | HUE THE BRAND</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -456,33 +456,35 @@
             <section class="checkout-section">
               <div class="section-heading">
                 <div class="section-index">03</div>
-
                 <div>
                   <p class="section-kicker">THE JOURNEY TO YOU</p>
                   <h2>Delivery method</h2>
                   <p class="section-description">
-                    We'll confirm the delivery charge based on your location.
+                    Choose an available delivery method for your location.
                   </p>
                 </div>
               </div>
 
-              <div class="delivery-option selected">
-                <div class="delivery-option-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 7h11v11H3z" />
-                    <path d="M14 11h4l3 3v4h-7z" />
-                    <circle cx="7.5" cy="18" r="1.8" />
-                    <circle cx="17.5" cy="18" r="1.8" />
-                  </svg>
-                </div>
+              <p class="section-description" id="deliveryMethodHelp">
+                Enter your state and city above to see available delivery
+                methods and charges.
+              </p>
 
-                <div class="delivery-option-copy">
-                  <strong>Standard delivery</strong>
-                  <p>Carefully prepared and delivered to your address.</p>
-                </div>
-
-                <span class="delivery-price">To be confirmed</span>
+              <div
+                id="deliveryMethodsContainer"
+                class="checkout-delivery-methods"
+                aria-live="polite"
+              >
+                <p class="delivery-method-message">
+                  Loading available delivery methods...
+                </p>
               </div>
+
+              <small
+                class="field-error"
+                id="deliveryMethodError"
+                role="alert"
+              ></small>
             </section>
 
             <!-- PAYMENT -->
@@ -560,7 +562,7 @@
 
             <div class="checkout-total-line">
               <span>Delivery</span>
-              <strong>To be confirmed</strong>
+              <strong id="checkoutDeliveryFee">To be confirmed</strong>
             </div>
 
             <div class="checkout-summary-divider"></div>
@@ -572,7 +574,9 @@
 
             <div class="summary-delivery-note">
               <span class="note-dot"></span>
-              <p>Final delivery charges will be confirmed before payment.</p>
+              <p id="checkoutDeliveryNote">
+                Select your delivery method to see the delivery charge.
+              </p>
             </div>
 
             <button type="submit" class="place-order-button">

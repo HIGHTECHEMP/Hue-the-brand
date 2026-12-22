@@ -87,18 +87,29 @@ document.addEventListener("DOMContentLoaded", async () => {
   const customer = draft.customer;
   const delivery = draft.delivery;
 
+  // VERIFY THAT A DELIVERY METHOD WAS SELECTED
+  if (!delivery.deliveryMethodId || !delivery.deliveryMethodName) {
+    alert(
+      "Your delivery method is missing. Please return to checkout and select a delivery method.",
+    );
+
+    window.hueNavigate("checkout.html");
+    return;
+  }
+
   // DISPLAY DELIVERY INFORMATION
   deliveryContainer.innerHTML = `
-        <div class="delivery-detail">
-            <strong>${escapeHTML(customer.fullName)}</strong>
-            <span>${escapeHTML(customer.phone)}</span>
-            <span>${escapeHTML(customer.email)}</span>
-            <span>${escapeHTML(delivery.address)}</span>
-            <span>${escapeHTML(delivery.city)}, ${escapeHTML(delivery.state)}</span>
-            ${delivery.landmark ? `<span>Landmark: ${escapeHTML(delivery.landmark)}</span>` : ""}
-            ${delivery.instructions ? `<span>Instructions: ${escapeHTML(delivery.instructions)}</span>` : ""}
-        </div>
-    `;
+    <div class="delivery-detail">
+        <strong>${escapeHTML(customer.fullName)}</strong>
+        <span>${escapeHTML(customer.phone)}</span>
+        <span>${escapeHTML(customer.email)}</span>
+        <span>${escapeHTML(delivery.address)}</span>
+        <span>${escapeHTML(delivery.city)}, ${escapeHTML(delivery.state)}</span>
+        <span>Delivery Method: ${escapeHTML(delivery.deliveryMethodName || "Not selected")}</span>
+        ${delivery.landmark ? `<span>Landmark: ${escapeHTML(delivery.landmark)}</span>` : ""}
+        ${delivery.instructions ? `<span>Instructions: ${escapeHTML(delivery.instructions)}</span>` : ""}
+    </div>
+`;
 
   // PAYSTACK PAYMENT
   paymentContainer.innerHTML = `
@@ -232,12 +243,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     localStorage.setItem("fashionCheckoutDraft", JSON.stringify(draft));
 
+    // DISPLAY ORDER COSTS
+    const estimatedDeliveryFee = Number(delivery.deliveryFee) || 0;
+
     document.getElementById("reviewSubtotal").textContent =
       formatPrice(subtotal);
 
-    document.getElementById("reviewDeliveryFee").textContent = formatPrice(0);
+    document.getElementById("reviewDeliveryFee").textContent =
+      formatPrice(estimatedDeliveryFee);
 
-    document.getElementById("reviewTotal").textContent = formatPrice(subtotal);
+    document.getElementById("reviewTotal").textContent = formatPrice(
+      subtotal + estimatedDeliveryFee,
+    );
 
     setButton("Continue to Paystack");
   } catch (error) {
