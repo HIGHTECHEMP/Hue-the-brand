@@ -47,10 +47,64 @@ document.addEventListener("DOMContentLoaded", async () => {
     localStorage.setItem("fashionOrderPreview", JSON.stringify(preview));
   }
 
-  function setButton(text, disabled = false) {
-    confirmButton.textContent = text;
-    confirmButton.disabled = disabled;
+    function saveGuestAccessToken(orderId, token) {
+    if (!orderId || !token) return;
+
+    sessionStorage.setItem(
+      `hue_guest_access_${orderId}`,
+      token
+    );
   }
+
+  function getGuestAccessToken(orderId) {
+    if (!orderId) return null;
+
+    return sessionStorage.getItem(
+      `hue_guest_access_${orderId}`
+    );
+  }
+
+  function setButton(text, disabled = false) {
+  confirmButton.textContent = text;
+  confirmButton.disabled = disabled;
+}
+
+// INLINE PAYMENT ERROR
+let paymentErrorElement = document.getElementById("paymentError");
+
+if (!paymentErrorElement && confirmButton) {
+  paymentErrorElement = document.createElement("div");
+  paymentErrorElement.id = "paymentError";
+
+  paymentErrorElement.style.display = "none";
+  paymentErrorElement.style.marginTop = "12px";
+  paymentErrorElement.style.padding = "12px 14px";
+  paymentErrorElement.style.border = "1px solid #e5a3a3";
+  paymentErrorElement.style.borderRadius = "6px";
+  paymentErrorElement.style.backgroundColor = "#fff5f5";
+  paymentErrorElement.style.color = "#b42318";
+  paymentErrorElement.style.fontSize = "14px";
+  paymentErrorElement.style.lineHeight = "1.5";
+
+  confirmButton.insertAdjacentElement(
+    "afterend",
+    paymentErrorElement
+  );
+}
+
+function showPaymentError(message) {
+  if (!paymentErrorElement) return;
+
+  paymentErrorElement.textContent = message;
+  paymentErrorElement.style.display = "block";
+}
+
+function clearPaymentError() {
+  if (!paymentErrorElement) return;
+
+  paymentErrorElement.textContent = "";
+  paymentErrorElement.style.display = "none";
+}
 
   // CHECK REQUIRED CHECKOUT INFORMATION
   if (
@@ -269,47 +323,63 @@ document.addEventListener("DOMContentLoaded", async () => {
     window.huePageReady?.();
   }
 
-  // CHECK EXISTING ORDER STATUS
-  async function getExistingOrderStatus(preview) {
-    const { data, error } = await window.supabaseClient
-      .from("orders")
-      .select(
-        `
-                id,
-                reference,
-                payment_status,
-                order_status,
-                payment_method,
-                payment_expires_at,
-                paystack_reference,
-                stock_restored_at
-            `,
-      )
-      .eq("id", preview.orderId)
-      .maybeSingle();
+  // CHECK EXISTING ORDER STATUS SECURELY
+async function getExistingOrderStatus(preview) {
+  const guestAccessToken = getGuestAccessToken(preview.orderId);
 
-    if (error) {
-      console.error("Existing order lookup error:", error);
+  const requestOptions = {
+    body: {
+      orderId: preview.orderId,
+    },
+  };
 
-      throw new Error(
-        "We couldn't check your previous order. No new order has been created. Please refresh and try again.",
-      );
-    }
-
-    return data;
+  if (guestAccessToken) {
+    requestOptions.headers = {
+      "x-guest-access-token": guestAccessToken,
+    };
   }
 
-  // INITIALIZE PAYSTACK FOR AN EXISTING ORDER
+  const { data, error } =
+    await window.supabaseClient.functions.invoke(
+      "get-order-access",
+      requestOptions,
+    );
+
+  if (error || !data?.success || !data?.order) {
+    console.error("Existing order lookup error:", error || data);
+
+    throw new Error(
+      data?.error ||
+        "We couldn't securely check your previous order. No new order has been created. Please refresh and try again.",
+    );
+  }
+
+  return data.order;
+}
+    // INITIALIZE PAYSTACK FOR AN EXISTING ORDER
   async function initializeExistingOrder(preview) {
     setButton("Connecting to Paystack...", true);
 
+    const guestAccessToken = getGuestAccessToken(preview.orderId);
+
+    const functionOptions = {
+      body: {
+        orderId: preview.orderId,
+        email: customer.email,
+      },
+    };
+
+    if (guestAccessToken) {
+      functionOptions.headers = {
+        "x-guest-access-token": guestAccessToken,
+      };
+    }
+
     const { data: paymentData, error: paymentError } =
-      await window.supabaseClient.functions.invoke("initialize-payment", {
-        body: {
-          orderId: preview.orderId,
-          email: customer.email,
-        },
-      });
+      await window.supabaseClient.functions.invoke(
+        "initialize-payment",
+        functionOptions
+      );
 
     if (paymentError) {
       console.error("Payment initialization error:", paymentError);
@@ -377,6 +447,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(orderData?.error || "Your order could not be created.");
     }
 
+        // Keep the guest token in sessionStorage, never in the URL.
+    if (orderData.guest_access_token) {
+      saveGuestAccessToken(
+        orderData.order_id,
+        orderData.guest_access_token
+      );
+    }
+
     const orderPreview = {
       orderId: orderData.order_id,
       reference: orderData.reference,
@@ -401,8 +479,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   confirmButton.addEventListener("click", async () => {
     if (!verifiedCart.length || confirmButton.disabled) return;
 
+        clearPaymentError();
+
     if (!customer.email) {
-      alert("Please provide a valid email address before payment.");
+      showPaymentError("Please provide a valid email address before payment.");
       return;
     }
 
@@ -513,12 +593,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       // NO PREVIOUS ORDER EXISTS
       await createNewOrder();
-    } catch (error) {
-      console.error("Order/payment process error:", error);
+   } catch (error) {
+  console.error("Order/payment process error:", error);
 
-      alert(error.message || "Something went wrong. Please try again.");
+  showPaymentError(
+    error.message || "Something went wrong. Please try again."
+  );
 
-      setButton("Try Payment Again");
-    }
+  setButton("Try Payment Again");
+}
   });
 });

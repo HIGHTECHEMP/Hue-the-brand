@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     const confirmationContainer = document.getElementById("confirmationItems");
@@ -46,13 +47,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       returnButton.type = "button";
       returnButton.textContent = "Return to Store";
       returnButton.style.cssText = `
-                padding: 14px 25px;
-                background: #54232F;
-                color: #fff;
-                border: none;
-                cursor: pointer;
-                margin-top: 20px;
-            `;
+        padding: 14px 25px;
+        background: #54232F;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+      `;
 
       returnButton.addEventListener("click", () => {
         window.hueNavigate(destination);
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       messageElement?.insertAdjacentElement("afterend", returnButton);
     }
 
-    // LOAD SAVED ORDER PREVIEW
+    // LOAD SAVED ORDER IDENTITY
     let orderPreview;
 
     try {
@@ -83,62 +84,80 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    const draft = orderPreview.checkoutDetails;
-    const cart = orderPreview.cart;
-
-    if (
-      !draft ||
-      !draft.customer ||
-      !draft.delivery ||
-      !Array.isArray(cart) ||
-      !cart.length
-    ) {
-      denyAccess(
-        "Your order details are incomplete. Please contact the store for assistance.",
-      );
-      return;
-    }
-
     if (!window.supabaseClient) {
       denyAccess(
-        "We couldn't connect to verify your payment. Please refresh this page or contact the store.",
+        "We couldn't connect to verify your order. Please refresh this page or contact the store.",
         "payment-callback.html",
       );
       return;
     }
 
-    // VERIFY PAYMENT DIRECTLY FROM SUPABASE
+    // VERIFY ORDER ACCESS AND PAYMENT STATUS SECURELY
     let latestOrder;
+    let latestOrderItems;
 
     try {
-      const { data, error } = await window.supabaseClient
-        .from("orders")
-        .select(
-          `
-                    id,
-                    reference,
-                    payment_status,
-                    order_status,
-                    paystack_reference
-                `,
-        )
-        .eq("id", orderPreview.orderId)
-        .maybeSingle();
+      let guestAccessToken = null;
 
-      if (error) throw error;
-      if (!data) throw new Error("Order record was not found.");
+      try {
+        guestAccessToken = sessionStorage.getItem(
+          `hue_guest_access_${orderPreview.orderId}`,
+        );
+      } catch (storageError) {
+        console.error(
+          "Could not retrieve guest order access:",
+          storageError,
+        );
+      }
 
-      latestOrder = data;
+      const requestOptions = {
+        body: {
+          orderId: orderPreview.orderId,
+        },
+      };
+
+      if (guestAccessToken) {
+        requestOptions.headers = {
+          "x-guest-access-token": guestAccessToken,
+        };
+      }
+
+      const { data, error } =
+        await window.supabaseClient.functions.invoke(
+          "get-order-access",
+          requestOptions,
+        );
+
+      if (error || !data?.success || !data?.order) {
+        throw new Error(
+          data?.error ||
+            error?.message ||
+            "Order access could not be verified.",
+        );
+      }
+
+      if (!Array.isArray(data.items) || !data.items.length) {
+        throw new Error("The order items could not be retrieved.");
+      }
+
+      latestOrder = data.order;
+      latestOrderItems = data.items;
+
+      if (latestOrder.id !== orderPreview.orderId) {
+        throw new Error("The retrieved order does not match this request.");
+      }
     } catch (error) {
       console.error("Order confirmation verification error:", error);
 
       denyAccess(
-        "We couldn't verify your payment at this time. Your order has not been confirmed on this page. Please try again shortly or contact the store.",
+        "We couldn't securely verify your order at this time. Please try again shortly or contact the store.",
         "payment-callback.html",
       );
+
       return;
     }
 
+    // VERIFY PAYMENT STATUS FROM THE DATABASE
     const paymentStatus = String(
       latestOrder.payment_status || "",
     ).toLowerCase();
@@ -153,20 +172,41 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    // PAYMENT IS VERIFIED — UPDATE SAVED ORDER DETAILS
-    orderPreview.paymentStatus = "paid";
-    orderPreview.paymentVerified = true;
-    orderPreview.orderStatus = String(
-      latestOrder.order_status || "processing",
-    ).toLowerCase();
+    // DATABASE ORDER DETAILS ARE NOW THE SOURCE OF TRUTH
+    try {
+      orderPreview.paymentStatus = "paid";
+      orderPreview.paymentVerified = true;
+      orderPreview.orderStatus = String(
+        latestOrder.order_status || "processing",
+      ).toLowerCase();
 
-    orderPreview.paystackReference =
-      latestOrder.paystack_reference || orderPreview.paystackReference || null;
+      orderPreview.paystackReference =
+        latestOrder.paystack_reference || null;
 
-    localStorage.setItem("fashionOrderPreview", JSON.stringify(orderPreview));
+      localStorage.setItem(
+        "fashionOrderPreview",
+        JSON.stringify(orderPreview),
+      );
+    } catch (storageError) {
+      // A storage failure must not prevent a verified order
+      // from being displayed.
+      console.error("Could not update saved order preview:", storageError);
+    }
 
-    const customer = draft.customer;
-    const delivery = draft.delivery;
+    const customer = {
+      fullName: latestOrder.customer_name || "",
+      email: latestOrder.customer_email || "",
+      phone: latestOrder.customer_phone || "",
+    };
+
+    const delivery = {
+      address: latestOrder.delivery_address || "",
+      city: latestOrder.delivery_city || "",
+      state: latestOrder.delivery_state || "",
+      landmark: latestOrder.delivery_landmark || "",
+      instructions: latestOrder.delivery_instructions || "",
+      method: latestOrder.delivery_method || "",
+    };
 
     // SAVE PROFILE FOR SIGNED-IN CUSTOMERS
     // Guest customers are not required to create an account.
@@ -180,15 +220,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         throw authError;
       }
 
-      if (user) {
+      if (user && latestOrder.customer_id === user.id) {
         const profile = {
           user_id: user.id,
-          full_name: customer.fullName || "",
-          email: user.email || customer.email || "",
-          phone: customer.phone || "",
-          delivery_address: delivery.address || "",
-          delivery_state: delivery.state || "",
-          delivery_city: delivery.city || "",
+          full_name: customer.fullName,
+          email: user.email || customer.email,
+          phone: customer.phone,
+          delivery_address: delivery.address,
+          delivery_state: delivery.state,
+          delivery_city: delivery.city,
           delivery_landmark: delivery.landmark || null,
           delivery_instructions: delivery.instructions || null,
         };
@@ -205,21 +245,62 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         console.log("Customer profile saved successfully.");
       } else {
-        console.log("Guest checkout: no customer profile to save.");
+        console.log("Guest checkout or different session: profile not updated.");
       }
     } catch (error) {
       // Profile saving must never interrupt a verified order.
       console.error("Customer profile could not be saved:", error);
     }
 
-    // CLEAR CART ONLY IF IT STILL MATCHES THE PAID ORDER
+    // CLEAR CART ONLY IF IT STILL MATCHES THE PAID DATABASE ORDER
     // This prevents newer cart items from being accidentally deleted.
-    function getCartItemKey(item) {
+    function getCartItemKey(item, databaseItem = false) {
       return JSON.stringify([
-        String(item.id),
-        String(item.size || ""),
-        String(item.colour || ""),
+        String(databaseItem ? item.product_id || "" : item.id || ""),
+        String(
+          databaseItem
+            ? item.selected_size || ""
+            : item.size || "",
+        ),
+        String(
+          databaseItem
+            ? item.selected_colour || ""
+            : item.colour || "",
+        ),
       ]);
+    }
+
+    function buildCartCounts(items, databaseItem = false) {
+      const counts = new Map();
+
+      for (const item of items) {
+        const key = getCartItemKey(item, databaseItem);
+        const quantity = Number(item.quantity);
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+          return null;
+        }
+
+        counts.set(key, (counts.get(key) || 0) + quantity);
+      }
+
+      return counts;
+    }
+
+    function cartsMatch(currentItems, paidItems) {
+      const currentCounts = buildCartCounts(currentItems, false);
+      const paidCounts = buildCartCounts(paidItems, true);
+
+      if (!currentCounts || !paidCounts) return false;
+      if (currentCounts.size !== paidCounts.size) return false;
+
+      for (const [key, quantity] of currentCounts) {
+        if (paidCounts.get(key) !== quantity) {
+          return false;
+        }
+      }
+
+      return true;
     }
 
     function getSavedCart() {
@@ -235,25 +316,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const currentCart = getSavedCart();
-    const paidOrderCart = Array.isArray(orderPreview.cart)
-      ? orderPreview.cart
-      : [];
 
-    const sameCart =
-      currentCart.length === paidOrderCart.length &&
-      currentCart.every((currentItem) => {
-        const matchingItem = paidOrderCart.find(
-          (paidItem) =>
-            getCartItemKey(paidItem) === getCartItemKey(currentItem),
-        );
-
-        return (
-          matchingItem &&
-          Number(matchingItem.quantity) === Number(currentItem.quantity)
-        );
-      });
-
-    if (sameCart) {
+    if (
+      currentCart.length &&
+      cartsMatch(currentCart, latestOrderItems)
+    ) {
       localStorage.removeItem("fashionCart");
       localStorage.removeItem("fashionCheckoutDraft");
 
@@ -264,7 +331,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.log("Paid order cart cleared successfully.");
     } else {
       console.log(
-        "Cart has changed since checkout. Keeping current cart items.",
+        "Cart has changed or does not match the database order. Keeping current cart items.",
       );
     }
 
@@ -284,107 +351,112 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (referenceElement) {
       referenceElement.textContent =
-        latestOrder.reference || orderPreview.reference || "Confirmed";
+        latestOrder.reference || "Confirmed";
     }
 
-    // DELIVERY DETAILS
-    const deliveryContainer = document.getElementById("confirmationDelivery");
+    // DELIVERY DETAILS — FROM DATABASE
+    const deliveryContainer = document.getElementById(
+      "confirmationDelivery",
+    );
 
     if (deliveryContainer) {
       deliveryContainer.innerHTML = `
-                <div class="confirmation-detail">
-                    <strong>${escapeHTML(customer.fullName)}</strong>
-                    <span>${escapeHTML(customer.phone)}</span>
-                    <span>${escapeHTML(customer.email)}</span>
-                    <span>${escapeHTML(delivery.address)}</span>
-                    <span>${escapeHTML(delivery.city)}, ${escapeHTML(delivery.state)}</span>
-                    ${
-                      delivery.landmark
-                        ? `<span>Landmark: ${escapeHTML(delivery.landmark)}</span>`
-                        : ""
-                    }
-                    ${
-                      delivery.instructions
-                        ? `<span>Instructions: ${escapeHTML(delivery.instructions)}</span>`
-                        : ""
-                    }
-                </div>
-            `;
+        <div class="confirmation-detail">
+          <strong>${escapeHTML(customer.fullName)}</strong>
+          <span>${escapeHTML(customer.phone)}</span>
+          <span>${escapeHTML(customer.email)}</span>
+          <span>${escapeHTML(delivery.address)}</span>
+          <span>${escapeHTML(delivery.city)}${delivery.city && delivery.state ? ", " : ""}${escapeHTML(delivery.state)}</span>
+          ${
+            delivery.landmark
+              ? `<span>Landmark: ${escapeHTML(delivery.landmark)}</span>`
+              : ""
+          }
+          ${
+            delivery.instructions
+              ? `<span>Instructions: ${escapeHTML(delivery.instructions)}</span>`
+              : ""
+          }
+          ${
+            delivery.method
+              ? `<span>Delivery method: ${escapeHTML(delivery.method)}</span>`
+              : ""
+          }
+        </div>
+      `;
     }
 
-    // PAYMENT DETAILS
+    // PAYMENT DETAILS — FROM DATABASE
     const paymentReference =
-      latestOrder.paystack_reference ||
-      orderPreview.paystackReference ||
-      "Not available";
+      latestOrder.paystack_reference || "Not available";
+
+    const paymentMethod = String(
+      latestOrder.payment_method || "Payment",
+    );
 
     if (paymentContainer) {
       paymentContainer.innerHTML = `
-                <div class="confirmation-detail">
-                    <strong>Paystack</strong>
-                    <span>Payment status: Successfully paid</span>
-                    <span>Transaction reference: ${escapeHTML(paymentReference)}</span>
-                </div>
-            `;
+        <div class="confirmation-detail">
+          <strong>${escapeHTML(paymentMethod)}</strong>
+          <span>Payment status: Successfully paid</span>
+          <span>Transaction reference: ${escapeHTML(paymentReference)}</span>
+        </div>
+      `;
     }
 
-    // ORDER ITEMS
+    // ORDER ITEMS — FROM DATABASE
     if (confirmationContainer) {
       confirmationContainer.innerHTML = "";
 
-      cart.forEach((item) => {
-        const quantity = Math.max(1, Number(item.quantity) || 1);
-        const price = Number(item.price) || 0;
-        const itemTotal = price * quantity;
+      latestOrderItems.forEach((item) => {
+        const quantity = Number(item.quantity) || 0;
+        const itemTotal = Number(item.line_total) || 0;
 
         const article = document.createElement("article");
         article.className = "confirmation-product";
 
         article.innerHTML = `
-                    <img
-                        src="${escapeHTML(item.image || item.image_url || "")}"
-                        alt="${escapeHTML(item.name || "Product")}"
-                    >
+          <img
+            src="${escapeHTML(item.image_url || "")}"
+            alt="${escapeHTML(item.product_name || "Product")}"
+          >
 
-                    <div class="confirmation-product-info">
-                        <h3>${escapeHTML(item.name || "Product")}</h3>
-                        <p>Size: ${escapeHTML(item.size || "N/A")}</p>
-                        <p>Colour: ${escapeHTML(item.colour || "N/A")}</p>
-                        <p>Quantity: ${quantity}</p>
-                    </div>
+          <div class="confirmation-product-info">
+            <h3>${escapeHTML(item.product_name || "Product")}</h3>
+            <p>Size: ${escapeHTML(item.selected_size || "N/A")}</p>
+            <p>Colour: ${escapeHTML(item.selected_colour || "N/A")}</p>
+            <p>Quantity: ${quantity}</p>
+          </div>
 
-                    <div class="confirmation-product-price">
-                        ${formatPrice(itemTotal)}
-                    </div>
-                `;
+          <div class="confirmation-product-price">
+            ${formatPrice(itemTotal)}
+          </div>
+        `;
 
         confirmationContainer.appendChild(article);
       });
     }
 
-    // ORDER TOTALS
-    const subtotal =
-      Number(orderPreview.subtotal) ||
-      cart.reduce(
-        (sum, item) =>
-          sum +
-          (Number(item.price) || 0) * Math.max(1, Number(item.quantity) || 1),
-        0,
-      );
+    // ORDER TOTALS — FROM DATABASE
+    const subtotal = Number(latestOrder.subtotal) || 0;
+    const deliveryFee = Number(latestOrder.delivery_fee) || 0;
+    const total = Number(latestOrder.total) || 0;
 
-    const deliveryFee = Number(orderPreview.deliveryFee) || 0;
+    const subtotalElement = document.getElementById(
+      "confirmationSubtotal",
+    );
 
-    const total =
-      orderPreview.total !== undefined
-        ? Number(orderPreview.total)
-        : subtotal + deliveryFee;
-
-    const subtotalElement = document.getElementById("confirmationSubtotal");
     const deliveryFeeElement = document.getElementById(
       "confirmationDeliveryFee",
     );
-    const totalElement = document.getElementById("confirmationTotal");
-    const summaryNote = document.getElementById("confirmationSummaryNote");
+
+    const totalElement = document.getElementById(
+      "confirmationTotal",
+    );
+
+    const summaryNote = document.getElementById(
+      "confirmationSummaryNote",
+    );
 
     if (subtotalElement) {
       subtotalElement.textContent = formatPrice(subtotal);
@@ -405,7 +477,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     console.error("Order confirmation page error:", error);
 
-    const messageElement = document.getElementById("confirmationMessage");
+    const messageElement = document.getElementById(
+      "confirmationMessage",
+    );
 
     if (messageElement) {
       messageElement.textContent =
