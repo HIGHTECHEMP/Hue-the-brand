@@ -1,9 +1,9 @@
-
 {
   "name": "hue-the-brand",
   "compatibility_date": "2026-12-30",
   "assets": {
     "directory": "./",
-    "html_handling": "none"
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
   }
 }
